@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
 exports.hitSlopTo44 = hitSlopTo44;
+exports.withAlpha = withAlpha;
 exports.blend = blend;
 exports.shadowStyle = shadowStyle;
 exports.isFaceOfWebFamily = isFaceOfWebFamily;
@@ -27,6 +28,14 @@ exports.hitSlop = {
     /** 36px dense row → 44 */
     rowDense: hitSlopTo44({ height: tokens_generated_1.height.rowDense }),
 };
+/** A colour with an alpha, for tints of the palette (Notice's 8% tint, a category tint, the scrim, an error ring). Takes `#rrggbb`. */
+function withAlpha(hex, alpha) {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex);
+    if (!m)
+        throw new Error(`withAlpha: not a #rrggbb colour: ${hex}`);
+    const n = parseInt(m[1], 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
 /** `fg` laid over `bg` at `alpha`, as a solid #rrggbb. For a fill that must not show what is behind it. */
 function blend(fg, bg, alpha) {
     const rgb = (hex) => {
@@ -56,6 +65,11 @@ exports.control = {
     /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
     focusRingWidth: 3,
     focusRingColor: tokens_generated_1.focus.ring,
+    /**
+     * The ring of a focused field that has an error: tomato at the same 45% as the pine ring.
+     * Error wins over focus, so the red border is not covered and the field still reads as invalid.
+     */
+    focusRingErrorColor: withAlpha(tokens_generated_1.palette.tomato, 0.45),
     /**
      * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
      * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1

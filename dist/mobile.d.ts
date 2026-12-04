@@ -39,6 +39,8 @@ export declare const hitSlop: {
         right: number;
     };
 };
+/** A colour with an alpha, for tints of the palette (Notice's 8% tint, a category tint, the scrim, an error ring). Takes `#rrggbb`. */
+export declare function withAlpha(hex: string, alpha: number): string;
 /** `fg` laid over `bg` at `alpha`, as a solid #rrggbb. For a fill that must not show what is behind it. */
 export declare function blend(fg: string, bg: string, alpha: number): string;
 /**
@@ -62,6 +64,11 @@ export declare const control: {
     /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
     readonly focusRingWidth: 3;
     readonly focusRingColor: "rgba(74, 104, 67, 0.45)";
+    /**
+     * The ring of a focused field that has an error: tomato at the same 45% as the pine ring.
+     * Error wins over focus, so the red border is not covered and the field still reads as invalid.
+     */
+    readonly focusRingErrorColor: string;
     /**
      * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
      * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1

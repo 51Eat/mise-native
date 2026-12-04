@@ -36,19 +36,45 @@ describe('TextInput focus ring', () => {
     const onFocus = jest.fn();
     const onBlur = jest.fn();
     const r = render(<TextInput onFocus={onFocus} onBlur={onBlur} />);
-    expect(style(r).outlineWidth).toBeUndefined();
+    expect(style(r).outlineColor).toBe('rgba(0, 0, 0, 0)');
     act(() => input(r).props.onFocus({}));
     expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: 'rgba(74, 104, 67, 0.45)', outlineOffset: -3 });
     expect(onFocus).toHaveBeenCalledTimes(1);
     act(() => input(r).props.onBlur({}));
-    expect(style(r).outlineWidth).toBeUndefined();
+    expect(style(r).outlineColor).toBe('rgba(0, 0, 0, 0)');
     expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  test('focus changes only outlineColor: the same style keys in every state, so Android does not swap the background and shift the text', () => {
+    const r = render(<TextInput />);
+    const rest = style(r);
+    act(() => input(r).props.onFocus({}));
+    const focused = style(r);
+    expect(Object.keys(focused).sort()).toEqual(Object.keys(rest).sort());
+    const changed = Object.keys(rest).filter((k) => (rest as Record<string, unknown>)[k] !== (focused as Record<string, unknown>)[k]);
+    expect(changed).toEqual(['outlineColor']);
+    // radius and the outline are present before the first focus, which is what makes the swap happen once, before layout
+    expect(rest).toMatchObject({ borderRadius: 6, outlineWidth: 3, outlineStyle: 'solid', outlineOffset: -3 });
+  });
+
+  test('invalid: the focus ring is tomato, so the error border is not covered by pine', () => {
+    const r = render(<TextInput invalid />);
+    act(() => input(r).props.onFocus({}));
+    expect(style(r).outlineColor).toBe('rgba(184, 67, 40, 0.45)');
+    act(() => input(r).props.onBlur({}));
+    expect(style(r).outlineColor).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  test('invalid does not reach the native input as a prop', () => {
+    const r = render(<TextInput invalid />);
+    expect(input(r).props.invalid).toBeUndefined();
   });
 
   test('focusRing={false} draws none', () => {
     const r = render(<TextInput focusRing={false} />);
     act(() => input(r).props.onFocus({}));
     expect(style(r).outlineWidth).toBeUndefined();
+    expect(style(r).borderRadius).toBeUndefined();
   });
 
   test('inside a TextField the box has the ring and the input does not, so there is one ring', () => {
@@ -97,12 +123,22 @@ describe('TextField', () => {
     expect(box().outlineWidth).toBeUndefined();
   });
 
-  test('an error border is tomato at rest and focus turns it pine', () => {
+  test('error wins over focus: a focused field with an error keeps the tomato border and gets a tomato ring', () => {
     const r = render(<TextField label="Price" error="Enter a price" value="" onChangeText={() => {}} testID="i" />);
     const box = () => boxStyle(r);
     expect(box().borderColor).toBe('#b84328');
     act(() => input(r).props.onFocus({}));
-    expect(box().borderColor).toBe('#4a6843');
+    expect(box()).toMatchObject({ borderColor: '#b84328', outlineWidth: 3, outlineColor: 'rgba(184, 67, 40, 0.45)' });
+    act(() => input(r).props.onBlur({}));
+    expect(box().borderColor).toBe('#b84328');
+    expect(box().outlineWidth).toBeUndefined();
+  });
+
+  test('once the error is fixed, focus is pine again', () => {
+    const r = render(<TextField label="Price" error="Enter a price" value="" onChangeText={() => {}} />);
+    act(() => input(r).props.onFocus({}));
+    act(() => r.update(<TextField label="Price" error={null} value="4.50" onChangeText={() => {}} />));
+    expect(boxStyle(r)).toMatchObject({ borderColor: '#4a6843', outlineColor: 'rgba(74, 104, 67, 0.45)' });
   });
 
   test('the control is 40px, radius 6, and a disabled field is not editable', () => {

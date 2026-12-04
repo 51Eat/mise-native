@@ -18,7 +18,9 @@ exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, h
                     multiline && styles.boxMultiline,
                     !editable && styles.boxDisabled,
                     error ? styles.boxInvalid : null,
+                    // Error wins over focus: the border stays tomato and the ring is tomato too.
                     focused && styles.boxFocused,
+                    focused && (error ? styles.boxFocusedInvalid : styles.boxFocusedPine),
                 ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, ...(inputComponent ? null : { focusRing: false }), placeholderTextColor: tokens_generated_1.ink.ink3, selectionColor: mobile_1.control.accent, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
                             setFocused(true);
                             onFocus?.(e);
@@ -50,12 +52,12 @@ const styles = react_native_1.StyleSheet.create({
     boxDisabled: { backgroundColor: tokens_generated_1.surfaces.tint },
     boxInvalid: { borderColor: tokens_generated_1.palette.tomato },
     boxFocused: {
-        borderColor: tokens_generated_1.palette.pine,
         outlineWidth: mobile_1.control.focusRingWidth,
-        outlineColor: mobile_1.control.focusRingColor,
         outlineStyle: 'solid',
         outlineOffset: 0,
     },
+    boxFocusedPine: { borderColor: tokens_generated_1.palette.pine, outlineColor: mobile_1.control.focusRingColor },
+    boxFocusedInvalid: { outlineColor: mobile_1.control.focusRingErrorColor },
     prefix: { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink2, marginRight: 2 },
     // Font, size and colour are set here too, so an `inputComponent` that is not Mise's TextInput (a masked input) draws the same.
     input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0, fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink1 },
