@@ -43,8 +43,14 @@ describe('Button variants (R5 Button)', () => {
     expect(buttonAppearance('secondary', 'disabled')).toMatchObject({ backgroundColor: '#d2bfa2', labelColor: '#49423d' });
   });
 
+  test('textInverse is a milk label for a stone surface, dimmed when pressed or disabled', () => {
+    expect(buttonAppearance('textInverse', 'rest')).toMatchObject({ labelColor: '#f9f6f1', opacity: 1 });
+    expect(buttonAppearance('textInverse', 'pressed').opacity).toBeLessThan(1);
+    expect(buttonAppearance('textInverse', 'disabled')).toMatchObject({ labelColor: '#f9f6f1', opacity: 0.4 });
+  });
+
   test('working looks like rest, not disabled (R19.1)', () => {
-    for (const v of ['primary', 'secondary', 'outline', 'text', 'textDanger'] as const) {
+    for (const v of ['primary', 'secondary', 'outline', 'text', 'textDanger', 'textInverse'] as const) {
       expect(buttonAppearance(v, 'working')).toEqual(buttonAppearance(v, 'rest'));
     }
   });

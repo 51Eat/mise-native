@@ -1,6 +1,6 @@
 # @51eat/mise-native
 
-Mise, the 51Eat design language, for the React Native apps. Tokens, hand-written mobile values, the Android theme config plugin and the core primitives (step 2a of 51EAT-430): `TextInput`, `TextField`, `Button`, `Icon`, `Switch`.
+Mise, the 51Eat design language, for the React Native apps. Tokens, hand-written mobile values, the Android theme config plugin and the primitives (steps 2a and 2b of 51EAT-430): `TextInput`, `TextField`, `Button`, `Icon`, `Switch`, `EmptyState`, `SheetModal`/`sheetOptions`, `Toast`, `Notice`, `StatusPill`, `ActionSheet`, `Avatar`, `SkeletonBox`, `SectionHeader`, `useKeyboardVisible`. `<Toast />` and `<ActionSheetHost />` are mounted once at the app root.
 
 ```js
 // app.json plugins

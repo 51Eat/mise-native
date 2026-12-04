@@ -1,5 +1,5 @@
 import { type StyleProp, type ViewStyle } from 'react-native';
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'textDanger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'textDanger' | 'textInverse';
 export type ButtonSize = 'default' | 'compact';
 export type ButtonState = 'rest' | 'pressed' | 'disabled' | 'working';
 export interface ButtonProps {
