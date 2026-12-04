@@ -34,8 +34,13 @@ describe('Button variants (R5 Button)', () => {
     expect(buttonAppearance('textDanger', 'pressed').backgroundColor).toBe('#f3ede3');
   });
 
-  test('disabled keeps the label readable: stone on fleece, not milk on fleece', () => {
-    expect(buttonAppearance('primary', 'disabled')).toMatchObject({ backgroundColor: '#d2bfa2', labelColor: '#49423d' });
+  test('a disabled primary is still the action: tomato at 50% over milk (#d99d8d) with a milk label, not a tan button', () => {
+    expect(buttonAppearance('primary', 'disabled')).toMatchObject({ backgroundColor: '#d99d8d', labelColor: '#f9f6f1', opacity: 1 });
+    expect(buttonAppearance('primary', 'disabled').backgroundColor).not.toBe(buttonAppearance('primary', 'rest').backgroundColor);
+  });
+
+  test('a disabled secondary keeps the fleece fill with a stone label', () => {
+    expect(buttonAppearance('secondary', 'disabled')).toMatchObject({ backgroundColor: '#d2bfa2', labelColor: '#49423d' });
   });
 
   test('working looks like rest, not disabled (R19.1)', () => {
@@ -58,10 +63,27 @@ describe('Button geometry (strict Mise)', () => {
     expect(button(r).props.hitSlop).toEqual({ top: 6, bottom: 6, left: 0, right: 0 });
   });
 
-  test('the label is 11px caps', () => {
-    const r = render(<Button label="Save" onPress={() => {}} testID="b" />);
-    const label = StyleSheet.flatten(r.root.findAllByType('Text' as never).at(-1)!.props.style);
-    expect(label).toMatchObject({ fontSize: 11, textTransform: 'uppercase', fontFamily: 'Gunterz-Bold' });
+  const labelOf = (props: object) => {
+    const r = render(<Button label="Save" onPress={() => {}} testID="b" {...props} />);
+    return StyleSheet.flatten(r.root.findAllByType('Text' as never).at(-1)!.props.style);
+  };
+
+  test('R24.11: a primary label is 15px caps, still on a 40px button', () => {
+    expect(labelOf({})).toMatchObject({ fontSize: 15, textTransform: 'uppercase', fontFamily: 'Gunterz-Bold', lineHeight: 20 });
+  });
+
+  test('R24.11: every other variant keeps the 11px label', () => {
+    for (const variant of ['secondary', 'outline', 'text', 'textDanger']) {
+      expect(labelOf({ variant })).toMatchObject({ fontSize: 11, textTransform: 'uppercase' });
+    }
+  });
+
+  test('a compact primary takes the 15px label too, and its line fits inside the 32px height', () => {
+    const r = render(<Button label="Save" size="compact" onPress={() => {}} testID="b" />);
+    expect(StyleSheet.flatten(r.root.findAllByType('Text' as never).at(-1)!.props.style)).toMatchObject({ fontSize: 15, lineHeight: 20 });
+    expect(StyleSheet.flatten(button(r).props.style).minHeight).toBe(32);
+    // 20px line + no vertical padding < 32
+    expect(StyleSheet.flatten(button(r).props.style).paddingVertical).toBeUndefined();
   });
 });
 

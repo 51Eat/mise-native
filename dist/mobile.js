@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.hitSlop = exports.touchTarget = void 0;
+exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
 exports.hitSlopTo44 = hitSlopTo44;
+exports.blend = blend;
 exports.shadowStyle = shadowStyle;
 exports.isFaceOfWebFamily = isFaceOfWebFamily;
 const tokens_generated_1 = require("./tokens.generated");
@@ -26,6 +27,25 @@ exports.hitSlop = {
     /** 36px dense row → 44 */
     rowDense: hitSlopTo44({ height: tokens_generated_1.height.rowDense }),
 };
+/** `fg` laid over `bg` at `alpha`, as a solid #rrggbb. For a fill that must not show what is behind it. */
+function blend(fg, bg, alpha) {
+    const rgb = (hex) => {
+        const m = /^#([0-9a-f]{6})$/i.exec(hex);
+        if (!m)
+            throw new Error(`blend: not a #rrggbb colour: ${hex}`);
+        const n = parseInt(m[1], 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const [f, b] = [rgb(fg), rgb(bg)];
+    return `#${f.map((v, i) => Math.round(v * alpha + b[i] * (1 - alpha)).toString(16).padStart(2, '0')).join('')}`;
+}
+/**
+ * R24.11 (web#630): a primary (tomato) button draws a 15px caps label, still
+ * 40px tall. Every other button label stays at the 11px label size. 15px is the
+ * card-title size in tokens.css; its tracking is looser than R2.2's .12em
+ * eyebrow so a long label such as "ADD TO BAG · $12.40" still fits beside a stepper.
+ */
+exports.primaryLabel = { fontSize: 15, letterSpacing: 0.06, lineHeight: 20 };
 /**
  * Control colour is pine (decision 4 of 51EAT-430, Mise R1 and R8.3): the Switch
  * on-state, checkboxes, the focus ring and Android's accent. Tomato stays the
@@ -36,6 +56,18 @@ exports.control = {
     /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
     focusRingWidth: 3,
     focusRingColor: tokens_generated_1.focus.ring,
+    /**
+     * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
+     * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1
+     * against a paper card, over the 3:1 non-text minimum. iOS keeps fleece-strong.
+     */
+    switchOffTrackAndroid: blend(tokens_generated_1.palette.stone, tokens_generated_1.surfaces.paper, 0.72),
+    /**
+     * A disabled primary button: tomato at 50% over milk, as a solid, with a milk
+     * label. It keeps the action's colour and is plainly unavailable. Label contrast is
+     * 2.1:1, which WCAG exempts for disabled controls; the button is also announced as disabled.
+     */
+    disabledPrimary: blend(tokens_generated_1.palette.tomato, tokens_generated_1.palette.milk, 0.5),
 };
 /**
  * Android elevation for the one Mise shadow, the overlay layer (R3.4).

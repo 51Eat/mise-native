@@ -19,7 +19,9 @@ function buttonAppearance(variant, state) {
     const { tomato, stone, milk, fleece } = tokens_generated_1.palette;
     if (state === 'disabled') {
         switch (variant) {
+            // Still the action, but faded and plainly unavailable (R24.11 follow-up).
             case 'primary':
+                return { backgroundColor: mobile_1.control.disabledPrimary, borderColor: CLEAR, labelColor: milk, opacity: 1 };
             case 'secondary':
                 return { backgroundColor: fleece, borderColor: CLEAR, labelColor: stone, opacity: 1 };
             case 'outline':
@@ -48,6 +50,7 @@ function Button({ label, onPress, variant = 'primary', size = 'default', disable
     const shown = working && workingLabel ? workingLabel : label;
     const widest = workingLabel && workingLabel.length > label.length ? workingLabel : label;
     const inert = disabled || working;
+    const primary = variant === 'primary';
     return ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { onPress: onPress, disabled: inert, onFocus: () => setFocused(true), onBlur: () => setFocused(false), hitSlop: compact ? mobile_1.hitSlop.controlSm : mobile_1.hitSlop.control, accessibilityRole: "button", accessibilityLabel: accessibilityLabel ?? shown, accessibilityState: { disabled: inert, busy: working }, testID: testID, style: ({ pressed }) => {
             const a = buttonAppearance(variant, disabled ? 'disabled' : working ? 'working' : pressed ? 'pressed' : 'rest');
             return [
@@ -63,8 +66,9 @@ function Button({ label, onPress, variant = 'primary', size = 'default', disable
                 focused && styles.ring,
                 style,
             ];
-        }, children: (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.labelBox, children: [widest !== shown ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { accessible: false, importantForAccessibility: "no", style: [styles.label, styles.sizer], children: widest })) : null, (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: [
+        }, children: (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.labelBox, children: [widest !== shown ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { accessible: false, importantForAccessibility: "no", style: [styles.label, primary && styles.labelPrimary, styles.sizer], children: widest })) : null, (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: [
                         styles.label,
+                        primary && styles.labelPrimary,
                         { color: buttonAppearance(variant, disabled ? 'disabled' : 'rest').labelColor },
                         widest !== shown && styles.overlaid,
                     ], children: shown })] }) }));
@@ -93,6 +97,12 @@ const styles = react_native_1.StyleSheet.create({
         lineHeight: 16,
         textTransform: 'uppercase',
         textAlign: 'center',
+    },
+    // R24.11: only a primary button's label is larger; the rest stay at the 11px label size.
+    labelPrimary: {
+        fontSize: mobile_1.primaryLabel.fontSize,
+        letterSpacing: mobile_1.primaryLabel.fontSize * mobile_1.primaryLabel.letterSpacing,
+        lineHeight: mobile_1.primaryLabel.lineHeight,
     },
     sizer: { opacity: 0 },
     overlaid: { position: 'absolute', left: 0, right: 0 },

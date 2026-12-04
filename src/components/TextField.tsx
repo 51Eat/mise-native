@@ -20,10 +20,11 @@ export interface TextFieldProps extends TextInputProps {
 }
 
 export const TextField = forwardRef<RNTextInput, TextFieldProps>(function TextField(
-  { label, error, help, prefix, inputComponent: Input = TextInput as ComponentType<any>, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props },
+  { label, error, help, prefix, inputComponent, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props },
   ref,
 ) {
   const [focused, setFocused] = useState(false);
+  const Input: ComponentType<any> = inputComponent ?? TextInput;
 
   return (
     <View style={styles.container}>
@@ -40,6 +41,7 @@ export const TextField = forwardRef<RNTextInput, TextFieldProps>(function TextFi
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <Input
           ref={ref}
+          {...(inputComponent ? null : { focusRing: false })}
           placeholderTextColor={ink.ink3}
           selectionColor={control.accent}
           {...props}

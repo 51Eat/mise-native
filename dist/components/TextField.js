@@ -10,15 +10,16 @@ const react_native_1 = require("react-native");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const TextInput_1 = require("./TextInput");
-exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, help, prefix, inputComponent: Input = TextInput_1.TextInput, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props }, ref) {
+exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, help, prefix, inputComponent, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props }, ref) {
     const [focused, setFocused] = (0, react_1.useState)(false);
+    const Input = inputComponent ?? TextInput_1.TextInput;
     return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.container, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.label, children: label }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [
                     styles.box,
                     multiline && styles.boxMultiline,
                     !editable && styles.boxDisabled,
                     error ? styles.boxInvalid : null,
                     focused && styles.boxFocused,
-                ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, placeholderTextColor: tokens_generated_1.ink.ink3, selectionColor: mobile_1.control.accent, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
+                ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, ...(inputComponent ? null : { focusRing: false }), placeholderTextColor: tokens_generated_1.ink.ink3, selectionColor: mobile_1.control.accent, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
                             setFocused(true);
                             onFocus?.(e);
                         }, onBlur: (e) => {

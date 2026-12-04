@@ -1,5 +1,5 @@
 import { act, create } from 'react-test-renderer';
-import { StyleSheet, Switch as RNSwitch, TextInput as RNTextInput } from 'react-native';
+import { Platform, StyleSheet, Switch as RNSwitch, TextInput as RNTextInput } from 'react-native';
 import { Switch } from '../Switch';
 import { TextField } from '../TextField';
 import { TextInput } from '../TextInput';
@@ -25,6 +25,36 @@ describe('TextInput', () => {
   test('a caller style wins over the defaults', () => {
     const r = render(<TextInput testID="i" style={{ fontSize: 20 }} />);
     expect(StyleSheet.flatten(r.root.findByType(RNTextInput).props.style).fontSize).toBe(20);
+  });
+});
+
+describe('TextInput focus ring', () => {
+  const input = (r: ReturnType<typeof create>) => r.root.findByType(RNTextInput);
+  const style = (r: ReturnType<typeof create>) => StyleSheet.flatten(input(r).props.style);
+
+  test('focus draws the 3px pine ring, inset so overflow:hidden parents cannot clip it; blur removes it', () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    const r = render(<TextInput onFocus={onFocus} onBlur={onBlur} />);
+    expect(style(r).outlineWidth).toBeUndefined();
+    act(() => input(r).props.onFocus({}));
+    expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: 'rgba(74, 104, 67, 0.45)', outlineOffset: -3 });
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    act(() => input(r).props.onBlur({}));
+    expect(style(r).outlineWidth).toBeUndefined();
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  test('focusRing={false} draws none', () => {
+    const r = render(<TextInput focusRing={false} />);
+    act(() => input(r).props.onFocus({}));
+    expect(style(r).outlineWidth).toBeUndefined();
+  });
+
+  test('inside a TextField the box has the ring and the input does not, so there is one ring', () => {
+    const r = render(<TextField label="Price" value="" onChangeText={() => {}} />);
+    act(() => input(r).props.onFocus({}));
+    expect(style(r).outlineWidth).toBeUndefined();
   });
 });
 
@@ -102,6 +132,14 @@ describe('Switch', () => {
     const p = r.root.findByType(RNSwitch).props;
     expect(p.trackColor).toEqual({ false: '#c3ae8d', true: '#4a6843' });
     expect(p.ios_backgroundColor).toBe('#c3ae8d');
+  });
+
+  test('Android: the off track is a darker blend (#7c7773), 4.1:1 against the milk thumb; iOS keeps fleece-strong', () => {
+    const spy = jest.replaceProperty(Platform, 'OS', 'android');
+    const r = render(<Switch value={false} onValueChange={() => {}} />);
+    spy.restore();
+    expect(r.root.findByType(RNSwitch).props.trackColor).toEqual({ false: '#7c7773', true: '#4a6843' });
+    expect(r.root.findByType(RNSwitch).props.thumbColor).toBe('#f9f6f1');
   });
 
   test('passes props through, including disabled', () => {

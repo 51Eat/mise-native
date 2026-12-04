@@ -39,6 +39,19 @@ export declare const hitSlop: {
         right: number;
     };
 };
+/** `fg` laid over `bg` at `alpha`, as a solid #rrggbb. For a fill that must not show what is behind it. */
+export declare function blend(fg: string, bg: string, alpha: number): string;
+/**
+ * R24.11 (web#630): a primary (tomato) button draws a 15px caps label, still
+ * 40px tall. Every other button label stays at the 11px label size. 15px is the
+ * card-title size in tokens.css; its tracking is looser than R2.2's .12em
+ * eyebrow so a long label such as "ADD TO BAG · $12.40" still fits beside a stepper.
+ */
+export declare const primaryLabel: {
+    readonly fontSize: 15;
+    readonly letterSpacing: 0.06;
+    readonly lineHeight: 20;
+};
 /**
  * Control colour is pine (decision 4 of 51EAT-430, Mise R1 and R8.3): the Switch
  * on-state, checkboxes, the focus ring and Android's accent. Tomato stays the
@@ -49,6 +62,18 @@ export declare const control: {
     /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
     readonly focusRingWidth: 3;
     readonly focusRingColor: "rgba(74, 104, 67, 0.45)";
+    /**
+     * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
+     * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1
+     * against a paper card, over the 3:1 non-text minimum. iOS keeps fleece-strong.
+     */
+    readonly switchOffTrackAndroid: string;
+    /**
+     * A disabled primary button: tomato at 50% over milk, as a solid, with a milk
+     * label. It keeps the action's colour and is plainly unavailable. Label contrast is
+     * 2.1:1, which WCAG exempts for disabled controls; the button is also announced as disabled.
+     */
+    readonly disabledPrimary: string;
 };
 /**
  * Android elevation for the one Mise shadow, the overlay layer (R3.4).

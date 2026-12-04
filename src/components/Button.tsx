@@ -6,7 +6,7 @@
 // .12em. The visual height stays 40 or 32; hitSlop grows the touch target to 44.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { control, fonts, hitSlop } from '../mobile';
+import { control, fonts, hitSlop, primaryLabel } from '../mobile';
 import { derived, fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'textDanger';
@@ -41,7 +41,9 @@ export function buttonAppearance(variant: ButtonVariant, state: ButtonState): Ap
   const { tomato, stone, milk, fleece } = palette;
   if (state === 'disabled') {
     switch (variant) {
+      // Still the action, but faded and plainly unavailable (R24.11 follow-up).
       case 'primary':
+        return { backgroundColor: control.disabledPrimary, borderColor: CLEAR, labelColor: milk, opacity: 1 };
       case 'secondary':
         return { backgroundColor: fleece, borderColor: CLEAR, labelColor: stone, opacity: 1 };
       case 'outline':
@@ -83,6 +85,7 @@ export function Button({
   const shown = working && workingLabel ? workingLabel : label;
   const widest = workingLabel && workingLabel.length > label.length ? workingLabel : label;
   const inert = disabled || working;
+  const primary = variant === 'primary';
 
   return (
     <Pressable
@@ -115,7 +118,7 @@ export function Button({
       <View style={styles.labelBox}>
         {/* Reserves the wider of the two labels so PUBLISH → PUBLISHING does not move neighbours. */}
         {widest !== shown ? (
-          <Text accessible={false} importantForAccessibility="no" style={[styles.label, styles.sizer]}>
+          <Text accessible={false} importantForAccessibility="no" style={[styles.label, primary && styles.labelPrimary, styles.sizer]}>
             {widest}
           </Text>
         ) : null}
@@ -123,6 +126,7 @@ export function Button({
           numberOfLines={1}
           style={[
             styles.label,
+            primary && styles.labelPrimary,
             { color: buttonAppearance(variant, disabled ? 'disabled' : 'rest').labelColor },
             widest !== shown && styles.overlaid,
           ]}
@@ -158,6 +162,12 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textTransform: 'uppercase',
     textAlign: 'center',
+  },
+  // R24.11: only a primary button's label is larger; the rest stay at the 11px label size.
+  labelPrimary: {
+    fontSize: primaryLabel.fontSize,
+    letterSpacing: primaryLabel.fontSize * primaryLabel.letterSpacing,
+    lineHeight: primaryLabel.lineHeight,
   },
   sizer: { opacity: 0 },
   overlaid: { position: 'absolute', left: 0, right: 0 },
