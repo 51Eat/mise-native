@@ -87,10 +87,12 @@ describe('TextField', () => {
     expect(input(r).props.value).toBe('51eat.co');
   });
 
-  test('inputComponent swaps the input, for masks', () => {
+  test('inputComponent swaps the input, for masks, which still get Mise font, placeholder and selection', () => {
     const Masked = jest.fn((_props: object) => null);
     render(<TextField label="Phone" inputComponent={Masked} value="" onChangeText={() => {}} />);
-    expect(Masked.mock.calls[0][0]).toMatchObject({ accessibilityLabel: 'Phone' });
+    const props = Masked.mock.calls[0][0] as { accessibilityLabel: string; placeholderTextColor: string; selectionColor: string; style: object };
+    expect(props).toMatchObject({ accessibilityLabel: 'Phone', placeholderTextColor: 'rgba(73, 66, 61, 0.48)', selectionColor: '#4a6843' });
+    expect(StyleSheet.flatten(props.style)).toMatchObject({ fontFamily: 'CrimsonPro_400Regular', fontSize: 16, color: '#49423d' });
   });
 });
 

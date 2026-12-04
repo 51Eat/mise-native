@@ -18,7 +18,7 @@ exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, h
                     !editable && styles.boxDisabled,
                     error ? styles.boxInvalid : null,
                     focused && styles.boxFocused,
-                ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
+                ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, placeholderTextColor: tokens_generated_1.ink.ink3, selectionColor: mobile_1.control.accent, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
                             setFocused(true);
                             onFocus?.(e);
                         }, onBlur: (e) => {
@@ -56,7 +56,8 @@ const styles = react_native_1.StyleSheet.create({
         outlineOffset: 0,
     },
     prefix: { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink2, marginRight: 2 },
-    input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0 },
+    // Font, size and colour are set here too, so an `inputComponent` that is not Mise's TextInput (a masked input) draws the same.
+    input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0, fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink1 },
     inputMultiline: { paddingTop: 10, paddingBottom: 10, textAlignVertical: 'top' },
     inputDisabled: { color: tokens_generated_1.ink.ink2 },
     note: { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.meta, lineHeight: 18 },

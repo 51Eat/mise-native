@@ -40,6 +40,8 @@ export const TextField = forwardRef<RNTextInput, TextFieldProps>(function TextFi
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <Input
           ref={ref}
+          placeholderTextColor={ink.ink3}
+          selectionColor={control.accent}
           {...props}
           multiline={multiline}
           editable={editable}
@@ -96,7 +98,8 @@ const styles = StyleSheet.create({
     outlineOffset: 0,
   },
   prefix: { fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink2, marginRight: 2 },
-  input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0 },
+  // Font, size and colour are set here too, so an `inputComponent` that is not Mise's TextInput (a masked input) draws the same.
+  input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0, fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink1 },
   inputMultiline: { paddingTop: 10, paddingBottom: 10, textAlignVertical: 'top' },
   inputDisabled: { color: ink.ink2 },
   note: { fontFamily: fonts.body.regular, fontSize: fontSize.meta, lineHeight: 18 },
