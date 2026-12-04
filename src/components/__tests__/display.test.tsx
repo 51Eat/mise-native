@@ -66,6 +66,15 @@ describe('EmptyState', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  test('R24.11: the action is the shared primary Button, so it takes the 15px label; an outline action keeps 11px', () => {
+    const labelSize = (variant?: 'outline') => {
+      const r = render(<EmptyState title="No cards" action={{ label: 'Add card', onPress: () => {}, variant }} />);
+      return StyleSheet.flatten(r.root.findAllByType(Text).at(-1)!.props.style).fontSize;
+    };
+    expect(labelSize()).toBe(15);
+    expect(labelSize('outline')).toBe(11);
+  });
+
   test('without an action or sentence it draws only the title', () => {
     expect(texts(render(<EmptyState title="Nothing here" />))).toEqual(['Nothing here']);
   });

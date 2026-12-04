@@ -154,8 +154,6 @@ export declare const motionDuration: {
     readonly overlay: 200;
     readonly dialog: 280;
 };
-/** A colour with an alpha, for tints of the palette (Notice's 8% tint, a category tint, the scrim). Takes `#rrggbb`. */
-export declare function withAlpha(hex: string, alpha: number): string;
 /** The scrim behind a modal sheet: stone, so it stays in the palette (R1.4 allows a dark scrim only over hero photography, and a modal is the other place a screen has to dim). */
 export declare const scrim: string;
 /**

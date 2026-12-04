@@ -6,7 +6,6 @@ exports.withAlpha = withAlpha;
 exports.blend = blend;
 exports.shadowStyle = shadowStyle;
 exports.isFaceOfWebFamily = isFaceOfWebFamily;
-exports.withAlpha = withAlpha;
 const tokens_generated_1 = require("./tokens.generated");
 /** R8.4: hit targets are 44px on touch. R12.1: "below 960 … all targets 44px". */
 exports.touchTarget = 44;
@@ -156,14 +155,6 @@ function isFaceOfWebFamily(face, role) {
 }
 /** Motion: Mise durations (R6.1) apply to custom animation only; native sheet, stack and tab transitions stay the platform's. */
 exports.motionDuration = tokens_generated_1.duration;
-/** A colour with an alpha, for tints of the palette (Notice's 8% tint, a category tint, the scrim). Takes `#rrggbb`. */
-function withAlpha(hex, alpha) {
-    const m = /^#([0-9a-f]{6})$/i.exec(hex);
-    if (!m)
-        throw new Error(`withAlpha: not a #rrggbb colour: ${hex}`);
-    const n = parseInt(m[1], 16);
-    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
-}
 /** The scrim behind a modal sheet: stone, so it stays in the palette (R1.4 allows a dark scrim only over hero photography, and a modal is the other place a screen has to dim). */
 exports.scrim = withAlpha(tokens_generated_1.palette.stone, 0.4);
 /**

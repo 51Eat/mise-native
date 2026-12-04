@@ -79,7 +79,7 @@ describe('Button geometry (strict Mise)', () => {
   });
 
   test('R24.11: every other variant keeps the 11px label', () => {
-    for (const variant of ['secondary', 'outline', 'text', 'textDanger']) {
+    for (const variant of ['secondary', 'outline', 'text', 'textDanger', 'textInverse']) {
       expect(labelOf({ variant })).toMatchObject({ fontSize: 11, textTransform: 'uppercase' });
     }
   });

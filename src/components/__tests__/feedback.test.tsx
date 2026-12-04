@@ -120,6 +120,12 @@ describe('Toast', () => {
     expect(shown(r)).toBe(false);
   });
 
+  test('R24.11: the toast action is a text button, so its label stays 11px', () => {
+    const r = render(<Toast />);
+    act(() => showToast('Saved', { action: { label: 'Undo', onPress: () => {} } }));
+    expect(StyleSheet.flatten(r.root.findAllByType(Text).at(-1)!.props.style)).toMatchObject({ fontSize: 11 });
+  });
+
   test('a second toast replaces the first and restarts the timer', () => {
     const r = render(<Toast />);
     act(() => showToast('Saved'));
