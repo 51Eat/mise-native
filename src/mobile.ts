@@ -1,0 +1,114 @@
+// Hand-written. The sync (scripts/sync-tokens) never touches this file.
+//
+// Everything here is a value a phone needs that tokens.css can't give, or a
+// translation of a token into React Native terms. Each one says which Mise
+// rule it follows or departs from.
+import type { ViewStyle } from 'react-native';
+import { duration, focus, height, palette, shadow, webFontFamily } from './tokens.generated';
+
+/** R8.4: hit targets are 44px on touch. R12.1: "below 960 … all targets 44px". */
+export const touchTarget = 44;
+
+/**
+ * hitSlop that grows a control of the given visual size to the 44px touch
+ * target, split evenly across both sides. A side already at 44 or more gets none.
+ */
+export function hitSlopTo44(size: { height: number; width?: number }): {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+} {
+  const grow = (side: number | undefined) => (side === undefined ? 0 : Math.max(0, (touchTarget - side) / 2));
+  const vertical = grow(size.height);
+  const horizontal = grow(size.width);
+  return { top: vertical, bottom: vertical, left: horizontal, right: horizontal };
+}
+
+/** Vertical hitSlop for the Mise control heights; width is the caller's to add. */
+export const hitSlop = {
+  /** 40px control → 44 */
+  control: hitSlopTo44({ height: height.control }),
+  /** 32px compact control → 44 */
+  controlSm: hitSlopTo44({ height: height.controlSm }),
+  /** 36px dense row → 44 */
+  rowDense: hitSlopTo44({ height: height.rowDense }),
+} as const;
+
+/**
+ * Control colour is pine (decision 4 of 51EAT-430, Mise R1 and R8.3): the Switch
+ * on-state, checkboxes, the focus ring and Android's accent. Tomato stays the
+ * one primary action and errors. This replaces Phase 1's tomato accent.
+ */
+export const control = {
+  accent: palette.pine,
+  /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
+  focusRingWidth: 3,
+  focusRingColor: focus.ring,
+} as const;
+
+/**
+ * Android elevation for the one Mise shadow, the overlay layer (R3.4).
+ * Mise has no elevation scale; this is the closest platform shadow to
+ * `0 12px 32px`, picked by eye on the Android emulator.
+ */
+export const elevation = {
+  overlay: 12,
+} as const;
+
+type ShadowToken = { offsetX: number; offsetY: number; blur: number; spread: number; color: string };
+
+/**
+ * A CSS box shadow as a React Native style. CSS blur is twice the Gaussian
+ * sigma and iOS's shadowRadius is the sigma, so shadowRadius = blur / 2.
+ * React Native has no spread, so a token with one is refused. Android draws
+ * from `elevation` and ignores the offset and radius; pass the elevation that
+ * matches (see `elevation`).
+ */
+export function shadowStyle(token: ShadowToken, androidElevation: number): ViewStyle {
+  if (token.spread !== 0) throw new Error('shadowStyle: React Native has no shadow spread');
+  return {
+    shadowColor: token.color,
+    shadowOffset: { width: token.offsetX, height: token.offsetY },
+    shadowOpacity: 1,
+    shadowRadius: token.blur / 2,
+    elevation: androidElevation,
+  };
+}
+
+/** Ready-made style for the overlay layer: sheets, menus, toasts. */
+export const overlayShadow = shadowStyle(shadow.overlay, elevation.overlay);
+
+/**
+ * The names the apps register with expo-font. React Native picks a custom font
+ * by the registered name of one face, not by family plus weight, so each face
+ * is its own entry. Both apps already register exactly these names; the fonts
+ * themselves stay in the apps (Gunterz is licensed, Crimson Pro comes from
+ * @expo-google-fonts/crimson-pro).
+ */
+export const fonts = {
+  display: {
+    regular: 'Gunterz-Regular',
+    regularItalic: 'Gunterz-Italic',
+    medium: 'Gunterz-Medium',
+    mediumItalic: 'Gunterz-MediumItalic',
+    bold: 'Gunterz-Bold',
+    boldItalic: 'Gunterz-BoldItalic',
+    black: 'Gunterz-Black',
+    blackItalic: 'Gunterz-BlackItalic',
+  },
+  body: {
+    regular: 'CrimsonPro_400Regular',
+    regularItalic: 'CrimsonPro_400Regular_Italic',
+    semiBold: 'CrimsonPro_600SemiBold',
+    bold: 'CrimsonPro_700Bold',
+  },
+} as const;
+
+/** Whether a registered face belongs to the web family named in tokens.css. Used by the tests to catch the web renaming a family. */
+export function isFaceOfWebFamily(face: string, role: keyof typeof webFontFamily): boolean {
+  return face.replace(/[ _-]/g, '').startsWith(webFontFamily[role].replace(/[ _-]/g, ''));
+}
+
+/** Motion: Mise durations (R6.1) apply to custom animation only; native sheet, stack and tab transitions stay the platform's. */
+export const motionDuration = duration;

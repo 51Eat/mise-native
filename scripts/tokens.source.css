@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Mise — the 51Eat design language
+   The ONLY file in @/mise permitted to contain a hex literal.
+   Token meanings are behavioral and binding: see docs/design/DESIGN-RULES.md §1.
+   Mise is light-only by decision. Never add a .dark block here.
+   ========================================================================== */
+
+:root {
+    /* --- Palette. The meaning in the comment is the ONLY meaning (R1). --- */
+    --mise-tomato: #b84328; /* the single primary action; destructive confirm; required-field error */
+    --mise-pine: #4a6843; /* open / live / published / saved / approved; focus ring */
+    --mise-cider: #c97334; /* category tag; draft, pending, closing-soon */
+    --mise-olive: #7c5e3c; /* data bars; muted emphasis; tag text */
+    --mise-fleece: #d2bfa2; /* inert fill, selected row, skeleton */
+    --mise-stone: #49423d; /* body text; inverse surfaces (rail, toast, tooltip) */
+    --mise-milk: #f9f6f1; /* page background; text on dark */
+
+    /* --- Derived palette. Darkened/tinted variants of the palette above, not new hues (R1). --- */
+    --mise-tomato-hover: #a63a20; /* primary button hover — tomato darkened */
+    --mise-tomato-on-dark: #e9a08c; /* destructive label on an inverse surface (C13 bulk bar DELETE) — tomato lightened for contrast on stone */
+    --mise-fleece-strong: #c3ae8d; /* toggle track / inert fill, darkened */
+
+    /* --- Surfaces --- */
+    --mise-shell: #ede7dd;
+    --mise-page: var(--mise-milk);
+    --mise-paper: #ffffff;
+    --mise-tint: #f3ede3;
+    --mise-border: #e7ded0;
+    --mise-border-strong: #d8cbb6;
+
+    /* --- Ink ramp. ink-3 is meta only, never body (R8.2). --- */
+    --mise-ink-1: var(--mise-stone);
+    --mise-ink-2: rgba(73, 66, 61, 0.72);
+    --mise-ink-3: rgba(73, 66, 61, 0.48);
+    --mise-ink-invert: var(--mise-milk);
+
+    /* --- Focus (R8.3). One ring, every component, no exceptions. --- */
+    --mise-ring: rgba(74, 104, 67, 0.45);
+
+    /* --- Radius (R3.2). Nothing outside this scale. --- */
+    --mise-radius-control: 6px;
+    --mise-radius-surface: 8px;
+    --mise-radius-card: 10px;
+    --mise-radius-dialog: 12px;
+    --mise-radius-pill: 999px;
+
+    /* --- Heights and widths (R3.3, §4) --- */
+    --mise-h-control: 40px;
+    --mise-h-control-sm: 32px;
+    --mise-h-row: 44px;
+    --mise-h-row-dense: 36px;
+    --mise-h-bar: 60px;
+    --mise-w-rail: 228px;
+    --mise-w-rail-collapsed: 64px;
+    --mise-w-aside: 380px;
+    /* §4 gives a Frame B aside a 340–420 band; this is its top end, for an
+       aside carrying a decision rather than a summary (the shop buy card). */
+    --mise-w-aside-wide: 420px;
+    --mise-w-sections: 232px; /* Frame C section list */
+    --mise-w-preview: 480px; /* Frame C preview pane */
+    --mise-w-steps: 264px; /* Frame D step list */
+    --mise-w-work: 720px; /* Frame D work column */
+    --mise-stripe: 12px; /* Frame D tomato stripe */
+    /* Storefront reading width. Mise draws every storefront screen on a 1440px
+       card; past that the content stops tracking the design and lines just get
+       longer. Content centres in it rather than spanning the shell. */
+    --mise-w-storefront: 1440px;
+
+    /* --- Elevation (R3.4). Canvas cards have NO resting shadow. --- */
+    --mise-shadow-overlay: 0 12px 32px rgba(35, 29, 25, 0.18);
+    --mise-shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.09);
+
+    /* --- Motion (R6.1) --- */
+    --mise-duration-hover: 100ms;
+    --mise-duration-card: 140ms;
+    --mise-duration-overlay: 200ms;
+    --mise-duration-dialog: 280ms;
+
+    /* --- Type families --- */
+    --mise-font-display: 'Gunterz', ui-sans-serif, system-ui, sans-serif;
+    --mise-font-body: 'Crimson Pro', ui-serif, Georgia, serif;
+
+    /* --- Type scale (R2.2). These are hard caps. --- */
+    --mise-text-page-title: 26px;
+    --mise-text-card-title: 15px;
+    --mise-text-label: 11px;
+    --mise-text-metric: 30px;
+    --mise-text-body: 16px;
+    --mise-text-meta: 14px;
+}
+
+/* Expose Mise tokens as Tailwind utilities. Names carry meaning, not decoration. */
+@theme inline {
+    /* R12.1: the rail's middle collapse boundary. Tailwind ships xl (1280) and md (768)
+       but nothing at 960, so this is the only legal place to introduce it (raw values
+       are illegal outside tokens.css). `lap` reads as Mise's own name, not a rail detail. */
+    --breakpoint-lap: 60rem;
+
+    --color-tomato: var(--mise-tomato);
+    --color-tomato-hover: var(--mise-tomato-hover);
+    --color-tomato-on-dark: var(--mise-tomato-on-dark);
+    --color-fleece-strong: var(--mise-fleece-strong);
+    --color-pine: var(--mise-pine);
+    --color-cider: var(--mise-cider);
+    --color-olive: var(--mise-olive);
+    --color-fleece: var(--mise-fleece);
+    --color-stone: var(--mise-stone);
+    --color-milk: var(--mise-milk);
+    --color-shell: var(--mise-shell);
+    /*
+     * `--mise-page` was declared under :root but never mapped here, so `bg-page`
+     * generated zero CSS — silently, in all four frames, the TopBar and the
+     * section list. Declaring a custom property is not enough in Tailwind v4;
+     * only what is mapped into `@theme inline` becomes a utility.
+     */
+    --color-page: var(--mise-page);
+    --color-paper: var(--mise-paper);
+    --color-tint: var(--mise-tint);
+    --color-hairline: var(--mise-border);
+    --color-hairline-strong: var(--mise-border-strong);
+    --color-ink-1: var(--mise-ink-1);
+    --color-ink-2: var(--mise-ink-2);
+    --color-ink-3: var(--mise-ink-3);
+    --color-ink-invert: var(--mise-ink-invert);
+
+    --radius-control: var(--mise-radius-control);
+    --radius-surface: var(--mise-radius-surface);
+    --radius-card: var(--mise-radius-card);
+    --radius-dialog: var(--mise-radius-dialog);
+    --radius-pill: var(--mise-radius-pill);
+
+    --spacing-control: var(--mise-h-control);
+    --spacing-control-sm: var(--mise-h-control-sm);
+    --spacing-row: var(--mise-h-row);
+    --spacing-row-dense: var(--mise-h-row-dense);
+    --spacing-bar: var(--mise-h-bar);
+    --spacing-rail: var(--mise-w-rail);
+    --spacing-rail-collapsed: var(--mise-w-rail-collapsed);
+    --spacing-aside: var(--mise-w-aside);
+    --spacing-sections: var(--mise-w-sections);
+    --spacing-preview: var(--mise-w-preview);
+    --spacing-steps: var(--mise-w-steps);
+    --spacing-work: var(--mise-w-work);
+    --spacing-storefront: var(--mise-w-storefront);
+    --spacing-stripe: var(--mise-stripe);
+
+    --shadow-overlay: var(--mise-shadow-overlay);
+    --shadow-card-hover: var(--mise-shadow-card-hover);
+
+    --transition-duration-hover: var(--mise-duration-hover);
+    --transition-duration-card: var(--mise-duration-card);
+    --transition-duration-overlay: var(--mise-duration-overlay);
+    --transition-duration-dialog: var(--mise-duration-dialog);
+
+    --font-display: var(--mise-font-display);
+    --font-body: var(--mise-font-body);
+
+    --text-page-title: var(--mise-text-page-title);
+    --text-card-title: var(--mise-text-card-title);
+    --text-label: var(--mise-text-label);
+    --text-metric: var(--mise-text-metric);
+    --text-body: var(--mise-text-body);
+    --text-meta: var(--mise-text-meta);
+}
+
+/* Scope class. Applying .mise sets the functional defaults for a subtree. */
+.mise {
+    background: var(--mise-page);
+    color: var(--mise-ink-1);
+    font-family: var(--mise-font-body);
+    font-size: var(--mise-text-body);
+    line-height: 1.5;
+}
+
+/* R6.5: reduced motion drops translate, keeps opacity. */
+@media (prefers-reduced-motion: reduce) {
+    .mise *,
+    .mise *::before,
+    .mise *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        transform: none !important;
+    }
+}

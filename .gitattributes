@@ -1,0 +1,3 @@
+dist/** linguist-generated
+src/tokens.generated.ts linguist-generated
+scripts/tokens.source.css linguist-generated

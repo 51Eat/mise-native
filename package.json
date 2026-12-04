@@ -1,0 +1,55 @@
+{
+  "name": "@51eat/mise-native",
+  "version": "0.1.0",
+  "description": "Mise, the 51Eat design language, for the React Native apps: tokens, an Android theme config plugin and shared primitives.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/51Eat/mise-native.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin/withAndroidTheme.d.ts",
+      "default": "./dist/plugin/withAndroidTheme.js"
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "app.plugin.js"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "sync-tokens": "node scripts/sync-tokens",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "check-dist": "npm run build && git diff --exit-code --stat -- dist && test -z \"$(git status --porcelain -- dist)\""
+  },
+  "peerDependencies": {
+    "expo": "~55.0.14",
+    "react": "19.2.0",
+    "react-native": "~0.83.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.2.2",
+    "expo": "~55.0.28",
+    "jest": "^29.7.0",
+    "jest-expo": "^55.0.22",
+    "react": "19.2.0",
+    "react-native": "0.83.6",
+    "typescript": "~5.9.2"
+  }
+}

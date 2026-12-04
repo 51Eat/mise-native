@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// Regenerates src/tokens.generated.ts from the web's Mise tokens at a named commit.
+//
+//   scripts/sync-tokens --web ../web                    # origin/staging (default)
+//   scripts/sync-tokens --web ../web --ref origin/staging
+//   scripts/sync-tokens --web ../web --check            # exit 1 if the repo is out of date
+//
+// Reads with `git show <sha>:resources/js/mise/tokens.css`, so the web checkout's
+// working tree is never touched and never has to be on that commit. Fetch first
+// (`git -C ../web fetch origin staging`): the script does no network access.
+// It also copies the file byte for byte to scripts/tokens.source.css, which the
+// tests parse, since CI has no access to the web repo.
+// @ts-check
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const { generate } = require("./lib/mise-tokens");
+
+const root = path.resolve(__dirname, "..");
+const TOKENS_PATH = "resources/js/mise/tokens.css";
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i === -1 ? fallback : process.argv[i + 1];
+}
+
+const web = path.resolve(arg("web", process.env.MISE_WEB_REPO ?? path.join(root, "..", "web")));
+const ref = arg("ref", "origin/staging");
+const check = process.argv.includes("--check");
+
+const git = (...args) => execFileSync("git", ["-C", web, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+
+let commit;
+let css;
+try {
+  commit = git("rev-parse", "--verify", `${ref}^{commit}`).trim();
+  css = git("show", `${commit}:${TOKENS_PATH}`);
+} catch (e) {
+  console.error(`Could not read ${TOKENS_PATH} at "${ref}" in ${web}:\n${e.stderr ?? e.message}`);
+  process.exit(2);
+}
+
+const generated = generate(css, { repository: "51Eat/web", path: TOKENS_PATH, commit });
+const outputs = [
+  [path.join(root, "src", "tokens.generated.ts"), generated],
+  [path.join(root, "scripts", "tokens.source.css"), css],
+];
+
+if (check) {
+  const stale = outputs.filter(([file, content]) => !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content);
+  if (stale.length) {
+    console.error(`Out of date with ${commit}:\n${stale.map(([f]) => `  ${path.relative(root, f)}`).join("\n")}`);
+    process.exit(1);
+  }
+  console.log(`Up to date with ${TOKENS_PATH} @ ${commit}`);
+} else {
+  for (const [file, content] of outputs) fs.writeFileSync(file, content);
+  console.log(`Wrote ${outputs.map(([f]) => path.relative(root, f)).join(", ")} from ${ref} @ ${commit}`);
+}
