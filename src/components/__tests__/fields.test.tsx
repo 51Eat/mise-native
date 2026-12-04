@@ -1,0 +1,109 @@
+import { act, create } from 'react-test-renderer';
+import { StyleSheet, Switch as RNSwitch, TextInput as RNTextInput } from 'react-native';
+import { Switch } from '../Switch';
+import { TextField } from '../TextField';
+import { TextInput } from '../TextInput';
+
+const render = (el: React.ReactElement) => {
+  let r!: ReturnType<typeof create>;
+  act(() => {
+    r = create(el);
+  });
+  return r;
+};
+const texts = (r: ReturnType<typeof create>) => r.root.findAllByType('Text' as never).map((t) => t.props.children);
+
+describe('TextInput', () => {
+  test('draws Crimson Pro unless told otherwise, with pine selection and an ink-3 placeholder', () => {
+    const r = render(<TextInput testID="i" />);
+    const props = r.root.findByType(RNTextInput).props;
+    expect(StyleSheet.flatten(props.style)).toMatchObject({ fontFamily: 'CrimsonPro_400Regular', fontSize: 16, color: '#49423d' });
+    expect(props.selectionColor).toBe('#4a6843');
+    expect(props.placeholderTextColor).toBe('rgba(73, 66, 61, 0.48)');
+  });
+
+  test('a caller style wins over the defaults', () => {
+    const r = render(<TextInput testID="i" style={{ fontSize: 20 }} />);
+    expect(StyleSheet.flatten(r.root.findByType(RNTextInput).props.style).fontSize).toBe(20);
+  });
+});
+
+describe('TextField', () => {
+  const input = (r: ReturnType<typeof create>) => r.root.findByType(RNTextInput);
+  /** The bordered row around the input. */
+  const boxStyle = (r: ReturnType<typeof create>) =>
+    StyleSheet.flatten(r.root.findAll((n) => typeof n.type === 'string' && StyleSheet.flatten(n.props.style)?.borderWidth === 1)[0].props.style);
+
+  test('the label names the input for screen readers', () => {
+    const r = render(<TextField label="Price" value="" onChangeText={() => {}} testID="i" />);
+    expect(input(r).props.accessibilityLabel).toBe('Price');
+  });
+
+  test('an error replaces the help line', () => {
+    const r = render(<TextField label="Price" help="In dollars." error="Enter a price like 4.50" value="" onChangeText={() => {}} testID="i" />);
+    expect(texts(r)).toContain('Enter a price like 4.50');
+    expect(texts(r)).not.toContain('In dollars.');
+  });
+
+  test('help shows when there is no error', () => {
+    const r = render(<TextField label="Price" help="In dollars." value="" onChangeText={() => {}} testID="i" />);
+    expect(texts(r)).toContain('In dollars.');
+  });
+
+  test('an empty error string shows nothing', () => {
+    const r = render(<TextField label="Price" error="" value="" onChangeText={() => {}} testID="i" />);
+    expect(texts(r)).toEqual(['Price']);
+  });
+
+  test('focus gives the control the pine border and 3px ring; blur removes them and onFocus still fires', () => {
+    const onFocus = jest.fn();
+    const r = render(<TextField label="Price" value="" onChangeText={() => {}} onFocus={onFocus} testID="i" />);
+    const box = () => boxStyle(r);
+    expect(box().outlineWidth).toBeUndefined();
+    act(() => input(r).props.onFocus({}));
+    expect(box()).toMatchObject({ borderColor: '#4a6843', outlineWidth: 3, outlineColor: 'rgba(74, 104, 67, 0.45)' });
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    act(() => input(r).props.onBlur({}));
+    expect(box().outlineWidth).toBeUndefined();
+  });
+
+  test('an error border is tomato at rest and focus turns it pine', () => {
+    const r = render(<TextField label="Price" error="Enter a price" value="" onChangeText={() => {}} testID="i" />);
+    const box = () => boxStyle(r);
+    expect(box().borderColor).toBe('#b84328');
+    act(() => input(r).props.onFocus({}));
+    expect(box().borderColor).toBe('#4a6843');
+  });
+
+  test('the control is 40px, radius 6, and a disabled field is not editable', () => {
+    const r = render(<TextField label="Price" editable={false} value="" onChangeText={() => {}} testID="i" />);
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 6, backgroundColor: '#f3ede3' });
+    expect(input(r).props.editable).toBe(false);
+  });
+
+  test('a prefix is drawn but not part of the value', () => {
+    const r = render(<TextField label="Site" prefix="https://" value="51eat.co" onChangeText={() => {}} testID="i" />);
+    expect(texts(r)).toContain('https://');
+    expect(input(r).props.value).toBe('51eat.co');
+  });
+
+  test('inputComponent swaps the input, for masks', () => {
+    const Masked = jest.fn((_props: object) => null);
+    render(<TextField label="Phone" inputComponent={Masked} value="" onChangeText={() => {}} />);
+    expect(Masked.mock.calls[0][0]).toMatchObject({ accessibilityLabel: 'Phone' });
+  });
+});
+
+describe('Switch', () => {
+  test('on is pine, off is fleece-strong', () => {
+    const r = render(<Switch value onValueChange={() => {}} />);
+    const p = r.root.findByType(RNSwitch).props;
+    expect(p.trackColor).toEqual({ false: '#c3ae8d', true: '#4a6843' });
+    expect(p.ios_backgroundColor).toBe('#c3ae8d');
+  });
+
+  test('passes props through, including disabled', () => {
+    const r = render(<Switch value={false} disabled onValueChange={() => {}} />);
+    expect(r.root.findByType(RNSwitch).props.disabled).toBe(true);
+  });
+});

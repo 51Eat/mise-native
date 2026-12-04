@@ -1,0 +1,65 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TextField = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+// Mise Field (§5): label in caps above, a 40px control, help or error 14px
+// below, focus is the pine ring. Errors name the fix, not the failure
+// (R14.2/R20): write "Enter a price like 4.50", not "Invalid price".
+const react_1 = require("react");
+const react_native_1 = require("react-native");
+const mobile_1 = require("../mobile");
+const tokens_generated_1 = require("../tokens.generated");
+const TextInput_1 = require("./TextInput");
+exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, help, prefix, inputComponent: Input = TextInput_1.TextInput, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props }, ref) {
+    const [focused, setFocused] = (0, react_1.useState)(false);
+    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.container, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.label, children: label }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [
+                    styles.box,
+                    multiline && styles.boxMultiline,
+                    !editable && styles.boxDisabled,
+                    error ? styles.boxInvalid : null,
+                    focused && styles.boxFocused,
+                ], children: [prefix ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.prefix, children: prefix }) : null, (0, jsx_runtime_1.jsx)(Input, { ref: ref, ...props, multiline: multiline, editable: editable, accessibilityLabel: accessibilityLabel ?? label, onFocus: (e) => {
+                            setFocused(true);
+                            onFocus?.(e);
+                        }, onBlur: (e) => {
+                            setFocused(false);
+                            onBlur?.(e);
+                        }, style: [styles.input, multiline && styles.inputMultiline, !editable && styles.inputDisabled, style] })] }), error ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { accessibilityLiveRegion: "polite", style: [styles.note, styles.error], children: error })) : help ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [styles.note, styles.help], children: help })) : null] }));
+});
+const styles = react_native_1.StyleSheet.create({
+    container: { gap: 4 },
+    label: {
+        fontFamily: mobile_1.fonts.display.bold,
+        fontSize: tokens_generated_1.fontSize.label,
+        letterSpacing: tokens_generated_1.fontSize.label * 0.12,
+        textTransform: 'uppercase',
+        color: tokens_generated_1.ink.ink1,
+    },
+    box: {
+        minHeight: tokens_generated_1.height.control,
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 12,
+        backgroundColor: tokens_generated_1.surfaces.paper,
+        borderWidth: 1,
+        borderColor: tokens_generated_1.surfaces.borderStrong,
+        borderRadius: tokens_generated_1.radius.control,
+    },
+    boxMultiline: { minHeight: 96, alignItems: 'flex-start' },
+    boxDisabled: { backgroundColor: tokens_generated_1.surfaces.tint },
+    boxInvalid: { borderColor: tokens_generated_1.palette.tomato },
+    boxFocused: {
+        borderColor: tokens_generated_1.palette.pine,
+        outlineWidth: mobile_1.control.focusRingWidth,
+        outlineColor: mobile_1.control.focusRingColor,
+        outlineStyle: 'solid',
+        outlineOffset: 0,
+    },
+    prefix: { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink2, marginRight: 2 },
+    input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0 },
+    inputMultiline: { paddingTop: 10, paddingBottom: 10, textAlignVertical: 'top' },
+    inputDisabled: { color: tokens_generated_1.ink.ink2 },
+    note: { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.meta, lineHeight: 18 },
+    error: { color: tokens_generated_1.palette.tomato },
+    help: { color: tokens_generated_1.ink.ink2 },
+});

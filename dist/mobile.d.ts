@@ -52,8 +52,9 @@ export declare const control: {
 };
 /**
  * Android elevation for the one Mise shadow, the overlay layer (R3.4).
- * Mise has no elevation scale; this is the closest platform shadow to
- * `0 12px 32px`, picked by eye on the Android emulator.
+ * Mise has no elevation scale. 12 is a judgement call at the closest platform
+ * shadow to `0 12px 32px`. It has not been checked on a device yet: the step 2a
+ * emulator screenshots confirm it or change it.
  */
 export declare const elevation: {
     readonly overlay: 12;

@@ -1,6 +1,6 @@
 # @51eat/mise-native
 
-Mise, the 51Eat design language, for the React Native apps. Step 1 of 51EAT-430: generated tokens, hand-written mobile values and the Android theme config plugin. No components yet.
+Mise, the 51Eat design language, for the React Native apps. Tokens, hand-written mobile values, the Android theme config plugin and the core primitives (step 2a of 51EAT-430): `TextInput`, `TextField`, `Button`, `Icon`, `Switch`.
 
 ```js
 // app.json plugins
@@ -9,13 +9,15 @@ Mise, the 51Eat design language, for the React Native apps. Step 1 of 51EAT-430:
 
 ```ts
 import { palette, radius, height, fontSize, focus, control, hitSlop, overlayShadow, fonts } from '@51eat/mise-native';
+import { Button, TextField, TextInput, Switch, Icon } from '@51eat/mise-native';
 ```
 
 - `src/tokens.generated.ts`: generated from the web's `resources/js/mise/tokens.css`. Light only. The header names the web commit.
 - `src/mobile.ts`: hand-written, never touched by the sync. 44px touch targets and hitSlop, pine control colour, Android elevation, the font names the apps register with expo-font.
+- `src/components/`: the primitives. Every one draws rest, pressed, focus, disabled and working where they apply, from the tokens. Fonts stay in the apps; the primitives use the registered names in `fonts`.
 - `src/plugin/withAndroidTheme.ts`: sets Android's accent (cursor, selection handles, Alert buttons, Switch and checkbox tints) to pine.
 
-Fonts and Font Awesome Pro stay in the apps; they are licensed.
+Fonts and Font Awesome Pro stay in the apps; they are licensed. The package imports `react-native`, `expo-image` and `expo-symbols` (peers); the plugin is the separate `@51eat/mise-native/plugin` entry, so `expo/config-plugins` never reaches the Metro bundle.
 
 ## Install
 
