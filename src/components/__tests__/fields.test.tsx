@@ -167,6 +167,31 @@ describe('TextInput focus ring on Android (overlay in a wrapper)', () => {
     });
   });
 
+  test('the overlay covers the input\'s own laid-out frame, not the wrapper, and follows it when it changes', () => {
+    android(() => {
+      const r = render(<TextInput />);
+      focus(r);
+      // before any layout: the whole wrapper
+      expect(flat(overlay(r)!)).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 });
+      // the input rounds one pixel row lower than its wrapper: y 0.38dp, same height
+      act(() => r.root.findByType(RNTextInput).props.onLayout({ nativeEvent: { layout: { x: 0, y: 0.38, width: 300, height: 47.62 } } }));
+      expect(flat(overlay(r)!)).toEqual(expect.objectContaining({ position: 'absolute', left: 0, top: 0.38, width: 300, height: 47.62, borderWidth: 3 }));
+      expect(flat(overlay(r)!).bottom).toBeUndefined();
+      act(() => r.root.findByType(RNTextInput).props.onLayout({ nativeEvent: { layout: { x: 4, y: 1, width: 280, height: 96 } } }));
+      expect(flat(overlay(r)!)).toMatchObject({ left: 4, top: 1, width: 280, height: 96 });
+    });
+  });
+
+  test('a caller onLayout still runs on Android', () => {
+    android(() => {
+      const onLayout = jest.fn();
+      const r = render(<TextInput onLayout={onLayout} />);
+      const event = { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 40 } } };
+      act(() => r.root.findByType(RNTextInput).props.onLayout(event));
+      expect(onLayout).toHaveBeenCalledWith(event);
+    });
+  });
+
   test('invalid: the overlay is tomato', () => {
     android(() => {
       const r = render(<TextInput invalid />);

@@ -28,7 +28,8 @@ export interface MiseTextInputProps extends TextInputProps {
  *    width, zIndex); the input keeps the rest, height included. When the wrapper
  *    grows in its parent (`flex`, `flexGrow` or `flexBasis`) the input gets `flex: 1`,
  *    so it fills the wrapper: a multiline note with `flex: 1` still fills its column. The ref, props
- *    and `style` a caller passes are the same on both platforms. The EditText gets no
+ *    and `style` a caller passes (`onLayout` included) are the same on both platforms. The overlay
+ *    is placed from the input's own `onLayout` frame, not the wrapper's, so it covers the input's box exactly. The EditText gets no
  *    `borderRadius` or `outline*` of its own on Android: those keys are what
  *    made React Native swap its background drawable at focus and shift the text.
  */

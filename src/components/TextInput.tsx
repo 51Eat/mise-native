@@ -34,15 +34,18 @@ export interface MiseTextInputProps extends TextInputProps {
  *    width, zIndex); the input keeps the rest, height included. When the wrapper
  *    grows in its parent (`flex`, `flexGrow` or `flexBasis`) the input gets `flex: 1`,
  *    so it fills the wrapper: a multiline note with `flex: 1` still fills its column. The ref, props
- *    and `style` a caller passes are the same on both platforms. The EditText gets no
+ *    and `style` a caller passes (`onLayout` included) are the same on both platforms. The overlay
+ *    is placed from the input's own `onLayout` frame, not the wrapper's, so it covers the input's box exactly. The EditText gets no
  *    `borderRadius` or `outline*` of its own on Android: those keys are what
  *    made React Native swap its background drawable at focus and shift the text.
  */
 export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function TextInput(
-  { style, focusRing = true, invalid = false, onFocus, onBlur, ...props },
+  { style, focusRing = true, invalid = false, onFocus, onBlur, onLayout, ...props },
   ref,
 ) {
   const [focused, setFocused] = useState(false);
+  // The input's own frame inside the wrapper (Android), so the overlay covers exactly the input's box.
+  const [frame, setFrame] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const ringColor = invalid ? control.focusRingInsetErrorColor : control.focusRingInsetColor;
   const base = { fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink1 };
 
@@ -60,6 +63,13 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
         setFocused(false);
         onBlur?.(e);
       }}
+      onLayout={(e) => {
+        if (focusRing && Platform.OS === 'android') {
+          const { x, y, width, height } = e.nativeEvent.layout;
+          setFrame((f) => (f && f.x === x && f.y === y && f.width === width && f.height === height ? f : { x, y, width, height }));
+        }
+        onLayout?.(e);
+      }}
       style={inputStyle as TextInputProps['style']}
     />
   );
@@ -75,7 +85,9 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
             accessible={false}
             importantForAccessibility="no"
             style={[
-              StyleSheet.absoluteFill,
+              // Before the first layout the whole wrapper; after it the input's own rounded frame. The wrapper and the
+              // input round to pixels separately, so the wrapper can end a pixel row short of the input's bottom border.
+              frame ? { position: 'absolute', left: frame.x, top: frame.y, width: frame.width, height: frame.height } : StyleSheet.absoluteFill,
               { borderWidth: control.focusRingWidth, borderColor: ringColor, borderRadius: inner.borderRadius ?? radius.control },
             ]}
           />
