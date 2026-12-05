@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { act, create } from 'react-test-renderer';
 import { Platform, StyleSheet, Switch as RNSwitch, TextInput as RNTextInput } from 'react-native';
 import { Switch } from '../Switch';
@@ -82,6 +83,117 @@ describe('TextInput focus ring', () => {
     const r = render(<TextField label="Price" value="" onChangeText={() => {}} />);
     act(() => input(r).props.onFocus({}));
     expect(style(r).outlineWidth).toBeUndefined();
+  });
+});
+
+describe('TextInput focus ring on Android (overlay in a wrapper)', () => {
+  type Json = { type: string; props: { style?: unknown; pointerEvents?: string }; children: Json[] | null };
+  const android = (run: () => void) => {
+    const spy = jest.replaceProperty(Platform, 'OS', 'android');
+    try {
+      run();
+    } finally {
+      spy.restore();
+    }
+  };
+  const tree = (r: ReturnType<typeof create>) => r.toJSON() as Json;
+  const flat = (n: Json) => StyleSheet.flatten(n.props.style as never) as Record<string, unknown>;
+  const inputNode = (r: ReturnType<typeof create>) => tree(r).children!.find((c) => c.type === 'TextInput')!;
+  const overlay = (r: ReturnType<typeof create>) => tree(r).children!.find((c) => c.type !== 'TextInput');
+  const focus = (r: ReturnType<typeof create>) => act(() => r.root.findByType(RNTextInput).props.onFocus({}));
+
+  test('the layout keys of style go on the wrapper, everything else stays on the input', () => {
+    android(() => {
+      const r = render(
+        <TextInput
+          style={{ margin: 4, marginTop: 8, flex: 1, alignSelf: 'stretch', position: 'absolute', top: 2, width: 200, maxWidth: 300, zIndex: 2, height: 52, paddingHorizontal: 12, borderWidth: 1, borderRadius: 10, backgroundColor: '#fff' }}
+        />,
+      );
+      expect(flat(tree(r))).toEqual({ margin: 4, marginTop: 8, flex: 1, alignSelf: 'stretch', position: 'absolute', top: 2, width: 200, maxWidth: 300, zIndex: 2 });
+      expect(flat(inputNode(r))).toMatchObject({ height: 52, paddingHorizontal: 12, borderWidth: 1, borderRadius: 10, backgroundColor: '#fff', fontFamily: 'CrimsonPro_400Regular', fontSize: 16 });
+      for (const key of ['margin', 'marginTop', 'flex', 'alignSelf', 'position', 'top', 'width', 'maxWidth', 'zIndex']) expect(flat(inputNode(r))[key]).toBeUndefined();
+    });
+  });
+
+  test('the EditText gets no outline or radius of its own, which is what shifted the text', () => {
+    android(() => {
+      const r = render(<TextInput />);
+      const keys = Object.keys(flat(inputNode(r)));
+      expect(keys.filter((k) => k.startsWith('outline') || k === 'borderRadius')).toEqual([]);
+      focus(r);
+      expect(Object.keys(flat(inputNode(r))).sort()).toEqual(keys.sort());
+    });
+  });
+
+  test('the overlay exists only while focused: 3px pine at 45%, inset over the whole input, touches pass through', () => {
+    android(() => {
+      const r = render(<TextInput />);
+      expect(overlay(r)).toBeUndefined();
+      focus(r);
+      const o = overlay(r)!;
+      expect(o.props.pointerEvents).toBe('none');
+      expect(flat(o)).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 3, borderColor: 'rgba(74, 104, 67, 0.45)', borderRadius: 6 });
+      act(() => r.root.findByType(RNTextInput).props.onBlur({}));
+      expect(overlay(r)).toBeUndefined();
+    });
+  });
+
+  test('invalid: the overlay is tomato', () => {
+    android(() => {
+      const r = render(<TextInput invalid />);
+      focus(r);
+      expect(flat(overlay(r)!).borderColor).toBe('rgba(184, 67, 40, 0.45)');
+    });
+  });
+
+  test('the overlay follows the radius the caller gave the input', () => {
+    android(() => {
+      const r = render(<TextInput style={{ borderRadius: 14 }} />);
+      focus(r);
+      expect(flat(overlay(r)!).borderRadius).toBe(14);
+    });
+  });
+
+  test('focusRing={false} adds no wrapper and no overlay', () => {
+    android(() => {
+      const r = render(<TextInput focusRing={false} style={{ margin: 4 }} />);
+      focus(r);
+      expect(tree(r).type).toBe('TextInput');
+      expect(flat(tree(r)).margin).toBe(4);
+    });
+  });
+
+  test('props, callbacks and the forwarded ref are the same as without the wrapper', () => {
+    android(() => {
+      const onFocus = jest.fn();
+      const onBlur = jest.fn();
+      const ref = createRef<RNTextInput>();
+      const r = render(<TextInput ref={ref} placeholder="Name" maxLength={20} onFocus={onFocus} onBlur={onBlur} />);
+      expect(ref.current).not.toBeNull();
+      const props = r.root.findByType(RNTextInput).props;
+      expect(props).toMatchObject({ placeholder: 'Name', maxLength: 20, selectionColor: '#4a6843' });
+      focus(r);
+      expect(onFocus).toHaveBeenCalledTimes(1);
+      act(() => r.root.findByType(RNTextInput).props.onBlur({}));
+      expect(onBlur).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  test('inside a TextField on Android there is one ring, on the field box, and no wrapper or overlay', () => {
+    android(() => {
+      const r = render(<TextField label="Price" value="" onChangeText={() => {}} />);
+      focus(r);
+      const rings = r.root.findAll((n) => typeof n.type === 'string' && (StyleSheet.flatten(n.props.style) as Record<string, unknown> | undefined)?.borderWidth === 3);
+      expect(rings).toHaveLength(0);
+      expect(r.root.findAll((n) => typeof n.type === 'string' && (StyleSheet.flatten(n.props.style) as Record<string, unknown> | undefined)?.outlineWidth === 3)).not.toHaveLength(0);
+    });
+  });
+
+  test('iOS keeps the outline path: no wrapper, no overlay', () => {
+    const r = render(<TextInput />);
+    focus(r);
+    expect(tree(r).type).toBe('TextInput');
+    expect(flat(tree(r))).toMatchObject({ outlineWidth: 3, outlineOffset: -3 });
   });
 });
 
