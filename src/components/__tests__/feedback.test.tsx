@@ -4,7 +4,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ActionSheetHost, dismissActionSheet, showActionSheet } from '../ActionSheet';
 import { Notice } from '../Notice';
 import { StatusPill } from '../StatusPill';
-import { Toast, dismissToast, showToast } from '../Toast';
+import { View } from 'react-native';
+import { Toast, dismissToast, showToast, useToastAnchor } from '../Toast';
 
 const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } };
 const render = (el: React.ReactElement) => {
@@ -163,6 +164,120 @@ describe('Toast', () => {
     expect(bottomOf(r)).toBe(34 + 49 + 16);
     act(() => showToast('Saved', { bottomOffset: -20 }));
     expect(bottomOf(r)).toBe(34 + 49 + 16);
+  });
+});
+
+describe('Toast anchor', () => {
+  const WINDOW_H = 844;
+  const TOAST_H = 60;
+  let anchorTop = 0;
+  let measureAnswers = true;
+  let drawnExtra = 0;
+
+  /** A toast and a bar. The mock answers measureInWindow the way a device would: the toast's top comes from the `bottom` it was last drawn with, the bar's from `anchorTop`. */
+  const Screen = ({ mounted = true }: { mounted?: boolean }) => {
+    const ref = useToastAnchor('bar');
+    return (
+      <>
+        <Toast />
+        {mounted ? <View ref={ref} testID="bar" /> : null}
+      </>
+    );
+  };
+  const setup = (mounted = true) => {
+    let r!: ReturnType<typeof create>;
+    // React Native's jest mock of View is a class whose measureInWindow is a shared jest.fn; answer it per instance.
+    const measure = (View as unknown as { prototype: { measureInWindow: jest.Mock } }).prototype.measureInWindow;
+    measure.mockImplementation(function (this: { props: { testID?: string } }, cb: (x: number, y: number, w: number, h: number) => void) {
+      if (!measureAnswers) return;
+      // The toast is measured where it was first drawn: the default floor (safe area 34 + tab bar + 16) plus its bottomOffset.
+      if (this.props.testID === 'mise-toast') cb(0, WINDOW_H - (34 + (Platform.OS === 'ios' ? 49 : 80) + 16 + drawnExtra) - TOAST_H, 390, TOAST_H);
+      if (this.props.testID === 'bar') cb(0, anchorTop, 390, 100);
+    });
+    const toastBottom = () => StyleSheet.flatten(r.root.findAll((n) => n.props.pointerEvents !== undefined)[0].props.style).bottom as number;
+    act(() => {
+      r = create(
+        <SafeAreaProvider initialMetrics={metrics}>
+          <Screen mounted={mounted} />
+        </SafeAreaProvider>
+      );
+    });
+    return { r, toastBottom };
+  };
+  beforeEach(() => {
+    jest.useFakeTimers();
+    act(() => dismissToast());
+    anchorTop = 700;
+    measureAnswers = true;
+    drawnExtra = 0;
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    (View as unknown as { prototype: { measureInWindow: jest.Mock } }).prototype.measureInWindow.mockReset();
+  });
+
+  test.each(['ios', 'android'] as const)('%s: the toast bottom edge ends 8dp above the bar top, whatever the tab bar and safe area add by default', (os) => {
+    withPlatform(os, () => {
+      const { r, toastBottom } = setup();
+      act(() => showToast('Saved', { anchor: 'bar' }));
+      // window height 844, bar top 700, so the toast bottom is at 692 and its distance from the window's bottom is 152
+      expect(toastBottom()).toBe(WINDOW_H - (anchorTop - 8));
+      expect(texts(r)).toEqual(['Saved']);
+    });
+  });
+
+  test('it follows the bar: a taller bar (a higher top) lifts the toast by the same amount', () => {
+    const { toastBottom } = setup();
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    const low = toastBottom();
+    anchorTop = 640;
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    expect(toastBottom() - low).toBe(60);
+  });
+
+  test('bottomOffset still adds extra space above the anchored position', () => {
+    const { toastBottom } = setup();
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    const plain = toastBottom();
+    drawnExtra = 20;
+    act(() => showToast('Saved', { anchor: 'bar', bottomOffset: 20 }));
+    expect(toastBottom() - plain).toBe(20);
+  });
+
+  test('the position is for that toast only: the next toast without an anchor is at the default again', () => {
+    const { toastBottom } = setup();
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    act(() => showToast('Saved'));
+    expect(toastBottom()).toBe(34 + 49 + 16);
+  });
+
+  test('an anchor key nothing is registered under falls back to the default position', () => {
+    const { r, toastBottom } = setup();
+    act(() => showToast('Saved', { anchor: 'nothing-here' }));
+    expect(toastBottom()).toBe(34 + 49 + 16);
+    expect(texts(r)).toEqual(['Saved']);
+  });
+
+  test('a bar that unmounted is no longer an anchor', () => {
+    const { r, toastBottom } = setup();
+    act(() =>
+      r.update(
+        <SafeAreaProvider initialMetrics={metrics}>
+          <Screen mounted={false} />
+        </SafeAreaProvider>,
+      ),
+    );
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    expect(toastBottom()).toBe(34 + 49 + 16);
+  });
+
+  test('if the measurement never answers, the toast shows at the default position after 250ms and still goes away', () => {
+    measureAnswers = false;
+    const { r, toastBottom } = setup();
+    act(() => showToast('Saved', { anchor: 'bar' }));
+    expect(toastBottom()).toBe(34 + 49 + 16);
+    act(() => jest.advanceTimersByTime(250 + 2600 + 400));
+    expect(texts(r)).toEqual([]);
   });
 });
 

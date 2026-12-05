@@ -1,3 +1,5 @@
+import { type RefObject } from 'react';
+import { View } from 'react-native';
 export interface ToastOptions {
     /** One action, such as UNDO. Pressing it dismisses the toast. */
     action?: {
@@ -19,7 +21,26 @@ export interface ToastOptions {
      * toast without it goes back to the default.
      */
     bottomOffset?: number;
+    /**
+     * The key of a view registered with `useToastAnchor`, usually a bar the screen pins to its
+     * bottom (a sticky "UPDATE RSVP" bar). The toast's bottom edge is then placed 8dp above that
+     * view's top edge, from its measured position in the window, the same on iOS and Android;
+     * `aboveTabBar` and the safe area no longer matter, and `bottomOffset` still adds extra space
+     * above that. The toast waits for the measurement (at most 250ms) before it fades in. If no
+     * view is registered under the key, or it cannot be measured, the toast sits at the
+     * default position. A key, not a ref, so it can travel in a route param to the screen that shows the toast.
+     */
+    anchor?: string;
 }
+/**
+ * Registers a view as a toast anchor while the calling component is mounted. Attach the returned ref
+ * to the view a toast must stay above:
+ *
+ *   const barRef = useToastAnchor('event-cta');
+ *   <View ref={barRef}>…sticky bar…</View>
+ *   showToast('You're going', { anchor: 'event-cta' });
+ */
+export declare function useToastAnchor(key: string): RefObject<View | null>;
 /** Shows a toast. The latest one replaces whatever is showing. Needs <Toast /> mounted. */
 export declare function showToast(message: string, options?: ToastOptions): void;
 /** Removes the toast now. */

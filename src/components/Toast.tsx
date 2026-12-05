@@ -5,10 +5,10 @@
 //
 // A plain toast stays 2.6s and ignores touches. With an action (UNDO, R14.1) it
 // stays 8s and the action is a button on the surface, so it can be pressed.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { fonts, overlayShadow, tabBarHeight, toastDuration, toastGap } from '../mobile';
+import { fonts, overlayShadow, tabBarHeight, toastAnchorGap, toastAnchorTimeout, toastDuration, toastGap } from '../mobile';
 import { duration, fontSize, ink, palette, radius } from '../tokens.generated';
 import { createStore } from '../lib/store';
 import { Button } from './Button';
@@ -31,6 +31,37 @@ export interface ToastOptions {
    * toast without it goes back to the default.
    */
   bottomOffset?: number;
+  /**
+   * The key of a view registered with `useToastAnchor`, usually a bar the screen pins to its
+   * bottom (a sticky "UPDATE RSVP" bar). The toast's bottom edge is then placed 8dp above that
+   * view's top edge, from its measured position in the window, the same on iOS and Android;
+   * `aboveTabBar` and the safe area no longer matter, and `bottomOffset` still adds extra space
+   * above that. The toast waits for the measurement (at most 250ms) before it fades in. If no
+   * view is registered under the key, or it cannot be measured, the toast sits at the
+   * default position. A key, not a ref, so it can travel in a route param to the screen that shows the toast.
+   */
+  anchor?: string;
+}
+
+const toastAnchors = new Map<string, RefObject<View | null>>();
+
+/**
+ * Registers a view as a toast anchor while the calling component is mounted. Attach the returned ref
+ * to the view a toast must stay above:
+ *
+ *   const barRef = useToastAnchor('event-cta');
+ *   <View ref={barRef}>…sticky bar…</View>
+ *   showToast('You're going', { anchor: 'event-cta' });
+ */
+export function useToastAnchor(key: string): RefObject<View | null> {
+  const ref = useRef<View>(null);
+  useEffect(() => {
+    toastAnchors.set(key, ref);
+    return () => {
+      if (toastAnchors.get(key) === ref) toastAnchors.delete(key);
+    };
+  }, [key]);
+  return ref;
 }
 
 interface ToastState extends ToastOptions {
@@ -52,35 +83,76 @@ export function dismissToast() {
 }
 
 export function Toast() {
-  const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0 } = toastStore.use();
+  const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0, anchor } = toastStore.use();
   const { bottom } = useSafeAreaInsets();
   const opacity = useRef(new Animated.Value(0)).current;
+  const wrapRef = useRef<View>(null);
+  // Where the measured anchor put this toast, for the toast with this id only.
+  const [placed, setPlaced] = useState<{ id: number; bottom: number } | null>(null);
+  const extra = Math.max(0, bottomOffset);
+  const floor = bottom + (aboveTabBar ? (Platform.OS === 'ios' ? tabBarHeight.ios : tabBarHeight.android) : 0) + toastGap + extra;
 
   useEffect(() => {
     if (!message) return;
     opacity.setValue(0);
-    Animated.timing(opacity, { toValue: 1, duration: duration.overlay, useNativeDriver: true }).start();
-    const hide = setTimeout(
-      () => {
-        Animated.timing(opacity, { toValue: 0, duration: duration.overlay, useNativeDriver: true }).start(() => {
-          // A newer toast has bumped `id`; leave it alone.
-          toastStore.set((s) => (s.id === id ? { message: null, id } : s));
+    let hide: ReturnType<typeof setTimeout> | undefined;
+    let guard: ReturnType<typeof setTimeout> | undefined;
+    let live = true;
+
+    const show = () => {
+      if (!live) return;
+      Animated.timing(opacity, { toValue: 1, duration: duration.overlay, useNativeDriver: true }).start();
+      hide = setTimeout(
+        () => {
+          Animated.timing(opacity, { toValue: 0, duration: duration.overlay, useNativeDriver: true }).start(() => {
+            // A newer toast has bumped `id`; leave it alone.
+            toastStore.set((s) => (s.id === id ? { message: null, id } : s));
+          });
+        },
+        ms ?? (action ? toastDuration.withAction : toastDuration.plain),
+      );
+    };
+
+    const anchorView = anchor ? toastAnchors.get(anchor)?.current : null;
+    const self = wrapRef.current;
+    if (!anchorView || !self) {
+      show();
+    } else {
+      let settled = false;
+      const settle = (placedBottom: number | null) => {
+        if (settled || !live) return;
+        settled = true;
+        clearTimeout(guard);
+        if (placedBottom !== null) setPlaced({ id, bottom: placedBottom });
+        show();
+      };
+      guard = setTimeout(() => settle(null), toastAnchorTimeout);
+      // The toast is drawn once at the default position and measured there; its bottom is then moved
+      // by how far it is from the target, so nothing assumes how the root view lines up with the window.
+      self.measureInWindow((_x, y, _w, h) => {
+        anchorView.measureInWindow((_ax, anchorTop) => {
+          const target = anchorTop - toastAnchorGap - extra;
+          settle(Math.max(0, floor + (y + h - target)));
         });
-      },
-      ms ?? (action ? toastDuration.withAction : toastDuration.plain),
-    );
-    return () => clearTimeout(hide);
+      });
+    }
+    return () => {
+      live = false;
+      clearTimeout(hide);
+      clearTimeout(guard);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   if (!message) return null;
-  const floor = bottom + (aboveTabBar ? (Platform.OS === 'ios' ? tabBarHeight.ios : tabBarHeight.android) : 0) + toastGap + Math.max(0, bottomOffset);
   return (
     <Animated.View
+      ref={wrapRef}
+      testID="mise-toast"
       // A plain toast must not eat touches meant for the screen under it.
       pointerEvents={action ? 'box-none' : 'none'}
       accessibilityLiveRegion="polite"
-      style={[styles.wrap, { bottom: floor, opacity }]}
+      style={[styles.wrap, { bottom: placed?.id === id ? placed.bottom : floor, opacity }]}
     >
       <View style={styles.toast}>
         <Text style={styles.text}>{message}</Text>

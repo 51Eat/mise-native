@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.toastGap = exports.toastDuration = exports.tabBarHeight = exports.scrim = exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
+exports.toastAnchorTimeout = exports.toastAnchorGap = exports.toastGap = exports.toastDuration = exports.tabBarHeight = exports.scrim = exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
 exports.hitSlopTo44 = hitSlopTo44;
 exports.withAlpha = withAlpha;
 exports.blend = blend;
@@ -167,3 +167,7 @@ exports.tabBarHeight = { ios: 49, android: 80 };
 exports.toastDuration = { plain: 2600, withAction: 8000 };
 /** Spacing between a toast and whatever it floats above. Mise spacing is multiples of 4 (R3.1). */
 exports.toastGap = 16;
+/** The gap between a toast's bottom edge and the top edge of the view it is anchored above (`showToast`'s `anchor`). Multiple of 4 (R3.1). */
+exports.toastAnchorGap = 8;
+/** How long a toast waits for its anchor to be measured before it shows at the default position, in ms. */
+exports.toastAnchorTimeout = 250;

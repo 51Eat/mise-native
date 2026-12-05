@@ -172,4 +172,8 @@ export declare const toastDuration: {
 };
 /** Spacing between a toast and whatever it floats above. Mise spacing is multiples of 4 (R3.1). */
 export declare const toastGap = 16;
+/** The gap between a toast's bottom edge and the top edge of the view it is anchored above (`showToast`'s `anchor`). Multiple of 4 (R3.1). */
+export declare const toastAnchorGap = 8;
+/** How long a toast waits for its anchor to be measured before it shows at the default position, in ms. */
+export declare const toastAnchorTimeout = 250;
 export {};
