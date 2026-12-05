@@ -11,7 +11,7 @@ const tokens_generated_1 = require("../tokens.generated");
  * React Native's TextInput with Mise's body face. Without a family, Android
  * draws typed text and placeholders in Roboto next to Crimson Pro labels.
  * Colours follow Mise: ink-1 text, ink-3 placeholder (meta only, R8.2), pine
- * selection and the pine focus ring. Every default can be overridden by `style`
+ * selection and the pine focus ring (full-strength, 3px, inset; tomato when `invalid`). Every default can be overridden by `style`
  * and the colour props.
  *
  * The focus ring is drawn two ways, because React Native 0.83 draws `outline*`
@@ -32,7 +32,7 @@ const tokens_generated_1 = require("../tokens.generated");
  */
 exports.TextInput = (0, react_1.forwardRef)(function TextInput({ style, focusRing = true, invalid = false, onFocus, onBlur, ...props }, ref) {
     const [focused, setFocused] = (0, react_1.useState)(false);
-    const ringColor = invalid ? mobile_1.control.focusRingErrorColor : mobile_1.control.focusRingColor;
+    const ringColor = invalid ? mobile_1.control.focusRingInsetErrorColor : mobile_1.control.focusRingInsetColor;
     const base = { fontFamily: mobile_1.fonts.body.regular, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.ink1 };
     const input = (inputStyle) => ((0, jsx_runtime_1.jsx)(react_native_1.TextInput, { ref: ref, placeholderTextColor: tokens_generated_1.ink.ink3, selectionColor: mobile_1.control.accent, ...props, onFocus: (e) => {
             setFocused(true);

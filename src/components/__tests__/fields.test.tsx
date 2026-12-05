@@ -39,7 +39,7 @@ describe('TextInput focus ring', () => {
     const r = render(<TextInput onFocus={onFocus} onBlur={onBlur} />);
     expect(style(r).outlineWidth).toBe(0);
     act(() => input(r).props.onFocus({}));
-    expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: 'rgba(74, 104, 67, 0.45)', outlineOffset: -3 });
+    expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: '#4a6843', outlineOffset: -3 });
     expect(onFocus).toHaveBeenCalledTimes(1);
     act(() => input(r).props.onBlur({}));
     expect(style(r).outlineWidth).toBe(0);
@@ -55,14 +55,14 @@ describe('TextInput focus ring', () => {
     const changed = Object.keys(rest).filter((k) => (rest as Record<string, unknown>)[k] !== (focused as Record<string, unknown>)[k]);
     expect(changed).toEqual(['outlineWidth']);
     // radius, colour and offset are present before the first focus, so the background swap happens once, before layout
-    expect(rest).toMatchObject({ borderRadius: 6, outlineWidth: 0, outlineColor: 'rgba(74, 104, 67, 0.45)', outlineStyle: 'solid', outlineOffset: -3 });
+    expect(rest).toMatchObject({ borderRadius: 6, outlineWidth: 0, outlineColor: '#4a6843', outlineStyle: 'solid', outlineOffset: -3 });
   });
 
-  test('invalid: the ring is tomato from the first render and only its width changes on focus, so the error border is not covered by pine', () => {
+  test('invalid: the ring is full-strength tomato from the first render and only its width changes on focus, so the error border is not covered by pine', () => {
     const r = render(<TextInput invalid />);
-    expect(style(r)).toMatchObject({ outlineWidth: 0, outlineColor: 'rgba(184, 67, 40, 0.45)' });
+    expect(style(r)).toMatchObject({ outlineWidth: 0, outlineColor: '#b84328' });
     act(() => input(r).props.onFocus({}));
-    expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: 'rgba(184, 67, 40, 0.45)' });
+    expect(style(r)).toMatchObject({ outlineWidth: 3, outlineColor: '#b84328' });
     act(() => input(r).props.onBlur({}));
     expect(style(r).outlineWidth).toBe(0);
   });
@@ -154,14 +154,14 @@ describe('TextInput focus ring on Android (overlay in a wrapper)', () => {
     });
   });
 
-  test('the overlay exists only while focused: 3px pine at 45%, inset over the whole input, touches pass through', () => {
+  test('the overlay exists only while focused: 3px full-strength pine, inset over the whole input, touches pass through', () => {
     android(() => {
       const r = render(<TextInput />);
       expect(overlay(r)).toBeUndefined();
       focus(r);
       const o = overlay(r)!;
       expect(o.props.pointerEvents).toBe('none');
-      expect(flat(o)).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 3, borderColor: 'rgba(74, 104, 67, 0.45)', borderRadius: 6 });
+      expect(flat(o)).toMatchObject({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 3, borderColor: '#4a6843', borderRadius: 6 });
       act(() => r.root.findByType(RNTextInput).props.onBlur({}));
       expect(overlay(r)).toBeUndefined();
     });
@@ -171,7 +171,7 @@ describe('TextInput focus ring on Android (overlay in a wrapper)', () => {
     android(() => {
       const r = render(<TextInput invalid />);
       focus(r);
-      expect(flat(overlay(r)!).borderColor).toBe('rgba(184, 67, 40, 0.45)');
+      expect(flat(overlay(r)!).borderColor).toBe('#b84328');
     });
   });
 

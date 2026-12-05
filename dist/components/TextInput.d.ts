@@ -13,7 +13,7 @@ export interface MiseTextInputProps extends TextInputProps {
  * React Native's TextInput with Mise's body face. Without a family, Android
  * draws typed text and placeholders in Roboto next to Crimson Pro labels.
  * Colours follow Mise: ink-1 text, ink-3 placeholder (meta only, R8.2), pine
- * selection and the pine focus ring. Every default can be overridden by `style`
+ * selection and the pine focus ring (full-strength, 3px, inset; tomato when `invalid`). Every default can be overridden by `style`
  * and the colour props.
  *
  * The focus ring is drawn two ways, because React Native 0.83 draws `outline*`

@@ -63,9 +63,21 @@ export declare const control: {
     readonly accent: "#4a6843";
     /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
     readonly focusRingWidth: 3;
+    /**
+     * The halo of a ring drawn OUTSIDE a box: TextField's box (beside a solid pine border) and a
+     * focused Button. 45% pine, from tokens.css (R8.3).
+     */
     readonly focusRingColor: "rgba(74, 104, 67, 0.45)";
     /**
-     * The ring of a focused field that has an error: tomato at the same 45% as the pine ring.
+     * The ring of a bare TextInput, drawn INSIDE the input over its own border (iOS outline,
+     * Android overlay), at full strength: pine, or tomato when the field has an error. At 45% an inset
+     * band only tinted the tan border olive and read as neither pine nor tomato; TextField's solid
+     * border plus halo already read clearly, so those stay as they are.
+     */
+    readonly focusRingInsetColor: "#4a6843";
+    readonly focusRingInsetErrorColor: "#b84328";
+    /**
+     * The halo of TextField's box when it has an error: tomato at the same 45% as the pine halo.
      * Error wins over focus, so the red border is not covered and the field still reads as invalid.
      */
     readonly focusRingErrorColor: string;
