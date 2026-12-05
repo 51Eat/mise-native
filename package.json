@@ -1,6 +1,6 @@
 {
   "name": "@51eat/mise-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mise, the 51Eat design language, for the React Native apps: tokens, an Android theme config plugin and shared primitives.",
   "license": "UNLICENSED",
   "repository": {
