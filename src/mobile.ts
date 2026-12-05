@@ -4,7 +4,7 @@
 // translation of a token into React Native terms. Each one says which Mise
 // rule it follows or departs from.
 import type { ViewStyle } from 'react-native';
-import { duration, focus, height, palette, shadow, webFontFamily } from './tokens.generated';
+import { duration, focus, height, palette, shadow, surfaces, webFontFamily } from './tokens.generated';
 
 /** R8.4: hit targets are 44px on touch. R12.1: "below 960 … all targets 44px". */
 export const touchTarget = 44;
@@ -35,6 +35,34 @@ export const hitSlop = {
   rowDense: hitSlopTo44({ height: height.rowDense }),
 } as const;
 
+/** A colour with an alpha, for tints of the palette (Notice's 8% tint, a category tint, the scrim, an error ring). Takes `#rrggbb`. */
+export function withAlpha(hex: string, alpha: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) throw new Error(`withAlpha: not a #rrggbb colour: ${hex}`);
+  const n = parseInt(m[1], 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/** `fg` laid over `bg` at `alpha`, as a solid #rrggbb. For a fill that must not show what is behind it. */
+export function blend(fg: string, bg: string, alpha: number): string {
+  const rgb = (hex: string) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex);
+    if (!m) throw new Error(`blend: not a #rrggbb colour: ${hex}`);
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const [f, b] = [rgb(fg), rgb(bg)];
+  return `#${f.map((v, i) => Math.round(v * alpha + b[i] * (1 - alpha)).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * R24.11 (web#630): a primary (tomato) button draws a 15px caps label, still
+ * 40px tall. Every other button label stays at the 11px label size. 15px is the
+ * card-title size in tokens.css; its tracking is looser than R2.2's .12em
+ * eyebrow so a long label such as "ADD TO BAG · $12.40" still fits beside a stepper.
+ */
+export const primaryLabel = { fontSize: 15, letterSpacing: 0.06, lineHeight: 20 } as const;
+
 /**
  * Control colour is pine (decision 4 of 51EAT-430, Mise R1 and R8.3): the Switch
  * on-state, checkboxes, the focus ring and Android's accent. Tomato stays the
@@ -44,13 +72,43 @@ export const control = {
   accent: palette.pine,
   /** R8.3: the ring is 3px. The width is in the rules, not in tokens.css. */
   focusRingWidth: 3,
+  /**
+   * The halo of a ring drawn OUTSIDE a box: TextField's box (beside a solid pine border) and a
+   * focused Button. 45% pine, from tokens.css (R8.3).
+   */
   focusRingColor: focus.ring,
+  /**
+   * The ring of a bare TextInput, drawn INSIDE the input over its own border (iOS outline,
+   * Android overlay), at full strength: pine, or tomato when the field has an error. At 45% an inset
+   * band only tinted the tan border olive and read as neither pine nor tomato; TextField's solid
+   * border plus halo already read clearly, so those stay as they are.
+   */
+  focusRingInsetColor: palette.pine,
+  focusRingInsetErrorColor: palette.tomato,
+  /**
+   * The halo of TextField's box when it has an error: tomato at the same 45% as the pine halo.
+   * Error wins over focus, so the red border is not covered and the field still reads as invalid.
+   */
+  focusRingErrorColor: withAlpha(palette.tomato, 0.45),
+  /**
+   * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
+   * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1
+   * against a paper card, over the 3:1 non-text minimum. iOS keeps fleece-strong.
+   */
+  switchOffTrackAndroid: blend(palette.stone, surfaces.paper, 0.72),
+  /**
+   * A disabled primary button: tomato at 50% over milk, as a solid, with a milk
+   * label. It keeps the action's colour and is plainly unavailable. Label contrast is
+   * 2.1:1, which WCAG exempts for disabled controls; the button is also announced as disabled.
+   */
+  disabledPrimary: blend(palette.tomato, palette.milk, 0.5),
 } as const;
 
 /**
  * Android elevation for the one Mise shadow, the overlay layer (R3.4).
- * Mise has no elevation scale; this is the closest platform shadow to
- * `0 12px 32px`, picked by eye on the Android emulator.
+ * Mise has no elevation scale. 12 is a judgement call at the closest platform
+ * shadow to `0 12px 32px`. It has not been checked on a device yet: the step 2a
+ * emulator screenshots confirm it or change it.
  */
 export const elevation = {
   overlay: 12,
