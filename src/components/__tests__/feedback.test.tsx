@@ -193,6 +193,9 @@ describe('Toast anchor', () => {
       // The toast is measured where it was first drawn: the default floor (safe area 34 + tab bar + 16) plus its bottomOffset.
       if (this.props.testID === 'mise-toast') cb(0, WINDOW_H - (34 + (Platform.OS === 'ios' ? 49 : 80) + 16 + drawnExtra) - TOAST_H, 390, TOAST_H);
       if (this.props.testID === 'bar') cb(0, anchorTop, 390, 100);
+      // Two screens registering the same key, for the cleanup test: the earlier one sits higher.
+      if (this.props.testID === 'bar-a') cb(0, 500, 390, 100);
+      if (this.props.testID === 'bar-b') cb(0, 700, 390, 100);
     });
     const toastBottom = () => StyleSheet.flatten(r.root.findAll((n) => n.props.pointerEvents !== undefined)[0].props.style).bottom as number;
     act(() => {
@@ -268,6 +271,33 @@ describe('Toast anchor', () => {
       ),
     );
     act(() => showToast('Saved', { anchor: 'bar' }));
+    expect(toastBottom()).toBe(34 + 49 + 16);
+  });
+
+  test('a screen that unmounts only clears the key if the key is still its own: a second screen under the same key stays the anchor', () => {
+    const Bar = ({ id }: { id: 'a' | 'b' }) => {
+      const ref = useToastAnchor('shared');
+      return <View ref={ref} testID={`bar-${id}`} />;
+    };
+    const tree = (a: boolean, b: boolean) => (
+      <SafeAreaProvider initialMetrics={metrics}>
+        <Toast />
+        {a ? <Bar id="a" /> : null}
+        {b ? <Bar id="b" /> : null}
+      </SafeAreaProvider>
+    );
+    const { r, toastBottom } = setup();
+    act(() => r.update(tree(true, true)));
+    // B registered after A, so B is the anchor: bar top 700.
+    act(() => showToast('Saved', { anchor: 'shared' }));
+    expect(toastBottom()).toBe(WINDOW_H - (700 - 8));
+    // A unmounts: its cleanup must not remove B's registration.
+    act(() => r.update(tree(false, true)));
+    act(() => showToast('Saved', { anchor: 'shared' }));
+    expect(toastBottom()).toBe(WINDOW_H - (700 - 8));
+    // B unmounts: nothing holds the key now, so the toast falls back to the default position.
+    act(() => r.update(tree(false, false)));
+    act(() => showToast('Saved', { anchor: 'shared' }));
     expect(toastBottom()).toBe(34 + 49 + 16);
   });
 
