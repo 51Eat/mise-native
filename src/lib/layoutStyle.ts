@@ -44,3 +44,13 @@ export function splitLayoutStyle(style: StyleProp<TextStyle>): { outer: ViewStyl
   for (const [key, value] of Object.entries(flat)) (OUTER_KEYS.has(key) ? outer : inner)[key] = value;
   return { outer: outer as ViewStyle, inner: inner as TextStyle };
 }
+
+/**
+ * Whether the keys that moved to a wrapper make it grow in its parent (`flex` or `flexGrow` above 0,
+ * or a `flexBasis`). The control inside then has to fill the wrapper, or it would stay at its own
+ * size: a multiline note given `flex: 1` to fill a column would stop filling it.
+ */
+export function growsInParent(outer: ViewStyle): boolean {
+  const { flex, flexGrow, flexBasis } = outer;
+  return (typeof flex === 'number' && flex > 0) || (typeof flexGrow === 'number' && flexGrow > 0) || (flexBasis !== undefined && flexBasis !== 'auto');
+}

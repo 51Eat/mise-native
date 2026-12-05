@@ -23,7 +23,9 @@ const tokens_generated_1 = require("../tokens.generated");
  *    drawn on top, so it stays inset and an `overflow: hidden` parent cannot
  *    clip it. The wrapper takes the keys of `style` that place a box in its
  *    parent (margins, flex, alignSelf, position and offsets, width, min and max
- *    width, zIndex); the input keeps the rest, height included. The ref, props
+ *    width, zIndex); the input keeps the rest, height included. When the wrapper
+ *    grows in its parent (`flex`, `flexGrow` or `flexBasis`) the input gets `flex: 1`,
+ *    so it fills the wrapper: a multiline note with `flex: 1` still fills its column. The ref, props
  *    and `style` a caller passes are the same on both platforms. The EditText gets no
  *    `borderRadius` or `outline*` of its own on Android: those keys are what
  *    made React Native swap its background drawable at focus and shift the text.
@@ -41,7 +43,7 @@ exports.TextInput = (0, react_1.forwardRef)(function TextInput({ style, focusRin
         }, style: inputStyle }));
     if (focusRing && react_native_1.Platform.OS === 'android') {
         const { outer, inner } = (0, layoutStyle_1.splitLayoutStyle)(style);
-        return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: outer, children: [input([base, inner]), focused ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { pointerEvents: "none", accessible: false, importantForAccessibility: "no", style: [
+        return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: outer, children: [input([base, inner, (0, layoutStyle_1.growsInParent)(outer) && { flex: 1 }]), focused ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { pointerEvents: "none", accessible: false, importantForAccessibility: "no", style: [
                         react_native_1.StyleSheet.absoluteFill,
                         { borderWidth: mobile_1.control.focusRingWidth, borderColor: ringColor, borderRadius: inner.borderRadius ?? tokens_generated_1.radius.control },
                     ] })) : null] }));

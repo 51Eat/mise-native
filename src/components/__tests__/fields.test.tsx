@@ -110,8 +110,37 @@ describe('TextInput focus ring on Android (overlay in a wrapper)', () => {
         />,
       );
       expect(flat(tree(r))).toEqual({ margin: 4, marginTop: 8, flex: 1, alignSelf: 'stretch', position: 'absolute', top: 2, width: 200, maxWidth: 300, zIndex: 2 });
-      expect(flat(inputNode(r))).toMatchObject({ height: 52, paddingHorizontal: 12, borderWidth: 1, borderRadius: 10, backgroundColor: '#fff', fontFamily: 'CrimsonPro_400Regular', fontSize: 16 });
-      for (const key of ['margin', 'marginTop', 'flex', 'alignSelf', 'position', 'top', 'width', 'maxWidth', 'zIndex']) expect(flat(inputNode(r))[key]).toBeUndefined();
+      expect(flat(inputNode(r))).toMatchObject({ flex: 1, height: 52, paddingHorizontal: 12, borderWidth: 1, borderRadius: 10, backgroundColor: '#fff', fontFamily: 'CrimsonPro_400Regular', fontSize: 16 });
+      // `flex` is also on the input here, as 1: see the flex-fill test below
+      for (const key of ['margin', 'marginTop', 'alignSelf', 'position', 'top', 'width', 'maxWidth', 'zIndex']) expect(flat(inputNode(r))[key]).toBeUndefined();
+    });
+  });
+
+  test('a multiline input with flex: 1 in a fixed-height column: the wrapper takes the flex and the input fills the wrapper', () => {
+    android(() => {
+      const r = render(<TextInput multiline style={{ flex: 1, minHeight: 96, padding: 12, textAlignVertical: 'top' }} />);
+      expect(flat(tree(r))).toEqual({ flex: 1 });
+      expect(flat(inputNode(r))).toMatchObject({ flex: 1, minHeight: 96, padding: 12 });
+    });
+  });
+
+  test.each([
+    ['flexGrow', { flexGrow: 1 }],
+    ['flexBasis', { flexBasis: 120 }],
+  ])('%s on the wrapper also makes the input fill it', (_name, extra) => {
+    android(() => {
+      const r = render(<TextInput style={extra} />);
+      expect(flat(inputNode(r)).flex).toBe(1);
+    });
+  });
+
+  test('without a growing key the input gets no flex, so it keeps its own height; height stays on the input', () => {
+    android(() => {
+      for (const style of [{ height: 52 }, { flex: 0, height: 52 }, { flexShrink: 1, alignSelf: 'stretch' as const, height: 52 }]) {
+        const r = render(<TextInput style={style} />);
+        expect(flat(inputNode(r)).flex).toBeUndefined();
+        expect(flat(inputNode(r)).height).toBe(52);
+      }
     });
   });
 

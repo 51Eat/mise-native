@@ -8,3 +8,9 @@ export declare function splitLayoutStyle(style: StyleProp<TextStyle>): {
     outer: ViewStyle;
     inner: TextStyle;
 };
+/**
+ * Whether the keys that moved to a wrapper make it grow in its parent (`flex` or `flexGrow` above 0,
+ * or a `flexBasis`). The control inside then has to fill the wrapper, or it would stay at its own
+ * size: a multiline note given `flex: 1` to fill a column would stop filling it.
+ */
+export declare function growsInParent(outer: ViewStyle): boolean;
