@@ -34,10 +34,10 @@ export const TextField = forwardRef<RNTextInput, TextFieldProps>(function TextFi
           styles.box,
           multiline && styles.boxMultiline,
           !editable && styles.boxDisabled,
-          error ? styles.boxInvalid : null,
           // Error wins over focus: the border stays tomato and the ring is tomato too.
+          error ? styles.boxInvalid : null,
           focused && styles.boxFocused,
-          focused && (error ? styles.boxFocusedInvalid : styles.boxFocusedPine),
+          focused && !error && styles.boxFocusedPine,
         ]}
       >
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
@@ -90,17 +90,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: surfaces.borderStrong,
     borderRadius: radius.control,
-  },
-  boxMultiline: { minHeight: 96, alignItems: 'flex-start' },
-  boxDisabled: { backgroundColor: surfaces.tint },
-  boxInvalid: { borderColor: palette.tomato },
-  boxFocused: {
-    outlineWidth: control.focusRingWidth,
+    // The ring's keys are always present and only the width changes on focus, as in TextInput.
+    outlineWidth: 0,
+    outlineColor: control.focusRingColor,
     outlineStyle: 'solid',
     outlineOffset: 0,
   },
-  boxFocusedPine: { borderColor: palette.pine, outlineColor: control.focusRingColor },
-  boxFocusedInvalid: { outlineColor: control.focusRingErrorColor },
+  boxMultiline: { minHeight: 96, alignItems: 'flex-start' },
+  boxDisabled: { backgroundColor: surfaces.tint },
+  boxInvalid: { borderColor: palette.tomato, outlineColor: control.focusRingErrorColor },
+  boxFocused: { outlineWidth: control.focusRingWidth },
+  boxFocusedPine: { borderColor: palette.pine },
   prefix: { fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink2, marginRight: 2 },
   // Font, size and colour are set here too, so an `inputComponent` that is not Mise's TextInput (a masked input) draws the same.
   input: { flex: 1, paddingVertical: 0, paddingHorizontal: 0, fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink1 },

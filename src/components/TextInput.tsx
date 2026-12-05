@@ -3,9 +3,6 @@ import { TextInput as RNTextInput, type TextInputProps } from 'react-native';
 import { control, fonts } from '../mobile';
 import { fontSize, ink, radius } from '../tokens.generated';
 
-/** Drawn when the ring is off: same keys as the focused ring, so focusing never changes the style's shape. */
-const RING_OFF = 'rgba(0, 0, 0, 0)';
-
 export interface MiseTextInputProps extends TextInputProps {
   /**
    * Draw the 3px pine focus ring (R8.3, R19.3) when focused. Default true.
@@ -24,12 +21,16 @@ export interface MiseTextInputProps extends TextInputProps {
  * selection and the pine focus ring. Every default can be overridden by `style`
  * and the colour props.
  *
- * The ring's style keys are set in every state and only `outlineColor` changes
- * on focus. Adding `borderRadius` and `outline*` at the moment of focus makes
- * React Native on Android swap the EditText's background drawable for a
- * composite one, and the swap re-applies the drawable's default padding over the
- * layout padding: the text jumps sideways. Setting them from the first render does
- * the swap before layout, once.
+ * The ring's style keys are set in every state and only `outlineWidth` changes
+ * on focus (0 at rest, 3 focused). The colour is chosen by `invalid` and does not
+ * change on focus. Two Android facts drive this (React Native 0.83, read from its
+ * source, not yet confirmed on a device):
+ *  - Adding `borderRadius` and `outline*` only at the moment of focus makes React
+ *    Native swap the EditText's background for a composite drawable, which
+ *    re-applies the drawable's default padding over the layout padding: the text
+ *    jumps sideways. Set from the first render, the swap happens once, before layout.
+ *  - Changing only `outlineColor` (transparent to pine) did not draw the ring on
+ *    Android. A width change from 0 is the transition that is known to draw.
  */
 export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function TextInput(
   { style, focusRing = true, invalid = false, onFocus, onBlur, ...props },
@@ -54,8 +55,8 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
         { fontFamily: fonts.body.regular, fontSize: fontSize.body, color: ink.ink1 },
         focusRing && {
           borderRadius: radius.control,
-          outlineWidth: control.focusRingWidth,
-          outlineColor: focused ? (invalid ? control.focusRingErrorColor : control.focusRingColor) : RING_OFF,
+          outlineWidth: focused ? control.focusRingWidth : 0,
+          outlineColor: invalid ? control.focusRingErrorColor : control.focusRingColor,
           outlineStyle: 'solid',
           // Negative: the ring sits inside the input's own bounds, so no ancestor clips it.
           outlineOffset: -control.focusRingWidth,

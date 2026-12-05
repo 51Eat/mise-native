@@ -16,11 +16,15 @@ export interface MiseTextInputProps extends TextInputProps {
  * selection and the pine focus ring. Every default can be overridden by `style`
  * and the colour props.
  *
- * The ring's style keys are set in every state and only `outlineColor` changes
- * on focus. Adding `borderRadius` and `outline*` at the moment of focus makes
- * React Native on Android swap the EditText's background drawable for a
- * composite one, and the swap re-applies the drawable's default padding over the
- * layout padding: the text jumps sideways. Setting them from the first render does
- * the swap before layout, once.
+ * The ring's style keys are set in every state and only `outlineWidth` changes
+ * on focus (0 at rest, 3 focused). The colour is chosen by `invalid` and does not
+ * change on focus. Two Android facts drive this (React Native 0.83, read from its
+ * source, not yet confirmed on a device):
+ *  - Adding `borderRadius` and `outline*` only at the moment of focus makes React
+ *    Native swap the EditText's background for a composite drawable, which
+ *    re-applies the drawable's default padding over the layout padding: the text
+ *    jumps sideways. Set from the first render, the swap happens once, before layout.
+ *  - Changing only `outlineColor` (transparent to pine) did not draw the ring on
+ *    Android. A width change from 0 is the transition that is known to draw.
  */
 export declare const TextInput: import("react").ForwardRefExoticComponent<MiseTextInputProps & import("react").RefAttributes<RNTextInput>>;
