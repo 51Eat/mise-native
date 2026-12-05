@@ -23,6 +23,14 @@ export interface ToastOptions {
    * has no tab bar (a pushed screen, a sheet) so the toast sits near the bottom edge.
    */
   aboveTabBar?: boolean;
+  /**
+   * Extra space in px above where the toast would otherwise sit (safe area, tab bar
+   * and gap already counted). Pass the height of whatever the screen pins to its
+   * bottom, such as a sticky "UPDATE RSVP" bar, so the toast never covers a primary
+   * action. Default 0; negative values count as 0. Each toast sets its own: a later
+   * toast without it goes back to the default.
+   */
+  bottomOffset?: number;
 }
 
 interface ToastState extends ToastOptions {
@@ -44,7 +52,7 @@ export function dismissToast() {
 }
 
 export function Toast() {
-  const { message, id, action, duration: ms, aboveTabBar = true } = toastStore.use();
+  const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0 } = toastStore.use();
   const { bottom } = useSafeAreaInsets();
   const opacity = useRef(new Animated.Value(0)).current;
 
@@ -66,7 +74,7 @@ export function Toast() {
   }, [id]);
 
   if (!message) return null;
-  const floor = bottom + (aboveTabBar ? (Platform.OS === 'ios' ? tabBarHeight.ios : tabBarHeight.android) : 0) + toastGap;
+  const floor = bottom + (aboveTabBar ? (Platform.OS === 'ios' ? tabBarHeight.ios : tabBarHeight.android) : 0) + toastGap + Math.max(0, bottomOffset);
   return (
     <Animated.View
       // A plain toast must not eat touches meant for the screen under it.

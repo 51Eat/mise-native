@@ -145,6 +145,25 @@ describe('Toast', () => {
     act(() => showToast('Saved', { aboveTabBar: false }));
     expect(bottomOf(r)).toBe(34 + 16);
   });
+
+  test('bottomOffset lifts the toast clear of a pinned bar, on top of the tab bar and safe area', () => {
+    const bottomOf = (r: ReturnType<typeof create>) => StyleSheet.flatten(r.root.findAll((n) => n.props.pointerEvents !== undefined)[0].props.style).bottom;
+    const r = render(<Toast />);
+    act(() => showToast('Saved', { bottomOffset: 76 }));
+    expect(bottomOf(r)).toBe(34 + 49 + 16 + 76);
+    act(() => showToast('Saved', { bottomOffset: 76, aboveTabBar: false }));
+    expect(bottomOf(r)).toBe(34 + 16 + 76);
+  });
+
+  test('bottomOffset is per toast: the next toast without it sits at the default again, and a negative one counts as 0', () => {
+    const bottomOf = (r: ReturnType<typeof create>) => StyleSheet.flatten(r.root.findAll((n) => n.props.pointerEvents !== undefined)[0].props.style).bottom;
+    const r = render(<Toast />);
+    act(() => showToast('Saved', { bottomOffset: 76 }));
+    act(() => showToast('Saved'));
+    expect(bottomOf(r)).toBe(34 + 49 + 16);
+    act(() => showToast('Saved', { bottomOffset: -20 }));
+    expect(bottomOf(r)).toBe(34 + 49 + 16);
+  });
 });
 
 describe('showActionSheet', () => {

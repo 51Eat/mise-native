@@ -28,7 +28,7 @@ function dismissToast() {
     toastStore.set((s) => ({ message: null, id: s.id }));
 }
 function Toast() {
-    const { message, id, action, duration: ms, aboveTabBar = true } = toastStore.use();
+    const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0 } = toastStore.use();
     const { bottom } = (0, react_native_safe_area_context_1.useSafeAreaInsets)();
     const opacity = (0, react_1.useRef)(new react_native_1.Animated.Value(0)).current;
     (0, react_1.useEffect)(() => {
@@ -47,7 +47,7 @@ function Toast() {
     }, [id]);
     if (!message)
         return null;
-    const floor = bottom + (aboveTabBar ? (react_native_1.Platform.OS === 'ios' ? mobile_1.tabBarHeight.ios : mobile_1.tabBarHeight.android) : 0) + mobile_1.toastGap;
+    const floor = bottom + (aboveTabBar ? (react_native_1.Platform.OS === 'ios' ? mobile_1.tabBarHeight.ios : mobile_1.tabBarHeight.android) : 0) + mobile_1.toastGap + Math.max(0, bottomOffset);
     return ((0, jsx_runtime_1.jsx)(react_native_1.Animated.View
     // A plain toast must not eat touches meant for the screen under it.
     , { 
