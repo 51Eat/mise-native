@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
+exports.toastAnchorTimeout = exports.toastAnchorGap = exports.toastGap = exports.toastDuration = exports.tabBarHeight = exports.scrim = exports.motionDuration = exports.fonts = exports.overlayShadow = exports.elevation = exports.control = exports.primaryLabel = exports.hitSlop = exports.touchTarget = void 0;
 exports.hitSlopTo44 = hitSlopTo44;
 exports.withAlpha = withAlpha;
 exports.blend = blend;
@@ -155,3 +155,19 @@ function isFaceOfWebFamily(face, role) {
 }
 /** Motion: Mise durations (R6.1) apply to custom animation only; native sheet, stack and tab transitions stay the platform's. */
 exports.motionDuration = tokens_generated_1.duration;
+/** The scrim behind a modal sheet: stone, so it stays in the palette (R1.4 allows a dark scrim only over hero photography, and a modal is the other place a screen has to dim). */
+exports.scrim = withAlpha(tokens_generated_1.palette.stone, 0.4);
+/**
+ * The native tab bar's height, for placing something above it from the root
+ * (a toast). iOS's is the system 49; Android's is Material 3's 80. Neither is a
+ * Mise value: Mise has no tab bar on phones (R12.1 amendment, question 4).
+ */
+exports.tabBarHeight = { ios: 49, android: 80 };
+/** How long a toast stays: R14.1's UNDO toast is 8s; a plain confirmation keeps the consumer app's 2.6s. */
+exports.toastDuration = { plain: 2600, withAction: 8000 };
+/** Spacing between a toast and whatever it floats above. Mise spacing is multiples of 4 (R3.1). */
+exports.toastGap = 16;
+/** The gap between a toast's bottom edge and the top edge of the view it is anchored above (`showToast`'s `anchor`). Multiple of 4 (R3.1). */
+exports.toastAnchorGap = 8;
+/** How long a toast waits for its anchor to be measured before it shows at the default position, in ms. */
+exports.toastAnchorTimeout = 250;

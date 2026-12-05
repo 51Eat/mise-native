@@ -170,3 +170,25 @@ export function isFaceOfWebFamily(face: string, role: keyof typeof webFontFamily
 
 /** Motion: Mise durations (R6.1) apply to custom animation only; native sheet, stack and tab transitions stay the platform's. */
 export const motionDuration = duration;
+
+/** The scrim behind a modal sheet: stone, so it stays in the palette (R1.4 allows a dark scrim only over hero photography, and a modal is the other place a screen has to dim). */
+export const scrim = withAlpha(palette.stone, 0.4);
+
+/**
+ * The native tab bar's height, for placing something above it from the root
+ * (a toast). iOS's is the system 49; Android's is Material 3's 80. Neither is a
+ * Mise value: Mise has no tab bar on phones (R12.1 amendment, question 4).
+ */
+export const tabBarHeight = { ios: 49, android: 80 } as const;
+
+/** How long a toast stays: R14.1's UNDO toast is 8s; a plain confirmation keeps the consumer app's 2.6s. */
+export const toastDuration = { plain: 2600, withAction: 8000 } as const;
+
+/** Spacing between a toast and whatever it floats above. Mise spacing is multiples of 4 (R3.1). */
+export const toastGap = 16;
+
+/** The gap between a toast's bottom edge and the top edge of the view it is anchored above (`showToast`'s `anchor`). Multiple of 4 (R3.1). */
+export const toastAnchorGap = 8;
+
+/** How long a toast waits for its anchor to be measured before it shows at the default position, in ms. */
+export const toastAnchorTimeout = 250;

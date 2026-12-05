@@ -154,4 +154,26 @@ export declare const motionDuration: {
     readonly overlay: 200;
     readonly dialog: 280;
 };
+/** The scrim behind a modal sheet: stone, so it stays in the palette (R1.4 allows a dark scrim only over hero photography, and a modal is the other place a screen has to dim). */
+export declare const scrim: string;
+/**
+ * The native tab bar's height, for placing something above it from the root
+ * (a toast). iOS's is the system 49; Android's is Material 3's 80. Neither is a
+ * Mise value: Mise has no tab bar on phones (R12.1 amendment, question 4).
+ */
+export declare const tabBarHeight: {
+    readonly ios: 49;
+    readonly android: 80;
+};
+/** How long a toast stays: R14.1's UNDO toast is 8s; a plain confirmation keeps the consumer app's 2.6s. */
+export declare const toastDuration: {
+    readonly plain: 2600;
+    readonly withAction: 8000;
+};
+/** Spacing between a toast and whatever it floats above. Mise spacing is multiples of 4 (R3.1). */
+export declare const toastGap = 16;
+/** The gap between a toast's bottom edge and the top edge of the view it is anchored above (`showToast`'s `anchor`). Multiple of 4 (R3.1). */
+export declare const toastAnchorGap = 8;
+/** How long a toast waits for its anchor to be measured before it shows at the default position, in ms. */
+export declare const toastAnchorTimeout = 250;
 export {};

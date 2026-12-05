@@ -1,6 +1,6 @@
 # @51eat/mise-native
 
-Mise, the 51Eat design language, for the React Native apps. Tokens, hand-written mobile values, the Android theme config plugin and the core primitives (step 2a of 51EAT-430): `TextInput`, `TextField`, `Button`, `Icon`, `Switch`.
+Mise, the 51Eat design language, for the React Native apps. Tokens, hand-written mobile values, the Android theme config plugin and the primitives (steps 2a and 2b of 51EAT-430): `TextInput`, `TextField`, `Button`, `Icon`, `Switch`, `EmptyState`, `SheetModal`/`sheetOptions`, `Toast`, `Notice`, `StatusPill`, `ActionSheet`, `Avatar`, `SkeletonBox`, `SectionHeader`, `useKeyboardVisible`. `<Toast />` and `<ActionSheetHost />` are mounted once at the app root.
 
 ```js
 // app.json plugins
@@ -21,7 +21,7 @@ Fonts and Font Awesome Pro stay in the apps; they are licensed. The package impo
 
 ## Install
 
-Pin a tag: `"@51eat/mise-native": "github:51Eat/mise-native#v0.1.0"`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
+Pin a tag: `"@51eat/mise-native": "git+https://github.com/51Eat/mise-native.git#v0.2.0"`. Use `git+https`, not the `github:` shorthand: npm writes the shorthand's lockfile `resolved` as `git+ssh://`, and npm rewrites it that way on every `npm install`, so change it back with `sed -i 's|git+ssh://git@github.com/51Eat/mise-native.git|git+https://github.com/51Eat/mise-native.git|' package-lock.json`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
 
 ## Change it
 

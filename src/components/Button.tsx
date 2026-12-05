@@ -9,7 +9,7 @@ import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } fro
 import { control, fonts, hitSlop, primaryLabel } from '../mobile';
 import { derived, fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'textDanger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'textDanger' | 'textInverse';
 export type ButtonSize = 'default' | 'compact';
 export type ButtonState = 'rest' | 'pressed' | 'disabled' | 'working';
 
@@ -48,6 +48,8 @@ export function buttonAppearance(variant: ButtonVariant, state: ButtonState): Ap
         return { backgroundColor: fleece, borderColor: CLEAR, labelColor: stone, opacity: 1 };
       case 'outline':
         return { backgroundColor: CLEAR, borderColor: surfaces.border, labelColor: ink.ink3, opacity: 1 };
+      case 'textInverse':
+        return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: milk, opacity: 0.4 };
       default:
         return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: ink.ink3, opacity: 1 };
     }
@@ -64,6 +66,9 @@ export function buttonAppearance(variant: ButtonVariant, state: ButtonState): Ap
       return { backgroundColor: pressed ? surfaces.tint : CLEAR, borderColor: CLEAR, labelColor: stone, opacity: 1 };
     case 'textDanger':
       return { backgroundColor: pressed ? surfaces.tint : CLEAR, borderColor: CLEAR, labelColor: tomato, opacity: 1 };
+    // For an inverse (stone) surface such as a toast: a milk label that dims while pressed.
+    case 'textInverse':
+      return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: milk, opacity: pressed ? 0.7 : 1 };
   }
 }
 

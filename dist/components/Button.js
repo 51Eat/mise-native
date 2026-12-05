@@ -26,6 +26,8 @@ function buttonAppearance(variant, state) {
                 return { backgroundColor: fleece, borderColor: CLEAR, labelColor: stone, opacity: 1 };
             case 'outline':
                 return { backgroundColor: CLEAR, borderColor: tokens_generated_1.surfaces.border, labelColor: tokens_generated_1.ink.ink3, opacity: 1 };
+            case 'textInverse':
+                return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: milk, opacity: 0.4 };
             default:
                 return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: tokens_generated_1.ink.ink3, opacity: 1 };
         }
@@ -42,6 +44,9 @@ function buttonAppearance(variant, state) {
             return { backgroundColor: pressed ? tokens_generated_1.surfaces.tint : CLEAR, borderColor: CLEAR, labelColor: stone, opacity: 1 };
         case 'textDanger':
             return { backgroundColor: pressed ? tokens_generated_1.surfaces.tint : CLEAR, borderColor: CLEAR, labelColor: tomato, opacity: 1 };
+        // For an inverse (stone) surface such as a toast: a milk label that dims while pressed.
+        case 'textInverse':
+            return { backgroundColor: CLEAR, borderColor: CLEAR, labelColor: milk, opacity: pressed ? 0.7 : 1 };
     }
 }
 function Button({ label, onPress, variant = 'primary', size = 'default', disabled = false, working = false, workingLabel, fullWidth = false, accessibilityLabel, style, testID, }) {
