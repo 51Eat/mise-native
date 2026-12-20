@@ -33,8 +33,12 @@ export function Notice({ tone = 'error', title, message, children, action, style
       // Only an error interrupts a screen reader; the rest wait to be read.
       accessibilityRole={tone === 'error' ? 'alert' : 'summary'}
       accessibilityLiveRegion={tone === 'error' ? 'assertive' : 'polite'}
-      style={[styles.box, { borderLeftColor: color, backgroundColor: withAlpha(color, NOTICE_TINT) }, style]}
+      style={[styles.box, { backgroundColor: withAlpha(color, NOTICE_TINT) }, style]}
     >
+      {/* The edge is its own view, not borderLeftWidth: iOS draws a left-only
+          border on a view with rounded corners as a stretched bitmap, which
+          smears the edge colour along the top and bottom. */}
+      <View testID="notice-edge" style={[styles.edge, { backgroundColor: color }]} />
       {title ? <Text style={styles.title}>{title}</Text> : null}
       {message ? <Text style={styles.message}>{message}</Text> : null}
       {children}
@@ -51,11 +55,12 @@ const styles = StyleSheet.create({
   box: {
     gap: 4,
     paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderLeftWidth: NOTICE_EDGE,
+    paddingLeft: 16 + NOTICE_EDGE,
+    paddingRight: 16,
     borderTopRightRadius: radius.surface,
     borderBottomRightRadius: radius.surface,
   },
+  edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: NOTICE_EDGE },
   title: {
     fontFamily: fonts.display.bold,
     fontSize: fontSize.label,

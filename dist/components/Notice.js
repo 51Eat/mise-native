@@ -17,17 +17,18 @@ function Notice({ tone = 'error', title, message, children, action, style }) {
     // Only an error interrupts a screen reader; the rest wait to be read.
     , { 
         // Only an error interrupts a screen reader; the rest wait to be read.
-        accessibilityRole: tone === 'error' ? 'alert' : 'summary', accessibilityLiveRegion: tone === 'error' ? 'assertive' : 'polite', style: [styles.box, { borderLeftColor: color, backgroundColor: (0, mobile_1.withAlpha)(color, exports.NOTICE_TINT) }, style], children: [title ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.title, children: title }) : null, message ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.message, children: message }) : null, children, action ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.action, children: (0, jsx_runtime_1.jsx)(Button_1.Button, { label: action.label, onPress: action.onPress, variant: "text", size: "compact" }) })) : null] }));
+        accessibilityRole: tone === 'error' ? 'alert' : 'summary', accessibilityLiveRegion: tone === 'error' ? 'assertive' : 'polite', style: [styles.box, { backgroundColor: (0, mobile_1.withAlpha)(color, exports.NOTICE_TINT) }, style], children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { testID: "notice-edge", style: [styles.edge, { backgroundColor: color }] }), title ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.title, children: title }) : null, message ? (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.message, children: message }) : null, children, action ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.action, children: (0, jsx_runtime_1.jsx)(Button_1.Button, { label: action.label, onPress: action.onPress, variant: "text", size: "compact" }) })) : null] }));
 }
 const styles = react_native_1.StyleSheet.create({
     box: {
         gap: 4,
         paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderLeftWidth: exports.NOTICE_EDGE,
+        paddingLeft: 16 + exports.NOTICE_EDGE,
+        paddingRight: 16,
         borderTopRightRadius: tokens_generated_1.radius.surface,
         borderBottomRightRadius: tokens_generated_1.radius.surface,
     },
+    edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: exports.NOTICE_EDGE },
     title: {
         fontFamily: mobile_1.fonts.display.bold,
         fontSize: tokens_generated_1.fontSize.label,
