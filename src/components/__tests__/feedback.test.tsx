@@ -33,10 +33,15 @@ describe('Notice', () => {
     ['attention', '#c97334', 'rgba(201, 115, 52, 0.08)'],
     ['confirmation', '#4a6843', 'rgba(74, 104, 67, 0.08)'],
     ['explanation', '#7c5e3c', 'rgba(124, 94, 60, 0.08)'],
-  ] as const)('%s has a 3px %s edge on an 8%% tint', (tone, edgeColor, tint) => {
-    const s = edge(render(<Notice tone={tone} message="m" />));
-    expect(s).toMatchObject({ borderLeftWidth: 3, borderLeftColor: edgeColor, backgroundColor: tint, borderTopRightRadius: 8, borderBottomRightRadius: 8 });
+  ] as const)('%s has a solid 3px %s edge on an 8%% tint', (tone, edgeColor, tint) => {
+    const r = render(<Notice tone={tone} message="m" />);
+    const s = edge(r);
+    expect(s).toMatchObject({ backgroundColor: tint, borderTopRightRadius: 8, borderBottomRightRadius: 8 });
     expect(s.borderTopLeftRadius).toBeUndefined();
+    // No border: iOS smears a left-only border on a view with rounded corners.
+    expect(s.borderLeftWidth).toBeUndefined();
+    const bar = StyleSheet.flatten(r.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'notice-edge')[0].props.style);
+    expect(bar).toEqual({ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, backgroundColor: edgeColor });
   });
 
   test('defaults to error, which is announced as an alert; the rest are not', () => {
