@@ -8,6 +8,7 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { fonts } from '../mobile';
 import { fontSize, ink, palette, radius, surfaces } from '../tokens.generated';
+import { Icon } from './Icon';
 import { SkeletonBox } from './SkeletonBox';
 
 export type MetricTileProps = {
@@ -31,7 +32,8 @@ export type MetricTileProps = {
   | { delta?: never; comparison?: never }
 );
 
-const ARROW = { up: '↑', flat: '→', down: '↓' } as const;
+// Icons, not ↑ → ↓: Crimson Pro has no arrow glyphs.
+const ARROW = { up: 'arrow.up', flat: 'arrow.right', down: 'arrow.down' } as const;
 const SPOKEN = { up: 'up', flat: 'no change,', down: 'down' } as const;
 
 /** A delta to one decimal, with its direction. The direction follows what is shown, so 0.04 is flat, not "↑ 0%". */
@@ -76,10 +78,15 @@ export function MetricTile({ label, value, delta, comparison, hint, working = fa
             {shown}
           </Text>
           {change ? (
-            <Text style={[styles.line, styles.lineRow]}>
-              <Text style={change.direction === 'up' && styles.up}>{`${ARROW[change.direction]} ${change.percent}`}</Text>
-              {` ${comparison}`}
-            </Text>
+            <View style={[styles.lineRow, styles.delta]}>
+              <View style={styles.arrow}>
+                <Icon name={ARROW[change.direction]} size={fontSize.meta} tintColor={change.direction === 'up' ? palette.pine : ink.ink3} />
+              </View>
+              <Text style={[styles.line, styles.deltaText]}>
+                <Text style={change.direction === 'up' && styles.up}>{change.percent}</Text>
+                {` ${comparison}`}
+              </Text>
+            </View>
           ) : hint ? (
             <Text style={[styles.line, styles.lineRow]}>{hint}</Text>
           ) : null}
@@ -120,7 +127,13 @@ const styles = StyleSheet.create({
   },
   up: { color: palette.pine },
   // The rows are shared with the Working bars, so a tile keeps its height when its numbers arrive.
-  valueRow: { marginTop: 8, height: 36, lineHeight: 36 },
+  // Gunterz's ascender and descender add up to 1.5em. In a shorter line iOS trims the top,
+  // and a 30px digit needs 37.
+  valueRow: { marginTop: 8, height: 40, lineHeight: 40 },
   lineRow: { marginTop: 4, minHeight: 20, lineHeight: 20 },
   bar: { justifyContent: 'center' },
+  delta: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+  // As tall as the text's first line, so the arrow stays beside it when the period wraps.
+  arrow: { height: 20, justifyContent: 'center' },
+  deltaText: { flexShrink: 1, lineHeight: 20 },
 });

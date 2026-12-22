@@ -1,6 +1,7 @@
 import { act, create } from 'react-test-renderer';
 import { StyleSheet, Text, View } from 'react-native';
-import { palette } from '../../tokens.generated';
+import { ink, palette } from '../../tokens.generated';
+import { Icon } from '../Icon';
 import { MetricTile, type MetricTileProps } from '../MetricTile';
 import { SkeletonBox } from '../SkeletonBox';
 
@@ -39,19 +40,27 @@ describe('MetricTile', () => {
   });
 
   test.each([
-    [18, '↑ 18%', 'up 18%', palette.pine],
-    [0, '→ 0%', 'no change, 0%', undefined],
-    [-3, '↓ 3%', 'down 3%', undefined],
-    [0.04, '→ 0%', 'no change, 0%', undefined],
-    [-0.04, '→ 0%', 'no change, 0%', undefined],
-    [-2.46, '↓ 2.5%', 'down 2.5%', undefined],
-    [1200, '↑ 1,200%', 'up 1,200%', palette.pine],
-  ])('delta %d reads %j with its period; only a rise is coloured', (delta, drawn, said, colour) => {
+    [18, 'arrow.up', '18%', 'up 18%', palette.pine],
+    [0, 'arrow.right', '0%', 'no change, 0%', undefined],
+    [-3, 'arrow.down', '3%', 'down 3%', undefined],
+    [0.04, 'arrow.right', '0%', 'no change, 0%', undefined],
+    [-0.04, 'arrow.right', '0%', 'no change, 0%', undefined],
+    [-2.46, 'arrow.down', '2.5%', 'down 2.5%', undefined],
+    [1200, 'arrow.up', '1,200%', 'up 1,200%', palette.pine],
+  ])('delta %d draws %s and %j with its period; only a rise is coloured', (delta, arrow, percent, said, colour) => {
     const r = render({ label: 'Saves', value: 96, delta, comparison: 'vs last week' });
-    expect(lines(r)).toEqual(['Saves', '96', `${drawn} vs last week`]);
+    expect(lines(r)).toEqual(['Saves', '96', `${percent} vs last week`]);
     expect(spoken(r)).toBe(`Saves, 96, ${said} vs last week`);
-    // A rise is pine. Flat and down take the line's grey, ink-3, and never a red.
-    expect(styleOf(r, drawn).color).toBe(colour);
+    // A rise is pine. Flat and down are the line's grey, ink-3, and never a red.
+    expect(r.root.findByType(Icon).props).toMatchObject({ name: arrow, tintColor: colour ?? ink.ink3 });
+    expect(styleOf(r, percent).color).toBe(colour);
+  });
+
+  // Gunterz Black on iOS: digits rise .778em above the baseline and the descender takes .45em.
+  test('the value line is tall enough that iOS does not trim the digits', () => {
+    const { fontSize: size, lineHeight, height } = styleOf(render({ label: 'Orders', value: 208 }), '208');
+    expect(lineHeight).toBeGreaterThanOrEqual(size! * (0.778 + 0.45));
+    expect(height).toBe(lineHeight);
   });
 
   test.each([NaN, Infinity, -Infinity])('a delta of %d is no delta, so the hint takes the line', (delta) => {

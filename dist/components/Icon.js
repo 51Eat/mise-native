@@ -12,11 +12,13 @@ const expo_symbols_1 = require("expo-symbols");
 // The union of business-app and app's maps (no name differed), plus
 // arrow.triangle.2.circlepath from open app PR #41.
 const MATERIAL = {
+    "arrow.down": 'arrow_downward',
     "arrow.down.app": 'system_update',
     "arrow.right": 'arrow_forward',
     "arrow.triangle.2.circlepath": 'autorenew',
     "arrow.triangle.turn.up.right.diamond.fill": 'directions',
     "arrow.turn.down.right": 'subdirectory_arrow_right',
+    "arrow.up": 'arrow_upward',
     "arrow.up.circle.fill": 'arrow_circle_up',
     "arrow.up.left": 'north_west',
     "arrow.up.right": 'north_east',
@@ -84,6 +86,7 @@ const MATERIAL = {
     menucard: 'menu_book',
     message: 'chat',
     "message.badge.waveform.fill": 'support_agent',
+    minus: 'remove',
     "minus.circle": 'remove_circle',
     "pause.circle": 'pause_circle',
     pencil: 'edit',
@@ -118,6 +121,7 @@ const MATERIAL = {
     trash: 'delete',
     "trash.fill": 'delete',
     "wallet.pass": 'wallet',
+    "wifi.slash": 'wifi_off',
     xmark: 'close',
     "xmark.circle": 'cancel',
     "xmark.circle.fill": 'cancel',

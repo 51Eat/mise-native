@@ -12,8 +12,10 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const react_native_1 = require("react-native");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
+const Icon_1 = require("./Icon");
 const SkeletonBox_1 = require("./SkeletonBox");
-const ARROW = { up: '↑', flat: '→', down: '↓' };
+// Icons, not ↑ → ↓: Crimson Pro has no arrow glyphs.
+const ARROW = { up: 'arrow.up', flat: 'arrow.right', down: 'arrow.down' };
 const SPOKEN = { up: 'up', flat: 'no change,', down: 'down' };
 /** A delta to one decimal, with its direction. The direction follows what is shown, so 0.04 is flat, not "↑ 0%". */
 function readDelta(delta) {
@@ -28,7 +30,7 @@ function MetricTile({ label, value, delta, comparison, hint, working = false, st
     const spoken = working
         ? [label, 'loading']
         : [label, shown, change ? `${SPOKEN[change.direction]} ${change.percent} ${comparison}` : hint];
-    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessible: true, accessibilityLabel: spoken.filter(Boolean).join(', '), accessibilityState: { busy: working }, style: [styles.tile, style], testID: testID, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.label, children: label }), working ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.valueRow, styles.bar], children: (0, jsx_runtime_1.jsx)(SkeletonBox_1.SkeletonBox, { width: "55%", height: tokens_generated_1.fontSize.metric - 6, borderRadius: tokens_generated_1.radius.control }) }), comparison || hint ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.lineRow, styles.bar], children: (0, jsx_runtime_1.jsx)(SkeletonBox_1.SkeletonBox, { width: "80%", height: tokens_generated_1.fontSize.meta - 4, borderRadius: tokens_generated_1.radius.control }) })) : null] })) : ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, adjustsFontSizeToFit: true, style: [styles.value, styles.valueRow], children: shown }), change ? ((0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: [styles.line, styles.lineRow], children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: change.direction === 'up' && styles.up, children: `${ARROW[change.direction]} ${change.percent}` }), ` ${comparison}`] })) : hint ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [styles.line, styles.lineRow], children: hint })) : null] }))] }));
+    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessible: true, accessibilityLabel: spoken.filter(Boolean).join(', '), accessibilityState: { busy: working }, style: [styles.tile, style], testID: testID, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.label, children: label }), working ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.valueRow, styles.bar], children: (0, jsx_runtime_1.jsx)(SkeletonBox_1.SkeletonBox, { width: "55%", height: tokens_generated_1.fontSize.metric - 6, borderRadius: tokens_generated_1.radius.control }) }), comparison || hint ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.lineRow, styles.bar], children: (0, jsx_runtime_1.jsx)(SkeletonBox_1.SkeletonBox, { width: "80%", height: tokens_generated_1.fontSize.meta - 4, borderRadius: tokens_generated_1.radius.control }) })) : null] })) : ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, adjustsFontSizeToFit: true, style: [styles.value, styles.valueRow], children: shown }), change ? ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [styles.lineRow, styles.delta], children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.arrow, children: (0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: ARROW[change.direction], size: tokens_generated_1.fontSize.meta, tintColor: change.direction === 'up' ? tokens_generated_1.palette.pine : tokens_generated_1.ink.ink3 }) }), (0, jsx_runtime_1.jsxs)(react_native_1.Text, { style: [styles.line, styles.deltaText], children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: change.direction === 'up' && styles.up, children: change.percent }), ` ${comparison}`] })] })) : hint ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [styles.line, styles.lineRow], children: hint })) : null] }))] }));
 }
 const styles = react_native_1.StyleSheet.create({
     // A canvas card: hairline border, no resting shadow (R3.4).
@@ -61,7 +63,13 @@ const styles = react_native_1.StyleSheet.create({
     },
     up: { color: tokens_generated_1.palette.pine },
     // The rows are shared with the Working bars, so a tile keeps its height when its numbers arrive.
-    valueRow: { marginTop: 8, height: 36, lineHeight: 36 },
+    // Gunterz's ascender and descender add up to 1.5em. In a shorter line iOS trims the top,
+    // and a 30px digit needs 37.
+    valueRow: { marginTop: 8, height: 40, lineHeight: 40 },
     lineRow: { marginTop: 4, minHeight: 20, lineHeight: 20 },
     bar: { justifyContent: 'center' },
+    delta: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+    // As tall as the text's first line, so the arrow stays beside it when the period wraps.
+    arrow: { height: 20, justifyContent: 'center' },
+    deltaText: { flexShrink: 1, lineHeight: 20 },
 });
