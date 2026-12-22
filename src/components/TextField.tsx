@@ -3,6 +3,7 @@
 // (R14.2/R20): write "Enter a price like 4.50", not "Invalid price".
 import { forwardRef, useState, type ComponentType } from 'react';
 import { StyleSheet, Text, View, type TextInput as RNTextInput, type TextInputProps } from 'react-native';
+import { useForcedState } from '../lib/forcedState';
 import { control, fonts } from '../mobile';
 import { fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 import { TextInput } from './TextInput';
@@ -23,7 +24,9 @@ export const TextField = forwardRef<RNTextInput, TextFieldProps>(function TextFi
   { label, error, help, prefix, inputComponent, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props },
   ref,
 ) {
-  const [focused, setFocused] = useState(false);
+  const [focusedNow, setFocused] = useState(false);
+  const forced = useForcedState();
+  const focused = focusedNow || forced === 'focus';
   const Input: ComponentType<any> = inputComponent ?? TextInput;
 
   return (

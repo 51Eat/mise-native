@@ -11,6 +11,7 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 // .12em. The visual height stays 40 or 32; hitSlop grows the touch target to 44.
 const react_1 = require("react");
 const react_native_1 = require("react-native");
+const forcedState_1 = require("../lib/forcedState");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const CLEAR = 'rgba(0, 0, 0, 0)';
@@ -50,14 +51,16 @@ function buttonAppearance(variant, state) {
     }
 }
 function Button({ label, onPress, variant = 'primary', size = 'default', disabled = false, working = false, workingLabel, fullWidth = false, accessibilityLabel, style, testID, }) {
-    const [focused, setFocused] = (0, react_1.useState)(false);
+    const [focusedNow, setFocused] = (0, react_1.useState)(false);
+    const forced = (0, forcedState_1.useForcedState)();
+    const focused = focusedNow || forced === 'focus';
     const compact = size === 'compact';
     const shown = working && workingLabel ? workingLabel : label;
     const widest = workingLabel && workingLabel.length > label.length ? workingLabel : label;
     const inert = disabled || working;
     const primary = variant === 'primary';
     return ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { onPress: onPress, disabled: inert, onFocus: () => setFocused(true), onBlur: () => setFocused(false), hitSlop: compact ? mobile_1.hitSlop.controlSm : mobile_1.hitSlop.control, accessibilityRole: "button", accessibilityLabel: accessibilityLabel ?? shown, accessibilityState: { disabled: inert, busy: working }, testID: testID, style: ({ pressed }) => {
-            const a = buttonAppearance(variant, disabled ? 'disabled' : working ? 'working' : pressed ? 'pressed' : 'rest');
+            const a = buttonAppearance(variant, disabled ? 'disabled' : working ? 'working' : pressed || forced === 'pressed' ? 'pressed' : 'rest');
             return [
                 styles.base,
                 compact ? styles.compact : styles.default,

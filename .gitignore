@@ -2,3 +2,11 @@ node_modules
 coverage
 *.tgz
 .DS_Store
+
+# Workbench (workbench/): Expo's cache, and the licensed Gunterz files `npm run fonts` fetches.
+workbench/.expo
+workbench/fonts/gunterz/*
+!workbench/fonts/gunterz/.gitkeep
+
+# Amp orb state.
+.amp/

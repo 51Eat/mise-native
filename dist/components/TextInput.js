@@ -5,6 +5,7 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const react_1 = require("react");
 const react_native_1 = require("react-native");
 const mobile_1 = require("../mobile");
+const forcedState_1 = require("../lib/forcedState");
 const layoutStyle_1 = require("../lib/layoutStyle");
 const tokens_generated_1 = require("../tokens.generated");
 /**
@@ -32,7 +33,9 @@ const tokens_generated_1 = require("../tokens.generated");
  *    made React Native swap its background drawable at focus and shift the text.
  */
 exports.TextInput = (0, react_1.forwardRef)(function TextInput({ style, focusRing = true, invalid = false, onFocus, onBlur, onLayout, ...props }, ref) {
-    const [focused, setFocused] = (0, react_1.useState)(false);
+    const [focusedNow, setFocused] = (0, react_1.useState)(false);
+    const forced = (0, forcedState_1.useForcedState)();
+    const focused = focusedNow || forced === 'focus';
     // The input's own frame inside the wrapper (Android), so the overlay covers exactly the input's box.
     const [frame, setFrame] = (0, react_1.useState)(null);
     const ringColor = invalid ? mobile_1.control.focusRingInsetErrorColor : mobile_1.control.focusRingInsetColor;

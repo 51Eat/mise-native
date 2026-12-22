@@ -34,3 +34,42 @@ npm run typecheck && npm test
 ```
 
 The sync stops when `tokens.css` has a token with no mapping, loses one it expects, or gains a dark block. Fix `scripts/lib/mise-tokens.js` rather than editing the generated file. `scripts/tokens.source.css` is the byte-for-byte copy of the css the tests read.
+
+## Workbench
+
+`workbench/` is a small Expo app that runs Storybook 11 for React Native in Expo Go, so it runs on any iOS or Android simulator without a custom build. It bundles the components from `src/`, so an edit shows on the simulator at once: no `npm run build`, no tag. It is not part of the package: `files` publishes only `dist/` and `app.plugin.js`, and story files are left out of `dist/` and the root typecheck.
+
+```sh
+cd workbench
+npm ci
+npm run fonts        # Gunterz, from the private 51Eat/app repo (needs gh access), or: npm run fonts -- --from ../../app
+npm start            # then press i or a; or open exp://127.0.0.1:8081 in Expo Go
+npm run typecheck    # the stories and the host
+```
+
+Gunterz is licensed and this repo is public, so the font files are never committed: `npm run fonts` copies them into `workbench/fonts/gunterz/`, which is gitignored. Restart Metro after it. Without them the workbench still runs, draws display text in the platform's face and says so above each story.
+
+To open a story from the shell, for example to take screenshots, use `npm run story -- <story-id>` while the workbench is open on a simulator; `npm run story -- --list` lists the IDs. Picks travel through Metro, so they also reach a device that connects through a tunnel.
+
+Screenshots are iOS only for now: open a story with `npm run story`, then `xcrun simctl io booted screenshot <file>.png`. **Android screenshots aren't set up yet.** Orbs can't run an Android emulator, and Expo's cloud simulators aren't enabled on the five-one-eat account. Expo's own tunnel (`--tunnel`) refuses a robot `EXPO_TOKEN`. A Cloudflare quick tunnel serves the manifest and bundle without an Expo account (checked over HTTPS; not yet opened on a device):
+
+```sh
+cloudflared tunnel --url http://localhost:8081       # prints https://<name>.trycloudflare.com
+EXPO_PACKAGER_PROXY_URL=https://<name>.trycloudflare.com npm start
+# then open exps://<name>.trycloudflare.com in Expo Go
+```
+
+## Adding a component
+
+- **Stories sit beside the component**: `src/components/Tag.stories.tsx` for `src/components/Tag.tsx`. The workbench picks up every `src/**/*.stories.tsx`.
+- **The title is the Mise ID and the part's name**, the same string web will use: `C6/Button`, `C6/Field`, `C7/Sheet`. Parts without an ID go under `Unnumbered/`, such as `Unnumbered/Avatar`.
+- **One story per variant**, named with Mise's variant names, and **one per C9 state the part has**: Rest, Pressed, Focus, Selected, Disabled, Working.
+- **Pressed and Focus are forced** with `parameters: { forceState: 'pressed' }` or `'focus'`, because a screenshot can't hold a finger down and a touch screen has no keyboard focus. A component draws them by reading `useForcedState()` from `src/lib/forcedState.ts`, which the package does not export, so apps always get `null`:
+
+```tsx
+const forced = useForcedState();
+const focused = focusedNow || forced === 'focus';
+// and where it picks its pressed look: pressed || forced === 'pressed'
+```
+
+`workbench/kit.tsx` has `Sheet`, `Specimen` and `Note` for stories that show several specimens at once, as the Rest and state stories do.

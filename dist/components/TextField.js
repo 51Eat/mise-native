@@ -7,11 +7,14 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 // (R14.2/R20): write "Enter a price like 4.50", not "Invalid price".
 const react_1 = require("react");
 const react_native_1 = require("react-native");
+const forcedState_1 = require("../lib/forcedState");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const TextInput_1 = require("./TextInput");
 exports.TextField = (0, react_1.forwardRef)(function TextField({ label, error, help, prefix, inputComponent, multiline, editable = true, style, onFocus, onBlur, accessibilityLabel, ...props }, ref) {
-    const [focused, setFocused] = (0, react_1.useState)(false);
+    const [focusedNow, setFocused] = (0, react_1.useState)(false);
+    const forced = (0, forcedState_1.useForcedState)();
+    const focused = focusedNow || forced === 'focus';
     const Input = inputComponent ?? TextInput_1.TextInput;
     return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.container, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.label, children: label }), (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [
                     styles.box,

@@ -16,6 +16,7 @@
 import { Alert, ActionSheetIOS, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { control, fonts, scrim } from '../mobile';
+import { useForcedState } from '../lib/forcedState';
 import { createStore } from '../lib/store';
 import { fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 import { useState } from 'react';
@@ -70,14 +71,16 @@ export function dismissActionSheet() {
 }
 
 function Row({ label, onPress, destructive, bold }: { label: string; onPress: () => void; destructive?: boolean; bold?: boolean }) {
-  const [focused, setFocused] = useState(false);
+  const [focusedNow, setFocused] = useState(false);
+  const forced = useForcedState();
+  const focused = focusedNow || forced === 'focus';
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={({ pressed }) => [styles.row, pressed && styles.rowPressed, focused && styles.rowFocus]}
+      style={({ pressed }) => [styles.row, (pressed || forced === 'pressed') && styles.rowPressed, focused && styles.rowFocus]}
     >
       <Text style={[styles.rowLabel, bold && styles.rowLabelBold, destructive && styles.rowLabelDestructive]}>{label}</Text>
     </Pressable>
