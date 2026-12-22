@@ -24,5 +24,6 @@ export * from './components/Tag';
 export * from './components/TextField';
 export * from './components/TextInput';
 export * from './components/Toast';
+export * from './components/Upload';
 export type { Tone } from './components/Tone';
 export { toneColor } from './components/Tone';

@@ -41,5 +41,6 @@ __exportStar(require("./components/Tag"), exports);
 __exportStar(require("./components/TextField"), exports);
 __exportStar(require("./components/TextInput"), exports);
 __exportStar(require("./components/Toast"), exports);
+__exportStar(require("./components/Upload"), exports);
 var Tone_1 = require("./components/Tone");
 Object.defineProperty(exports, "toneColor", { enumerable: true, get: function () { return Tone_1.toneColor; } });
