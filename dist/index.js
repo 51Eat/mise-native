@@ -28,6 +28,7 @@ __exportStar(require("./components/SectionHeader"), exports);
 __exportStar(require("./components/Sheet"), exports);
 __exportStar(require("./components/SkeletonBox"), exports);
 __exportStar(require("./components/StatusPill"), exports);
+__exportStar(require("./components/Stepper"), exports);
 __exportStar(require("./components/Switch"), exports);
 __exportStar(require("./components/TextField"), exports);
 __exportStar(require("./components/TextInput"), exports);

@@ -11,6 +11,7 @@ export * from './components/SectionHeader';
 export * from './components/Sheet';
 export * from './components/SkeletonBox';
 export * from './components/StatusPill';
+export * from './components/Stepper';
 export * from './components/Switch';
 export * from './components/TextField';
 export * from './components/TextInput';

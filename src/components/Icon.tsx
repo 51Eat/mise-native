@@ -79,6 +79,7 @@ const MATERIAL: Record<string, AndroidSymbol> = {
   menucard: 'menu_book',
   message: 'chat',
   "message.badge.waveform.fill": 'support_agent',
+  minus: 'remove',
   "minus.circle": 'remove_circle',
   "pause.circle": 'pause_circle',
   pencil: 'edit',
