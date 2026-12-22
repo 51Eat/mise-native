@@ -1,6 +1,7 @@
 import { forwardRef, useState } from 'react';
 import { Platform, StyleSheet, TextInput as RNTextInput, View, type TextInputProps } from 'react-native';
 import { control, fonts } from '../mobile';
+import { useForcedState } from '../lib/forcedState';
 import { growsInParent, splitLayoutStyle } from '../lib/layoutStyle';
 import { fontSize, ink, radius } from '../tokens.generated';
 
@@ -43,7 +44,9 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
   { style, focusRing = true, invalid = false, onFocus, onBlur, onLayout, ...props },
   ref,
 ) {
-  const [focused, setFocused] = useState(false);
+  const [focusedNow, setFocused] = useState(false);
+  const forced = useForcedState();
+  const focused = focusedNow || forced === 'focus';
   // The input's own frame inside the wrapper (Android), so the overlay covers exactly the input's box.
   const [frame, setFrame] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const ringColor = invalid ? control.focusRingInsetErrorColor : control.focusRingInsetColor;

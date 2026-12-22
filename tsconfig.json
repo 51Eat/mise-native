@@ -14,5 +14,7 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node", "jest"]
   },
-  "include": ["src", "scripts/**/*.js"]
+  "include": ["src", "scripts/**/*.js"],
+  // Stories need Storybook's types, which only the workbench installs: `npm run typecheck` there checks them.
+  "exclude": ["src/**/*.stories.tsx"]
 }

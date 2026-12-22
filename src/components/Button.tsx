@@ -6,6 +6,7 @@
 // .12em. The visual height stays 40 or 32; hitSlop grows the touch target to 44.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useForcedState } from '../lib/forcedState';
 import { control, fonts, hitSlop, primaryLabel } from '../mobile';
 import { derived, fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 
@@ -85,7 +86,9 @@ export function Button({
   style,
   testID,
 }: ButtonProps) {
-  const [focused, setFocused] = useState(false);
+  const [focusedNow, setFocused] = useState(false);
+  const forced = useForcedState();
+  const focused = focusedNow || forced === 'focus';
   const compact = size === 'compact';
   const shown = working && workingLabel ? workingLabel : label;
   const widest = workingLabel && workingLabel.length > label.length ? workingLabel : label;
@@ -104,7 +107,7 @@ export function Button({
       accessibilityState={{ disabled: inert, busy: working }}
       testID={testID}
       style={({ pressed }) => {
-        const a = buttonAppearance(variant, disabled ? 'disabled' : working ? 'working' : pressed ? 'pressed' : 'rest');
+        const a = buttonAppearance(variant, disabled ? 'disabled' : working ? 'working' : pressed || forced === 'pressed' ? 'pressed' : 'rest');
         return [
           styles.base,
           compact ? styles.compact : styles.default,

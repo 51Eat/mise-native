@@ -22,6 +22,7 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const react_native_1 = require("react-native");
 const react_native_safe_area_context_1 = require("react-native-safe-area-context");
 const mobile_1 = require("../mobile");
+const forcedState_1 = require("../lib/forcedState");
 const store_1 = require("../lib/store");
 const tokens_generated_1 = require("../tokens.generated");
 const react_1 = require("react");
@@ -55,8 +56,10 @@ function dismissActionSheet() {
     sheetStore.set(null);
 }
 function Row({ label, onPress, destructive, bold }) {
-    const [focused, setFocused] = (0, react_1.useState)(false);
-    return ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: onPress, onFocus: () => setFocused(true), onBlur: () => setFocused(false), style: ({ pressed }) => [styles.row, pressed && styles.rowPressed, focused && styles.rowFocus], children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [styles.rowLabel, bold && styles.rowLabelBold, destructive && styles.rowLabelDestructive], children: label }) }));
+    const [focusedNow, setFocused] = (0, react_1.useState)(false);
+    const forced = (0, forcedState_1.useForcedState)();
+    const focused = focusedNow || forced === 'focus';
+    return ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { accessibilityRole: "button", onPress: onPress, onFocus: () => setFocused(true), onBlur: () => setFocused(false), style: ({ pressed }) => [styles.row, (pressed || forced === 'pressed') && styles.rowPressed, focused && styles.rowFocus], children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: [styles.rowLabel, bold && styles.rowLabelBold, destructive && styles.rowLabelDestructive], children: label }) }));
 }
 /** Draws the sheet on Android. Mounted once at the root; draws nothing on iOS. */
 function ActionSheetHost() {
