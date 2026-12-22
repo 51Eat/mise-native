@@ -96,6 +96,7 @@ const MATERIAL = {
     "phone.circle.fill": 'call',
     "phone.fill": 'call',
     photo: 'image',
+    "photo.badge.plus": 'add_photo_alternate',
     "photo.fill": 'image',
     "photo.on.rectangle": 'photo_library',
     "pin.fill": 'push_pin',

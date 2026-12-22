@@ -43,7 +43,7 @@ module?.hot?.accept?.();
 
 const options = {}
 
-const storySorts: NonNullable<Parameters<typeof start>[0]['storySorts']> = [{ "order": ["C6", "C7", "C12", "Unnumbered"] }];
+const storySorts: NonNullable<Parameters<typeof start>[0]['storySorts']> = [{ "order": ["C6", "C7", "C12", "C13", "Unnumbered"] }];
 
 if (!globalThis.view) {
   globalThis.view = start({
