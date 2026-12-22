@@ -20,6 +20,7 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
 };
 const escape = (p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 config.resolver.blockList = [
+  ...[config.resolver.blockList ?? []].flat(),
   new RegExp(`^${escape(path.join(root, 'node_modules'))}/.*`),
   new RegExp(`^${escape(path.join(root, 'dist'))}/.*`),
 ];
