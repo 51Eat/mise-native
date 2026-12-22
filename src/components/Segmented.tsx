@@ -3,7 +3,7 @@
 // their own content is the tabs' job, and narrowing a list is the filter chip's.
 //
 // It draws what the web's mise/ui/Segmented.vue draws: a tint track with a
-// hairline (radius.surface), a paper segment for the choice (radius.control) and no shadow,
+// hairline (radius.surface), a paper segment concentric inside it and no shadow,
 // because Mise has no token for one at rest. Segments are 32px in a 40px track;
 // each Pressable is 44px tall, since hitSlop can't reach outside the track.
 //
@@ -39,6 +39,9 @@ export interface SegmentedProps<T extends string = string> {
 
 /** The track's hairline plus its 3px inset. */
 const INSET = 4;
+
+/** R3.6: a segment sits concentric inside its track, so its corner is the track's less the inset between them. */
+const SEGMENT_RADIUS = radius.surface - INSET;
 
 export function Segmented<T extends string = string>({
   options,
@@ -127,7 +130,7 @@ const styles = StyleSheet.create({
     minHeight: height.controlSm,
     // What the web draws on a phone.
     paddingHorizontal: 10,
-    borderRadius: radius.control,
+    borderRadius: SEGMENT_RADIUS,
   },
   segmentTight: { paddingHorizontal: 3 },
   selected: { backgroundColor: surfaces.paper },

@@ -27,6 +27,13 @@ describe('Segmented (C6): one choice among a few views', () => {
     expect([0, 1, 2].map((i) => chip(r, i).backgroundColor)).toEqual([undefined, '#ffffff', undefined]);
   });
 
+  test('the segment sits concentric in its track (R3.6): the track takes surface, the segment that less the 4px inset', () => {
+    const r = render();
+    const track = StyleSheet.flatten(r.root.findAll((n) => n.type === View && n.props.pointerEvents === 'none')[0].props.style);
+    expect(track.borderRadius).toBe(10);
+    expect([0, 1, 2].map((i) => chip(r, i).borderRadius)).toEqual([6, 6, 6]);
+  });
+
   test('pressing another segment reports its id; pressing the chosen one does nothing', () => {
     const onChange = jest.fn();
     const r = render({ onChange });

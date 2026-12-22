@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useForcedState } from '../lib/forcedState';
 import { control, fonts, touchTarget } from '../mobile';
-import { derived, fontSize, ink, palette, radius, surfaces } from '../tokens.generated';
+import { derived, fontSize, ink, palette, surfaces } from '../tokens.generated';
 import { Icon } from './Icon';
 
 export interface CheckboxProps {
@@ -23,8 +23,14 @@ export interface CheckboxProps {
   testID?: string;
 }
 
-/** The drawn box. Web's is 16px in a table row; at 20 the 6px control radius still reads as square on a phone. */
+/** The drawn box. Web's is 16px in a table row; a phone draws it at 20. */
 const BOX = 20;
+
+/**
+ * R3.6: a checkbox takes a fixed 4px corner, not a scale step. At control (12)
+ * the box draws as a circle and reads as a radio. Web's Checkbox uses the same 4.
+ */
+const CHECKBOX_RADIUS = 4;
 
 export function Checkbox({ label, checked, onChange, error, disabled = false, style, testID }: CheckboxProps) {
   const [focusedNow, setFocused] = useState(false);
@@ -89,7 +95,7 @@ const styles = StyleSheet.create({
   box: {
     width: BOX,
     height: BOX,
-    borderRadius: radius.control,
+    borderRadius: CHECKBOX_RADIUS,
     borderWidth: 1,
     borderColor: surfaces.borderStrong,
     backgroundColor: surfaces.paper,
