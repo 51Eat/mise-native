@@ -49,7 +49,15 @@ npm run typecheck    # the stories and the host
 
 Gunterz is licensed and this repo is public, so the font files are never committed: `npm run fonts` copies them into `workbench/fonts/gunterz/`, which is gitignored. Restart Metro after it. Without them the workbench still runs, draws display text in the platform's face and says so above each story.
 
-To open a story from the shell, for example to take screenshots, use `npm run story -- <story-id>` while the workbench is open on a simulator; `npm run story -- --list` lists the IDs. Picks travel through Metro, so they also reach a cloud simulator that connects through a tunnel.
+To open a story from the shell, for example to take screenshots, use `npm run story -- <story-id>` while the workbench is open on a simulator; `npm run story -- --list` lists the IDs. Picks travel through Metro, so they also reach a device that connects through a tunnel.
+
+Screenshots are iOS only for now: open a story with `npm run story`, then `xcrun simctl io booted screenshot <file>.png`. **Android screenshots aren't set up yet.** Orbs can't run an Android emulator, and Expo's cloud simulators aren't enabled on the five-one-eat account. Expo's own tunnel (`--tunnel`) refuses a robot `EXPO_TOKEN`. A Cloudflare quick tunnel serves the manifest and bundle without an Expo account (checked over HTTPS; not yet opened on a device):
+
+```sh
+cloudflared tunnel --url http://localhost:8081       # prints https://<name>.trycloudflare.com
+EXPO_PACKAGER_PROXY_URL=https://<name>.trycloudflare.com npm start
+# then open exps://<name>.trycloudflare.com in Expo Go
+```
 
 ## Adding a component
 

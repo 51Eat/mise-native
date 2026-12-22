@@ -6,7 +6,6 @@ import { useEffect } from 'react';
 import { ActionSheetIOS, Platform, View } from 'react-native';
 import { Note, Sheet } from '../../workbench/kit';
 import { ActionSheetHost, dismissActionSheet, showActionSheet, type ActionSheetOptions } from './ActionSheet';
-import { Button } from './Button';
 
 const noop = () => {};
 
@@ -29,8 +28,9 @@ type Story = StoryObj<typeof meta>;
 /** Opens the menu on load, and closes it when the story changes. */
 function Menu({ options }: { options: ActionSheetOptions }) {
   useEffect(() => {
-    // After the story has drawn, so iOS has a screen to present the sheet over.
-    const timer = setTimeout(() => showActionSheet(options), 300);
+    // After the story has drawn and the previous story's sheet has gone: iOS
+    // presents nothing while another action sheet is still closing.
+    const timer = setTimeout(() => showActionSheet(options), 700);
     return () => {
       clearTimeout(timer);
       if (Platform.OS === 'ios') ActionSheetIOS.dismissActionSheet?.();
@@ -40,8 +40,7 @@ function Menu({ options }: { options: ActionSheetOptions }) {
   return (
     <View>
       <Sheet>
-        <Button label="Open menu" variant="outline" onPress={() => showActionSheet(options)} />
-        <Note>Cancel is always added, last.</Note>
+        <Note>The menu opens with the story; select the story again to reopen it. Cancel is always added, last.</Note>
       </Sheet>
       {/* Inside the story, so the forced state reaches its rows. */}
       <ActionSheetHost />

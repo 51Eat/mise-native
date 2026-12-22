@@ -17,17 +17,30 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The bare input and the field, in the state a state story passes. */
-function Both({ editable = true, error }: { editable?: boolean; error?: string }) {
+function Both({ editable = true, invalid = false }: { editable?: boolean; invalid?: boolean }) {
   return (
     <Sheet>
       <Specimen label="Text input">
-        <TextInput placeholder="Search 51Eat" editable={editable} invalid={!!error} style={styles.box} />
+        <TextInput placeholder="Search 51Eat" editable={editable} invalid={invalid} style={styles.box} />
       </Specimen>
       <Specimen label="Text field">
-        <TextField label="Business name" placeholder="Troy Farm Stand" help="As it appears on your sign." editable={editable} error={error} />
+        <TextField
+          label="Business name"
+          placeholder="Troy Farm Stand"
+          help="As it appears on your sign."
+          editable={editable}
+          error={invalid ? 'Enter the name on your sign' : null}
+        />
       </Specimen>
       <Specimen label="Text field, filled">
-        <TextField label="Price" prefix="$" defaultValue="4.50" keyboardType="decimal-pad" editable={editable} error={error} />
+        <TextField
+          label="Price"
+          prefix="$"
+          defaultValue={invalid ? '4,5' : '4.50'}
+          keyboardType="decimal-pad"
+          editable={editable}
+          error={invalid ? 'Enter a price like 4.50' : null}
+        />
       </Specimen>
     </Sheet>
   );
@@ -59,6 +72,6 @@ export const Focus: Story = { parameters: { forceState: 'focus' }, render: () =>
 export const ErrorFocus: Story = {
   name: 'Error, focus',
   parameters: { forceState: 'focus' },
-  render: () => <Both error="Enter a price like 4.50" />,
+  render: () => <Both invalid />,
 };
 export const Disabled: Story = { render: () => <Both editable={false} /> };

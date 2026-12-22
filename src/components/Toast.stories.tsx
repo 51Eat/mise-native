@@ -1,9 +1,9 @@
 // C6 Toast (web: "Inline notice & toast"). The story mounts its own
-// <Toast /> and shows one that stays up until the story changes.
+// <Toast /> and shows one that stays up until the story changes. Web's spec
+// also draws a fleece check, which the package Toast doesn't have yet.
 import type { Meta, StoryObj } from '@storybook/react-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
-import { Button } from './Button';
 import { dismissToast, showToast, Toast, type ToastOptions } from './Toast';
 
 const HOUR = 60 * 60 * 1000;
@@ -18,13 +18,11 @@ type Story = StoryObj<typeof meta>;
 
 function Shown({ message, options }: { message: string; options?: ToastOptions }) {
   useEffect(() => {
-    const show = () => showToast(message, { aboveTabBar: false, duration: HOUR, ...options });
-    show();
+    showToast(message, { aboveTabBar: false, duration: HOUR, ...options });
     return dismissToast;
   }, [message, options]);
   return (
     <View style={{ flex: 1 }}>
-      <Button label="Show again" variant="outline" onPress={() => showToast(message, { aboveTabBar: false, duration: HOUR, ...options })} />
       <Toast />
     </View>
   );
