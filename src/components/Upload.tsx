@@ -166,7 +166,7 @@ export function Upload({
           </View>
           {status === 'uploading' ? (
             <View style={styles.working}>
-              <Text numberOfLines={1} style={styles.words}>
+              <Text numberOfLines={1} style={[styles.words, styles.workingWords]}>
                 Uploading
               </Text>
             </View>
@@ -243,7 +243,10 @@ const styles = StyleSheet.create({
   },
   wordsDisabled: { color: ink.ink3 },
   hint: { fontFamily: fonts.body.regular, fontSize: fontSize.meta, lineHeight: 16, textAlign: 'center', color: ink.ink3 },
-  working: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: surfaces.paper },
+  // UPLOADING is 91pt of Gunterz at the label's .12em, over the square tile's room. At .06em
+  // (as Chip tracks) with 4pt sides it is 85pt in 94.
+  workingWords: { letterSpacing: fontSize.label * 0.06 },
+  working: { paddingHorizontal: 4, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: surfaces.paper },
   track: { position: 'absolute', left: 0, right: 0, bottom: 0, height: PROGRESS_HEIGHT, backgroundColor: surfaces.paper },
   bar: { height: PROGRESS_HEIGHT, backgroundColor: palette.pine },
   coverMark: {
