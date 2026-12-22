@@ -9,6 +9,6 @@
       "storybook/actions": ["./node_modules/storybook/dist/actions/index.d.ts"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", "../src/**/*.stories.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", ".rnstorybook/*.ts", ".rnstorybook/*.tsx", "../src/**/*.stories.tsx"],
   "exclude": ["node_modules", "scripts"]
 }

@@ -1,36 +1,90 @@
-import { TextInput as RNTextInput, type TextInputProps } from 'react-native';
-export interface MiseTextInputProps extends TextInputProps {
-    /**
-     * Draw the 3px focus ring (R8.3, R19.3) when focused. Default true.
-     * The ring is drawn inside the input's own bounds, so a parent with
-     * `overflow: hidden` cannot clip it. TextField turns it off because it rings its own box.
-     */
-    focusRing?: boolean;
-    /** The field has an error: the focus ring is tomato, not pine, so it does not cover the error border (error wins over focus). */
+import { type ComponentType, type ReactNode } from 'react';
+import { TextInput as RNTextInput, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+/**
+ * The one input standard (Mise §5 Field, R3.2, R3.3, R8.2, R8.3), for every text input in both apps.
+ * TextInput's styles are built from these values; anything that is not a React Native TextInput
+ * (Stripe's CardField) reads them here.
+ */
+export declare const inputStandard: {
+    /** R3.3: a control is 40 tall. A minimum, so larger system text still fits. */
+    readonly minHeight: 40;
+    /** A multiline note's minimum height, about four lines. */
+    readonly multilineMinHeight: 96;
+    /** A composer grows from one line to this, then scrolls. */
+    readonly composerMaxHeight: 120;
+    readonly paddingHorizontal: 12;
+    readonly borderWidth: 1;
+    /** R3.2: control radius. */
+    readonly borderRadius: 6;
+    readonly borderColor: "#d8cbb6";
+    readonly backgroundColor: "#ffffff";
+    readonly fontFamily: "CrimsonPro_400Regular";
+    readonly fontSize: 16;
+    readonly color: "#49423d";
+    /** R8.2: ink-3 is for meta only, which a placeholder is. */
+    readonly placeholderColor: "rgba(73, 66, 61, 0.48)";
+    readonly selectionColor: "#4a6843";
+    /** R8.3: pine border and the 3px pine ring at 45%, outside the box. */
+    readonly focus: {
+        readonly borderColor: "#4a6843";
+        readonly ringWidth: 3;
+        readonly ringColor: "rgba(74, 104, 67, 0.45)";
+    };
+    /** Error wins over focus: the border stays tomato and the ring is tomato at the same 45%. */
+    readonly error: {
+        readonly borderColor: "#b84328";
+        readonly ringColor: string;
+    };
+    readonly disabled: {
+        readonly backgroundColor: "#f3ede3";
+        readonly borderColor: "#e7ded0";
+        readonly color: "rgba(73, 66, 61, 0.72)";
+    };
+};
+/**
+ * - `default`: a form field, or a note when `multiline`.
+ * - `search`: a magnifier (a spinner while `searching`) at the start and, with `onClear`, a clear button
+ *   while there is text. Search keyboard, no autocorrect.
+ * - `code`: a code typed exactly, such as a discount code. Capitals, no autocorrect or autofill.
+ * - `quantity`: a narrow number box, right-aligned so the digits of a column of rows line up.
+ * - `composer`: a message or comment box beside a send button. Grows from one line to
+ *   `inputStandard.composerMaxHeight`, then scrolls.
+ */
+export type TextInputVariant = 'default' | 'search' | 'code' | 'quantity' | 'composer';
+export interface MiseTextInputProps extends Omit<TextInputProps, 'style' | 'placeholderTextColor' | 'selectionColor'> {
+    variant?: TextInputVariant;
+    /** The field has an error: tomato border, and the ring is tomato when focused. */
     invalid?: boolean;
+    /** Fixed text at the start of the box, such as "https://". Not part of `value`. */
+    prefix?: string;
+    /** `search` only: a spinner replaces the magnifier while results load. */
+    searching?: boolean;
+    /** `search` only: shows a clear button while `value` is not empty, and is called when it is pressed. */
+    onClear?: () => void;
+    /** Drawn at the end of the box, inside the border, such as a composer's send button. */
+    trailing?: ReactNode;
+    /** Draws this instead of React Native's TextInput, such as a masked input. It must take TextInput's props and ref. */
+    inputComponent?: ComponentType<any>;
+    /**
+     * The box: where it sits and how big it is (margins, flex, width, height). The look is the
+     * standard's, so there are no text styles here. The box is the outermost view on both platforms.
+     */
+    style?: StyleProp<ViewStyle>;
 }
 /**
- * React Native's TextInput with Mise's body face. Without a family, Android
- * draws typed text and placeholders in Roboto next to Crimson Pro labels.
- * Colours follow Mise: ink-1 text, ink-3 placeholder (meta only, R8.2), pine
- * selection and the pine focus ring (full-strength, 3px, inset; tomato when `invalid`). Every default can be overridden by `style`
- * and the colour props.
+ * Mise's text input: a bordered box (paper, 1px border-strong, radius 6, at least 40 tall, 12px
+ * sides) with React Native's TextInput inside it in the body face. Focus draws a pine border and the
+ * 3px pine ring at 45%; an error draws a tomato border and, focused, a tomato ring; a field that
+ * isn't `editable` is tinted. TextField adds a label and the help or error line.
  *
- * The focus ring is drawn two ways, because React Native 0.83 draws `outline*`
- * on an Android EditText not at all (confirmed on device), but draws it on iOS:
- *  - iOS: `outline*` on the input, inset by its own width. Every ring key is
- *    present in every state and only `outlineWidth` changes on focus, 0 to 3.
- *  - Android: the input sits in a wrapper with an overlay View over it, drawn
- *    only while focused (`borderWidth: 3`, pointerEvents none). The overlay is
- *    drawn on top, so it stays inset and an `overflow: hidden` parent cannot
- *    clip it. The wrapper takes the keys of `style` that place a box in its
- *    parent (margins, flex, alignSelf, position and offsets, width, min and max
- *    width, zIndex); the input keeps the rest, height included. When the wrapper
- *    grows in its parent (`flex`, `flexGrow` or `flexBasis`) the input gets `flex: 1`,
- *    so it fills the wrapper: a multiline note with `flex: 1` still fills its column. The ref, props
- *    and `style` a caller passes (`onLayout` included) are the same on both platforms. The overlay
- *    is placed from the input's own `onLayout` frame, not the wrapper's, so it covers the input's box exactly. The EditText gets no
- *    `borderRadius` or `outline*` of its own on Android: those keys are what
- *    made React Native swap its background drawable at focus and shift the text.
+ * The ring is an `outline` on the box, which is a View. React Native 0.83 draws `outline*` on a View
+ * on both platforms but not on an Android EditText, so the EditText itself gets no border, radius or
+ * outline. Those keys on an EditText also made Android swap its background drawable at focus and
+ * shift the text. The box has the same style keys in every state and only their values change.
+ *
+ * `style` goes on the box, the outermost view on both platforms, so `flex`, `flexBasis`, `width` and
+ * margins place it in its parent the same way on iOS and Android. The input fills the box along the
+ * box's row, and stretches to the box's height, never past it: a `flexBasis` in a row parent sets
+ * the width and leaves the height alone (51EAT-464).
  */
 export declare const TextInput: import("react").ForwardRefExoticComponent<MiseTextInputProps & import("react").RefAttributes<RNTextInput>>;
