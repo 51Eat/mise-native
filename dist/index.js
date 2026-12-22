@@ -21,6 +21,7 @@ __exportStar(require("./hooks"), exports);
 __exportStar(require("./components/ActionSheet"), exports);
 __exportStar(require("./components/Avatar"), exports);
 __exportStar(require("./components/Button"), exports);
+__exportStar(require("./components/Checkbox"), exports);
 __exportStar(require("./components/Chip"), exports);
 __exportStar(require("./components/EmptyState"), exports);
 __exportStar(require("./components/Icon"), exports);

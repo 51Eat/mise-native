@@ -4,6 +4,7 @@ export * from './hooks';
 export * from './components/ActionSheet';
 export * from './components/Avatar';
 export * from './components/Button';
+export * from './components/Checkbox';
 export * from './components/Chip';
 export * from './components/EmptyState';
 export * from './components/Icon';
