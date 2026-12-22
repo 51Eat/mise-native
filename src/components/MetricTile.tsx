@@ -17,7 +17,7 @@ export type MetricTileProps = {
   value: number | string;
   /** A plain line for a tile with no delta: "Last 24 hours". */
   hint?: string;
-  /** Loading: the label stays, and the value and the line under it become skeleton bars. */
+  /** Loading: the label stays, and the value and the line under it become skeleton bars. The line's bar needs a `delta` or `hint` to be passed. */
   working?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -43,7 +43,8 @@ function readDelta(delta: number) {
 
 export function MetricTile({ label, value, delta, comparison, hint, working = false, style, testID }: MetricTileProps) {
   const shown = typeof value === 'number' ? value.toLocaleString('en-US') : value;
-  const change = delta === undefined ? null : readDelta(delta);
+  // A percent change against zero is NaN or ±Infinity: nothing to compare.
+  const change = delta === undefined || !Number.isFinite(delta) ? null : readDelta(delta);
   const spoken = working
     ? [label, 'loading']
     : [label, shown, change ? `${SPOKEN[change.direction]} ${change.percent} ${comparison}` : hint];
@@ -62,7 +63,7 @@ export function MetricTile({ label, value, delta, comparison, hint, working = fa
           <View style={[styles.valueRow, styles.bar]}>
             <SkeletonBox width="55%" height={fontSize.metric - 6} borderRadius={radius.control} />
           </View>
-          {comparison || hint ? (
+          {change || hint ? (
             <View style={[styles.lineRow, styles.bar]}>
               <SkeletonBox width="80%" height={fontSize.meta - 4} borderRadius={radius.control} />
             </View>

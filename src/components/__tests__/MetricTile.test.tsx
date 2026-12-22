@@ -1,6 +1,8 @@
 import { act, create } from 'react-test-renderer';
 import { StyleSheet, Text, View } from 'react-native';
+import { palette } from '../../tokens.generated';
 import { MetricTile, type MetricTileProps } from '../MetricTile';
+import { SkeletonBox } from '../SkeletonBox';
 
 const render = (props: MetricTileProps) => {
   let r!: ReturnType<typeof create>;
@@ -37,19 +39,25 @@ describe('MetricTile', () => {
   });
 
   test.each([
-    [18, '↑ 18%', 'up 18%', '#4a6843'],
+    [18, '↑ 18%', 'up 18%', palette.pine],
     [0, '→ 0%', 'no change, 0%', undefined],
     [-3, '↓ 3%', 'down 3%', undefined],
     [0.04, '→ 0%', 'no change, 0%', undefined],
     [-0.04, '→ 0%', 'no change, 0%', undefined],
     [-2.46, '↓ 2.5%', 'down 2.5%', undefined],
-    [1200, '↑ 1,200%', 'up 1,200%', '#4a6843'],
+    [1200, '↑ 1,200%', 'up 1,200%', palette.pine],
   ])('delta %d reads %j with its period; only a rise is coloured', (delta, drawn, said, colour) => {
     const r = render({ label: 'Saves', value: 96, delta, comparison: 'vs last week' });
     expect(lines(r)).toEqual(['Saves', '96', `${drawn} vs last week`]);
     expect(spoken(r)).toBe(`Saves, 96, ${said} vs last week`);
     // A rise is pine. Flat and down take the line's grey, ink-3, and never a red.
     expect(styleOf(r, drawn).color).toBe(colour);
+  });
+
+  test.each([NaN, Infinity, -Infinity])('a delta of %d is no delta, so the hint takes the line', (delta) => {
+    const r = render({ label: 'Saves', value: 96, delta, comparison: 'vs last week', hint: 'First week' });
+    expect(lines(r)).toEqual(['Saves', '96', 'First week']);
+    expect(spoken(r)).toBe('Saves, 96, First week');
   });
 
   test('numerals are tabular in the value and in the line under it', () => {
@@ -71,6 +79,17 @@ describe('MetricTile', () => {
     expect(spoken(r)).toBe('Orders, loading');
     expect(r.root.findAllByType(View)[0].props.accessibilityState).toEqual({ busy: true });
     // The skeleton bars pulse until unmounted, which would keep Jest running.
+    act(() => r.unmount());
+  });
+
+  test.each<[string, MetricTileProps, number]>([
+    ['a delta', { label: 'Saves', value: 96, delta: 12, comparison: 'vs last week' }, 2],
+    ['a hint', { label: 'Saves', value: 96, hint: 'Last 24 hours' }, 2],
+    ['only a comparison', { label: 'Saves', value: 96, comparison: 'vs last week' }, 1],
+    ['a NaN delta', { label: 'Saves', value: 96, delta: NaN, comparison: 'vs last week' }, 1],
+  ])('working with %s draws a bar for each row the rest state would', (_, props, bars) => {
+    const r = render({ ...props, working: true });
+    expect(r.root.findAllByType(SkeletonBox)).toHaveLength(bars);
     act(() => r.unmount());
   });
 });
