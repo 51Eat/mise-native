@@ -2,8 +2,8 @@
 export declare const tokensSource: {
     readonly repository: "51Eat/web";
     readonly path: "resources/js/mise/tokens.css";
-    readonly commit: "ac896a83114d124f06ba53fdb90d9ab49a2eac46";
-    readonly sha256: "9056e8183bde6911fb35cdc3815f5d9c16309db5488dcfee6f1c18816a6ac5c4";
+    readonly commit: "833ec84f99e865c457ea14afa2ca97d8812d7d60";
+    readonly sha256: "4dd568302f5682086ec83599ebc8059dee11e396d2551f8e88f1abe6b3c0faf0";
 };
 /** The seven palette colours. Each one has exactly one meaning (R1). */
 export declare const palette: {
@@ -60,6 +60,7 @@ export declare const height: {
 /** Type scale (R2.2). Hard caps. */
 export declare const fontSize: {
     readonly pageTitle: 26;
+    readonly featureTitle: 22;
     readonly cardTitle: 15;
     readonly label: 11;
     readonly metric: 30;
