@@ -6,7 +6,7 @@ export type MetricTileProps = {
     value: number | string;
     /** A plain line for a tile with no delta: "Last 24 hours". */
     hint?: string;
-    /** Loading: the label stays, and the value and the line under it become skeleton bars. The line's bar needs a `delta` or `hint` to be passed. */
+    /** Loading: the label stays, and the value and the line under it become skeleton bars. */
     working?: boolean;
     style?: StyleProp<ViewStyle>;
     testID?: string;

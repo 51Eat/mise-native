@@ -17,7 +17,7 @@ export type MetricTileProps = {
   value: number | string;
   /** A plain line for a tile with no delta: "Last 24 hours". */
   hint?: string;
-  /** Loading: the label stays, and the value and the line under it become skeleton bars. The line's bar needs a `delta` or `hint` to be passed. */
+  /** Loading: the label stays, and the value and the line under it become skeleton bars. */
   working?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -63,7 +63,8 @@ export function MetricTile({ label, value, delta, comparison, hint, working = fa
           <View style={[styles.valueRow, styles.bar]}>
             <SkeletonBox width="55%" height={fontSize.metric - 6} borderRadius={radius.control} />
           </View>
-          {change || hint ? (
+          {/* Not gated on `delta`: callers pass `comparison` up front, and `delta` arrives with the data. */}
+          {comparison || hint ? (
             <View style={[styles.lineRow, styles.bar]}>
               <SkeletonBox width="80%" height={fontSize.meta - 4} borderRadius={radius.control} />
             </View>

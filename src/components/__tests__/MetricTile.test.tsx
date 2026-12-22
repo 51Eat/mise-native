@@ -85,9 +85,9 @@ describe('MetricTile', () => {
   test.each<[string, MetricTileProps, number]>([
     ['a delta', { label: 'Saves', value: 96, delta: 12, comparison: 'vs last week' }, 2],
     ['a hint', { label: 'Saves', value: 96, hint: 'Last 24 hours' }, 2],
-    ['only a comparison', { label: 'Saves', value: 96, comparison: 'vs last week' }, 1],
-    ['a NaN delta', { label: 'Saves', value: 96, delta: NaN, comparison: 'vs last week' }, 1],
-  ])('working with %s draws a bar for each row the rest state would', (_, props, bars) => {
+    ['only a comparison', { label: 'Saves', value: 96, comparison: 'vs last week' }, 2],
+    ['only a value', { label: 'Saves', value: 96 }, 1],
+  ])('working with %s reserves its rows', (_, props, bars) => {
     const r = render({ ...props, working: true });
     expect(r.root.findAllByType(SkeletonBox)).toHaveLength(bars);
     act(() => r.unmount());
