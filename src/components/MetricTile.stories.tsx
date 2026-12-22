@@ -45,6 +45,12 @@ export const Formatting: Story = {
           <MetricTile label="Orders" value={value} />
         </Specimen>
       ))}
+      <Specimen label="Half width">
+        <View style={styles.grid}>
+          <MetricTile label="Orders" value="$12,480.00" style={styles.cell} />
+          <MetricTile label="Saves" value={96} style={styles.cell} />
+        </View>
+      </Specimen>
     </Sheet>
   ),
 };
