@@ -12,7 +12,7 @@ import { palette, radius, height, fontSize, focus, control, hitSlop, overlayShad
 import { Button, TextField, TextInput, Switch, Icon } from '@51eat/mise-native';
 ```
 
-- `src/tokens.generated.ts`: generated from the web's `resources/js/mise/tokens.css`. Light only. The header names the web commit.
+- `src/tokens.generated.ts`: generated from the web's `resources/js/mise/tokens.css`. Light only. The header names the web commit it was last synced from. `--check` ignores newer web commits that leave `tokens.css` unchanged.
 - `src/mobile.ts`: hand-written, never touched by the sync. 44px touch targets and hitSlop, pine control colour, Android elevation, the font names the apps register with expo-font.
 - `src/components/`: the primitives. Every one draws rest, pressed, focus, disabled and working where they apply, from the tokens. Fonts stay in the apps; the primitives use the registered names in `fonts`.
 - `src/plugin/withAndroidTheme.ts`: sets Android's accent (cursor, selection handles, Alert buttons, Switch and checkbox tints) to pine.
