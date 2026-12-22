@@ -72,4 +72,35 @@ describe('Tabs (C6)', () => {
     act(() => r.update(el('a')));
     expect(scrollTo.mock.calls).toEqual([[{ x: 0, animated: true }]]);
   });
+
+  test('after a drag, layout changes leave the row alone until another tab is chosen', () => {
+    const items: TabItem[] = [
+      { id: 'a', label: 'A' },
+      { id: 'b', label: 'B' },
+    ];
+    const el = (currentId: string) => <Tabs tabs={items} currentId={currentId} onSelect={() => {}} />;
+    const r = render(el('b'));
+    const scrollTo = jest.fn();
+    const row = r.root.findByType(ScrollView);
+    row.instance.scrollTo = scrollTo;
+    const layout = (node: ReactTestInstance, x: number, width: number) =>
+      act(() => node.props.onLayout({ nativeEvent: { layout: { x, y: 0, width, height: 44 } } }));
+    layout(tabs(r)[0], 16, 50);
+    layout(tabs(r)[1], 266, 60);
+    layout(host(r, 'tablist')[0], 0, 200);
+    scrollTo.mockClear();
+
+    // The user drags back to the start, leaving the selected tab off screen.
+    act(() => row.props.onScrollBeginDrag());
+    act(() => row.props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 0 } } }));
+    act(() => row.props.onContentSizeChange(380, 44));
+    layout(tabs(r)[1], 286, 80);
+    layout(host(r, 'tablist')[0], 0, 210);
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    act(() => r.update(el('a')));
+    scrollTo.mockClear();
+    layout(tabs(r)[0], 300, 50);
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
 });

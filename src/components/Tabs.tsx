@@ -39,6 +39,7 @@ export function Tabs<Id extends string = string>({ tabs, currentId, onSelect, in
   const frames = useRef(new Map<Id, { x: number; width: number }>());
   const viewport = useRef(0);
   const offset = useRef(0);
+  const userScrolled = useRef(false);
 
   // A selected tab that is off the edge (a deep link to the last one) is
   // scrolled just into view. One already in view never moves the row.
@@ -53,7 +54,16 @@ export function Tabs<Id extends string = string>({ tabs, currentId, onSelect, in
     scroll.current?.scrollTo({ x: offset.current, animated });
   };
 
-  useEffect(() => reveal(true), [currentId]);
+  useEffect(() => {
+    userScrolled.current = false;
+    reveal(true);
+  }, [currentId]);
+
+  // A layout change, such as a count arriving, must not pull the row back from
+  // where the user dragged it. Choosing another tab reveals again.
+  const revealAfterLayout = () => {
+    if (!userScrolled.current) reveal(false);
+  };
 
   return (
     <View style={[styles.bar, style]} testID={testID}>
@@ -65,14 +75,17 @@ export function Tabs<Id extends string = string>({ tabs, currentId, onSelect, in
         contentContainerStyle={[styles.row, { paddingHorizontal: inset }]}
         accessibilityRole="tablist"
         scrollEventThrottle={16}
+        onScrollBeginDrag={() => {
+          userScrolled.current = true;
+        }}
         onScroll={(e) => {
           offset.current = e.nativeEvent.contentOffset.x;
         }}
         onLayout={(e) => {
           viewport.current = e.nativeEvent.layout.width;
-          reveal(false);
+          revealAfterLayout();
         }}
-        onContentSizeChange={() => reveal(false)}
+        onContentSizeChange={revealAfterLayout}
       >
         {tabs.map((tab) => (
           <Tab
@@ -82,7 +95,7 @@ export function Tabs<Id extends string = string>({ tabs, currentId, onSelect, in
             onPress={() => onSelect(tab.id)}
             onLayout={(e) => {
               frames.current.set(tab.id, e.nativeEvent.layout);
-              if (tab.id === currentId) reveal(false);
+              if (tab.id === currentId) revealAfterLayout();
             }}
           />
         ))}

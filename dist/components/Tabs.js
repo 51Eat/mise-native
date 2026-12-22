@@ -18,6 +18,7 @@ function Tabs({ tabs, currentId, onSelect, inset = 16, style, testID }) {
     const frames = (0, react_1.useRef)(new Map());
     const viewport = (0, react_1.useRef)(0);
     const offset = (0, react_1.useRef)(0);
+    const userScrolled = (0, react_1.useRef)(false);
     // A selected tab that is off the edge (a deep link to the last one) is
     // scrolled just into view. One already in view never moves the row.
     const reveal = (animated) => {
@@ -32,16 +33,27 @@ function Tabs({ tabs, currentId, onSelect, inset = 16, style, testID }) {
         offset.current = Math.max(0, x);
         scroll.current?.scrollTo({ x: offset.current, animated });
     };
-    (0, react_1.useEffect)(() => reveal(true), [currentId]);
-    return ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.bar, style], testID: testID, children: (0, jsx_runtime_1.jsx)(react_native_1.ScrollView, { ref: scroll, horizontal: true, showsHorizontalScrollIndicator: false, style: styles.scroll, contentContainerStyle: [styles.row, { paddingHorizontal: inset }], accessibilityRole: "tablist", scrollEventThrottle: 16, onScroll: (e) => {
+    (0, react_1.useEffect)(() => {
+        userScrolled.current = false;
+        reveal(true);
+    }, [currentId]);
+    // A layout change, such as a count arriving, must not pull the row back from
+    // where the user dragged it. Choosing another tab reveals again.
+    const revealAfterLayout = () => {
+        if (!userScrolled.current)
+            reveal(false);
+    };
+    return ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [styles.bar, style], testID: testID, children: (0, jsx_runtime_1.jsx)(react_native_1.ScrollView, { ref: scroll, horizontal: true, showsHorizontalScrollIndicator: false, style: styles.scroll, contentContainerStyle: [styles.row, { paddingHorizontal: inset }], accessibilityRole: "tablist", scrollEventThrottle: 16, onScrollBeginDrag: () => {
+                userScrolled.current = true;
+            }, onScroll: (e) => {
                 offset.current = e.nativeEvent.contentOffset.x;
             }, onLayout: (e) => {
                 viewport.current = e.nativeEvent.layout.width;
-                reveal(false);
-            }, onContentSizeChange: () => reveal(false), children: tabs.map((tab) => ((0, jsx_runtime_1.jsx)(Tab, { tab: tab, selected: tab.id === currentId, onPress: () => onSelect(tab.id), onLayout: (e) => {
+                revealAfterLayout();
+            }, onContentSizeChange: revealAfterLayout, children: tabs.map((tab) => ((0, jsx_runtime_1.jsx)(Tab, { tab: tab, selected: tab.id === currentId, onPress: () => onSelect(tab.id), onLayout: (e) => {
                     frames.current.set(tab.id, e.nativeEvent.layout);
                     if (tab.id === currentId)
-                        reveal(false);
+                        revealAfterLayout();
                 } }, tab.id))) }) }));
 }
 function Tab({ tab, selected, onPress, onLayout }) {
