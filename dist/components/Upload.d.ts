@@ -26,15 +26,4 @@ export interface UploadProps {
     style?: StyleProp<ViewStyle>;
     testID?: string;
 }
-/** C13's tile sizes. */
-export declare const UPLOAD_SIZE: {
-    readonly cover: {
-        readonly width: 170;
-        readonly height: 112;
-    };
-    readonly roll: {
-        readonly width: 112;
-        readonly height: 112;
-    };
-};
 export declare function Upload({ variant, status: statusProp, uri, progress, onPick, onRetry, onRemove, disabled, label, hint, accessibilityLabel, style, testID, }: UploadProps): import("react").JSX.Element;

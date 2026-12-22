@@ -1,6 +1,5 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UPLOAD_SIZE = void 0;
 exports.Upload = Upload;
 const jsx_runtime_1 = require("react/jsx-runtime");
 // Mise Upload (C13): a photo slot and its upload, "one cover, the rest a roll".
@@ -15,7 +14,7 @@ const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const Icon_1 = require("./Icon");
 /** C13's tile sizes. */
-exports.UPLOAD_SIZE = {
+const UPLOAD_SIZE = {
     cover: { width: 170, height: 112 },
     roll: { width: 112, height: 112 },
 };
@@ -44,7 +43,7 @@ function Upload({ variant = 'roll', status: statusProp, uri, progress, onPick, o
             !disabled && (focusedOn === 'tile' || forced === 'focus') && styles.ring,
         ],
     });
-    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [exports.UPLOAD_SIZE[variant], style], testID: testID, children: [status === 'empty' ? ((0, jsx_runtime_1.jsxs)(react_native_1.Pressable, { ...pressable((pressed) => [styles.empty, pressed && styles.emptyPressed, disabled && styles.emptyDisabled]), onPress: onPick, accessibilityLabel: accessibilityLabel ?? words, accessibilityHint: hint, children: [(0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: "photo.badge.plus", style: styles.icon, tintColor: tokens_generated_1.ink.ink3 }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: [styles.words, disabled && styles.wordsDisabled], children: words }), hint ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 2, style: styles.hint, children: hint })) : null] })) : status === 'error' ? (onRetry ? ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { ...pressable(() => [styles.error, disabled && styles.emptyDisabled]), onPress: onRetry, accessibilityLabel: `${name} didn't upload. Retry`, children: ({ pressed }) => failed(!disabled && (pressed || forced === 'pressed')) })) : ((0, jsx_runtime_1.jsx)(react_native_1.View, { accessible: true, accessibilityRole: "image", accessibilityLabel: `${name} didn't upload`, accessibilityState: { disabled }, style: [styles.tile, styles.error, disabled && styles.emptyDisabled], children: failed(false) }))) : ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessible: true, accessibilityRole: status === 'uploading' ? 'progressbar' : 'image', accessibilityLabel: status === 'uploading' ? `Uploading ${name}` : name, accessibilityState: { disabled, busy: status === 'uploading' }, accessibilityValue: status === 'uploading' && percent !== undefined ? { min: 0, max: 100, now: percent } : undefined, style: [styles.tile, styles.filled], children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.clip, children: [picture, status === 'uploading' && percent !== undefined ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.track, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { testID: "upload-progress", style: [styles.bar, { width: `${percent}%` }] }) })) : null] }), status === 'uploading' ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.working, children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: styles.words, children: "Uploading" }) })) : null, coverMark] })), removable ? ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { onPress: onRemove, disabled: disabled, onFocus: () => setFocused('remove'), onBlur: () => setFocused(null), accessibilityRole: "button", accessibilityLabel: `Remove ${name}`, accessibilityState: { disabled }, style: styles.removeTarget, children: ({ pressed }) => ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [
+    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { style: [UPLOAD_SIZE[variant], style], testID: testID, children: [status === 'empty' ? ((0, jsx_runtime_1.jsxs)(react_native_1.Pressable, { ...pressable((pressed) => [styles.empty, pressed && styles.emptyPressed, disabled && styles.emptyDisabled]), onPress: onPick, accessibilityLabel: accessibilityLabel ? `${words}, ${accessibilityLabel}` : words, accessibilityHint: hint, children: [(0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: "photo.badge.plus", style: styles.icon, tintColor: tokens_generated_1.ink.ink3 }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: [styles.words, disabled && styles.wordsDisabled], children: words }), hint ? ((0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 2, style: styles.hint, children: hint })) : null] })) : status === 'error' ? (onRetry ? ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { ...pressable(() => [styles.error, disabled && styles.emptyDisabled]), onPress: onRetry, accessibilityLabel: `${name} didn't upload. Retry`, children: ({ pressed }) => failed(!disabled && (pressed || forced === 'pressed')) })) : ((0, jsx_runtime_1.jsx)(react_native_1.View, { accessible: true, accessibilityRole: "image", accessibilityLabel: `${name} didn't upload`, accessibilityState: { disabled }, style: [styles.tile, styles.error, disabled && styles.emptyDisabled], children: failed(false) }))) : ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessible: true, accessibilityRole: status === 'uploading' ? 'progressbar' : 'image', accessibilityLabel: status === 'uploading' ? `Uploading ${name}` : name, accessibilityState: { disabled, busy: status === 'uploading' }, accessibilityValue: status === 'uploading' && percent !== undefined ? { min: 0, max: 100, now: percent } : undefined, style: [styles.tile, styles.filled], children: [(0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.clip, children: [picture, status === 'uploading' && percent !== undefined ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.track, children: (0, jsx_runtime_1.jsx)(react_native_1.View, { testID: "upload-progress", style: [styles.bar, { width: `${percent}%` }] }) })) : null] }), status === 'uploading' ? ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.working, children: (0, jsx_runtime_1.jsx)(react_native_1.Text, { numberOfLines: 1, style: styles.words, children: "Uploading" }) })) : null, coverMark] })), removable ? ((0, jsx_runtime_1.jsx)(react_native_1.Pressable, { onPress: onRemove, disabled: disabled, onFocus: () => setFocused('remove'), onBlur: () => setFocused(null), accessibilityRole: "button", accessibilityLabel: `Remove ${name}`, accessibilityState: { disabled }, style: styles.removeTarget, children: ({ pressed }) => ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: [
                         styles.removeDot,
                         !disabled && (pressed || forced === 'pressed') && styles.removePressed,
                         disabled && styles.removeDisabled,
@@ -68,6 +67,7 @@ const styles = react_native_1.StyleSheet.create({
     error: { borderColor: tokens_generated_1.palette.tomato },
     filled: { borderColor: tokens_generated_1.surfaces.border, backgroundColor: tokens_generated_1.surfaces.tint },
     // The picture is clipped here, not on the tile, so the tile's focus ring is never cut.
+    // Its radius is off the scale on purpose: it is the inner curve of the tile's 1px border.
     clip: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: tokens_generated_1.radius.surface - 1, overflow: 'hidden' },
     fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
     faded: { opacity: 0.5 },
@@ -81,7 +81,7 @@ const styles = react_native_1.StyleSheet.create({
     words: {
         fontFamily: mobile_1.fonts.display.bold,
         fontSize: tokens_generated_1.fontSize.label,
-        letterSpacing: tokens_generated_1.fontSize.label * mobile_1.primaryLabel.letterSpacing,
+        letterSpacing: tokens_generated_1.fontSize.label * 0.12,
         lineHeight: 16,
         textTransform: 'uppercase',
         textAlign: 'center',

@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { useForcedState } from '../lib/forcedState';
-import { control, fonts, primaryLabel, touchTarget, withAlpha } from '../mobile';
+import { control, fonts, touchTarget, withAlpha } from '../mobile';
 import { fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 import { Icon } from './Icon';
 
@@ -40,7 +40,7 @@ export interface UploadProps {
 }
 
 /** C13's tile sizes. */
-export const UPLOAD_SIZE = {
+const UPLOAD_SIZE = {
   cover: { width: 170, height: 112 },
   roll: { width: 112, height: 112 },
 } as const;
@@ -114,7 +114,7 @@ export function Upload({
         <Pressable
           {...pressable((pressed) => [styles.empty, pressed && styles.emptyPressed, disabled && styles.emptyDisabled])}
           onPress={onPick}
-          accessibilityLabel={accessibilityLabel ?? words}
+          accessibilityLabel={accessibilityLabel ? `${words}, ${accessibilityLabel}` : words}
           accessibilityHint={hint}
         >
           <Icon name="photo.badge.plus" style={styles.icon} tintColor={ink.ink3} />
@@ -221,6 +221,7 @@ const styles = StyleSheet.create({
   error: { borderColor: palette.tomato },
   filled: { borderColor: surfaces.border, backgroundColor: surfaces.tint },
   // The picture is clipped here, not on the tile, so the tile's focus ring is never cut.
+  // Its radius is off the scale on purpose: it is the inner curve of the tile's 1px border.
   clip: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius.surface - 1, overflow: 'hidden' },
   fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   faded: { opacity: 0.5 },
@@ -234,7 +235,7 @@ const styles = StyleSheet.create({
   words: {
     fontFamily: fonts.display.bold,
     fontSize: fontSize.label,
-    letterSpacing: fontSize.label * primaryLabel.letterSpacing,
+    letterSpacing: fontSize.label * 0.12,
     lineHeight: 16,
     textTransform: 'uppercase',
     textAlign: 'center',

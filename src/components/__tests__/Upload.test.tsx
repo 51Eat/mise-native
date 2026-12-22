@@ -20,7 +20,8 @@ const announced = (r: R) =>
 const host = (r: R, label: string) => r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityLabel === label)[0];
 const press = (r: R, label: string) =>
   act(() => {
-    r.root.findAll((n) => n.props.accessibilityLabel === label && !!n.props.onPress)[0].props.onPress();
+    // The host's onClick, so that a disabled Pressable ignores it as it would a finger.
+    host(r, label).props.onClick({ stopPropagation() {} });
   });
 const words = (r: R) => r.root.findAllByType(Text).map((t) => t.props.children);
 const bar = (r: R) => r.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'upload-progress');
@@ -37,6 +38,10 @@ describe('Upload (C13)', () => {
     expect(announced(r)).toEqual([`button: ${name}`]);
     press(r, name);
     expect(onPick).toHaveBeenCalledTimes(1);
+  });
+
+  test('a custom label follows the empty tile\'s words, so the action is still announced', () => {
+    expect(announced(render({ accessibilityLabel: 'Photo 2 of 6' }))).toEqual(['button: Add photo, Photo 2 of 6']);
   });
 
   test('a uri alone is an uploaded photo; only the cover is marked COVER', () => {
@@ -95,7 +100,13 @@ describe('Upload (C13)', () => {
     ['empty', {}, ['Add photo']],
     ['failed', { uri: URI, status: 'error', onRetry: () => {}, onRemove: () => {} }, ["Photo didn't upload. Retry", 'Remove Photo']],
   ])('every button on a disabled %s tile is disabled', (_, props, labels) => {
-    const r = render({ ...props, disabled: true });
-    for (const label of labels) expect(host(r, label).props.accessibilityState).toMatchObject({ disabled: true });
+    const pressed = jest.fn();
+    const handlers = { onPick: pressed, ...(props.onRetry && { onRetry: pressed }), ...(props.onRemove && { onRemove: pressed }) };
+    const r = render({ ...props, ...handlers, disabled: true });
+    for (const label of labels) {
+      expect(host(r, label).props.accessibilityState).toMatchObject({ disabled: true });
+      press(r, label);
+    }
+    expect(pressed).not.toHaveBeenCalled();
   });
 });
