@@ -21,14 +21,29 @@ function send(res, value) {
 }
 
 module.exports = (next) => async (req, res, ...rest) => {
-  const url = req.url ?? '';
-  if (url.startsWith('/__workbench/select')) {
-    if (req.method === 'POST') selection = { id: selection.id + 1, storyId: (await readBody(req)).trim() };
-    return send(res, selection);
+  // A throw here is an unhandled rejection, which would kill Metro.
+  try {
+    const url = req.url ?? '';
+    if (url.startsWith('/__workbench/select')) {
+      if (req.method === 'POST') selection = { id: selection.id + 1, storyId: (await readBody(req)).trim() };
+      return send(res, selection);
+    }
+    if (url.startsWith('/__workbench/stories')) {
+      if (req.method === 'POST') {
+        const body = (await readBody(req)) || '[]';
+        try {
+          stories = JSON.parse(body);
+        } catch {
+          res.statusCode = 400;
+          return send(res, { error: 'The body is not JSON.' });
+        }
+      }
+      return send(res, stories);
+    }
+    return await next(req, res, ...rest);
+  } catch (error) {
+    console.error(error);
+    if (!res.headersSent) res.statusCode = 500;
+    res.end();
   }
-  if (url.startsWith('/__workbench/stories')) {
-    if (req.method === 'POST') stories = JSON.parse((await readBody(req)) || '[]');
-    return send(res, stories);
-  }
-  return next(req, res, ...rest);
 };
