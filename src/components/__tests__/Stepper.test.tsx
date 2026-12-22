@@ -75,6 +75,11 @@ describe('Stepper accessibility', () => {
     });
   });
 
+  test('TalkBack skips the two buttons in favour of the row', () => {
+    const { host } = setup({ value: 1 });
+    for (const side of ['decrease', 'increase']) expect(host(`s-${side}`).props.importantForAccessibility).toBe('no-hide-descendants');
+  });
+
   test('each target is 44px square', () => {
     const { host } = setup({ value: 1 });
     for (const side of ['decrease', 'increase']) {

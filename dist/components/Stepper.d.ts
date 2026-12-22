@@ -1,7 +1,7 @@
 import { type StyleProp, type ViewStyle } from 'react-native';
 export interface StepperProps {
     value: number;
-    /** Called with the value one step away, held within `min` and `max`. */
+    /** Called with the value one step away. An increase lands within `min` and `max`; a decrease stops at `min` but can stay above `max`. */
     onChange: (value: number) => void;
     /** The − button is off at or under this. */
     min?: number;
