@@ -6,6 +6,7 @@ import { Notice } from '../Notice';
 import { StatusPill } from '../StatusPill';
 import { View } from 'react-native';
 import { Toast, dismissToast, showToast, useToastAnchor } from '../Toast';
+import { Icon } from '../Icon';
 
 const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } };
 const render = (el: React.ReactElement) => {
@@ -93,6 +94,17 @@ describe('Toast', () => {
     expect(texts(r)).toEqual(['Saved']);
     const surface = r.root.findAll((n) => typeof n.type === 'string' && StyleSheet.flatten(n.props.style)?.backgroundColor === '#49423d');
     expect(surface.length).toBeGreaterThan(0);
+  });
+
+  test('the check shows only with success, and the next toast does not keep it', () => {
+    const r = render(<Toast />);
+    const checks = () => r.root.findAllByType(Icon).map((i) => i.props.name);
+    act(() => showToast('Saved'));
+    expect(checks()).toEqual([]);
+    act(() => showToast('Saved', { success: true }));
+    expect(checks()).toEqual(['checkmark']);
+    act(() => showToast('Could not save'));
+    expect(checks()).toEqual([]);
   });
 
   test('a plain toast stays 2.6s, does not take touches, and is then removed', () => {

@@ -10,6 +10,7 @@ import {
   type TextInputProps,
   type ViewStyle,
 } from 'react-native';
+import { useForcedState } from '../lib/forcedState';
 import { control, fonts, hitSlopTo44 } from '../mobile';
 import { focus, fontSize, height, ink, palette, radius, surfaces } from '../tokens.generated';
 import { Icon } from './Icon';
@@ -119,7 +120,10 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
   },
   ref,
 ) {
-  const [focused, setFocused] = useState(false);
+  const [focusedNow, setFocused] = useState(false);
+  // The workbench forces focus for a screenshot; apps always get null.
+  const forced = useForcedState();
+  const focused = focusedNow || forced === 'focus';
   const Input: ComponentType<any> = inputComponent ?? RNTextInput;
   // A prop passed as undefined (a wrapper forwarding an unset prop) keeps the variant's default.
   const merged: TextInputProps = { ...variantProps[variant] };

@@ -4,6 +4,7 @@ import { Platform, StyleSheet, Switch as RNSwitch, TextInput as RNTextInput, Vie
 import { Switch } from '../Switch';
 import { TextField } from '../TextField';
 import { TextInput } from '../TextInput';
+import { ForcedStateContext } from '../../lib/forcedState';
 
 const render = (el: React.ReactElement) => {
   let r!: ReturnType<typeof create>;
@@ -66,6 +67,15 @@ describe('TextInput: the standard', () => {
     blur(r);
     expect(boxStyle(r)).toMatchObject({ borderColor: '#d8cbb6', outlineWidth: 0 });
     expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  test('a workbench story that forces focus gets the focused box without a tap', () => {
+    const r = render(
+      <ForcedStateContext.Provider value="focus">
+        <TextInput />
+      </ForcedStateContext.Provider>,
+    );
+    expect(boxStyle(r)).toMatchObject({ borderColor: '#4a6843', outlineWidth: 3 });
   });
 
   test('invalid: tomato border; focused, the border stays tomato and the ring is tomato at 45%', () => {

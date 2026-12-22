@@ -4,6 +4,7 @@ exports.TextInput = exports.inputStandard = void 0;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const react_1 = require("react");
 const react_native_1 = require("react-native");
+const forcedState_1 = require("../lib/forcedState");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const Icon_1 = require("./Icon");
@@ -62,7 +63,10 @@ const clearHitSlop = (0, mobile_1.hitSlopTo44)({ height: 16, width: 16 });
  * the width and leaves the height alone (51EAT-464).
  */
 exports.TextInput = (0, react_1.forwardRef)(function TextInput({ variant = 'default', invalid = false, prefix, searching = false, onClear, trailing, inputComponent, style, onFocus, onBlur, ...props }, ref) {
-    const [focused, setFocused] = (0, react_1.useState)(false);
+    const [focusedNow, setFocused] = (0, react_1.useState)(false);
+    // The workbench forces focus for a screenshot; apps always get null.
+    const forced = (0, forcedState_1.useForcedState)();
+    const focused = focusedNow || forced === 'focus';
     const Input = inputComponent ?? react_native_1.TextInput;
     // A prop passed as undefined (a wrapper forwarding an unset prop) keeps the variant's default.
     const merged = { ...variantProps[variant] };

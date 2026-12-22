@@ -19,6 +19,7 @@ const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const store_1 = require("../lib/store");
 const Button_1 = require("./Button");
+const Icon_1 = require("./Icon");
 const toastAnchors = new Map();
 /**
  * Registers a view as a toast anchor while the calling component is mounted. Attach the returned ref
@@ -49,7 +50,7 @@ function dismissToast() {
     toastStore.set((s) => ({ message: null, id: s.id }));
 }
 function Toast() {
-    const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0, anchor } = toastStore.use();
+    const { message, id, success, action, duration: ms, aboveTabBar = true, bottomOffset = 0, anchor } = toastStore.use();
     const { bottom } = (0, react_native_safe_area_context_1.useSafeAreaInsets)();
     const opacity = (0, react_1.useRef)(new react_native_1.Animated.Value(0)).current;
     const wrapRef = (0, react_1.useRef)(null);
@@ -112,7 +113,7 @@ function Toast() {
         return null;
     return ((0, jsx_runtime_1.jsx)(react_native_1.Animated.View, { ref: wrapRef, testID: "mise-toast", 
         // A plain toast must not eat touches meant for the screen under it.
-        pointerEvents: action ? 'box-none' : 'none', accessibilityLiveRegion: "polite", style: [styles.wrap, { bottom: placed?.id === id ? placed.bottom : floor, opacity }], children: (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.toast, children: [(0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.text, children: message }), action ? ((0, jsx_runtime_1.jsx)(Button_1.Button, { label: action.label, variant: "textInverse", size: "compact", onPress: () => {
+        pointerEvents: action ? 'box-none' : 'none', accessibilityLiveRegion: "polite", style: [styles.wrap, { bottom: placed?.id === id ? placed.bottom : floor, opacity }], children: (0, jsx_runtime_1.jsxs)(react_native_1.View, { style: styles.toast, children: [success ? (0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: "checkmark", style: styles.check, tintColor: tokens_generated_1.palette.fleece }) : null, (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.text, children: message }), action ? ((0, jsx_runtime_1.jsx)(Button_1.Button, { label: action.label, variant: "textInverse", size: "compact", onPress: () => {
                         dismissToast();
                         action.onPress();
                     } })) : null] }) }));
@@ -130,5 +131,7 @@ const styles = react_native_1.StyleSheet.create({
         paddingHorizontal: 16,
         ...mobile_1.overlayShadow,
     },
+    // 12px to the message: this margin and the surface's 8px gap.
+    check: { width: 17, height: 17, marginRight: 4 },
     text: { flexShrink: 1, fontFamily: mobile_1.fonts.body.semiBold, fontSize: tokens_generated_1.fontSize.body, color: tokens_generated_1.ink.inkInvert },
 });

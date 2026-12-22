@@ -1,0 +1,14 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    // ../src resolves packages from here, as Metro does (metro.config.js).
+    "paths": {
+      "*": ["./node_modules/@types/*", "./node_modules/*"],
+      "storybook/actions": ["./node_modules/storybook/dist/actions/index.d.ts"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".rnstorybook/*.ts", ".rnstorybook/*.tsx", "../src/**/*.stories.tsx"],
+  "exclude": ["node_modules", "scripts"]
+}
