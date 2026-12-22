@@ -82,6 +82,7 @@
 
     /* --- Type scale (R2.2). These are hard caps. --- */
     --mise-text-page-title: 26px;
+    --mise-text-feature-title: 22px; /* a heading over a featured rail or carousel only, sparingly (R2.6) */
     --mise-text-card-title: 15px;
     --mise-text-label: 11px;
     --mise-text-metric: 30px;
@@ -156,6 +157,7 @@
     --font-body: var(--mise-font-body);
 
     --text-page-title: var(--mise-text-page-title);
+    --text-feature-title: var(--mise-text-feature-title);
     --text-card-title: var(--mise-text-card-title);
     --text-label: var(--mise-text-label);
     --text-metric: var(--mise-text-metric);
