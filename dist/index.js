@@ -33,6 +33,7 @@ __exportStar(require("./components/Segmented"), exports);
 __exportStar(require("./components/Sheet"), exports);
 __exportStar(require("./components/SkeletonBox"), exports);
 __exportStar(require("./components/StatusPill"), exports);
+__exportStar(require("./components/Stepper"), exports);
 __exportStar(require("./components/Switch"), exports);
 __exportStar(require("./components/Tabs"), exports);
 __exportStar(require("./components/Tag"), exports);
