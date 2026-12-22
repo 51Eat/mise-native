@@ -25,6 +25,7 @@ __exportStar(require("./components/Checkbox"), exports);
 __exportStar(require("./components/Chip"), exports);
 __exportStar(require("./components/EmptyState"), exports);
 __exportStar(require("./components/Icon"), exports);
+__exportStar(require("./components/MetricTile"), exports);
 __exportStar(require("./components/NoResults"), exports);
 __exportStar(require("./components/Notice"), exports);
 __exportStar(require("./components/Offline"), exports);

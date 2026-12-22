@@ -7,11 +7,13 @@ import { SymbolView, type AndroidSymbol } from 'expo-symbols';
 // The union of business-app and app's maps (no name differed), plus
 // arrow.triangle.2.circlepath from open app PR #41.
 const MATERIAL: Record<string, AndroidSymbol> = {
+  "arrow.down": 'arrow_downward',
   "arrow.down.app": 'system_update',
   "arrow.right": 'arrow_forward',
   "arrow.triangle.2.circlepath": 'autorenew',
   "arrow.triangle.turn.up.right.diamond.fill": 'directions',
   "arrow.turn.down.right": 'subdirectory_arrow_right',
+  "arrow.up": 'arrow_upward',
   "arrow.up.circle.fill": 'arrow_circle_up',
   "arrow.up.left": 'north_west',
   "arrow.up.right": 'north_east',
