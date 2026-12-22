@@ -18,6 +18,11 @@ beforeAll(async () => {
 
 /** One line of text in the input: Crimson Pro 16 is about 22 tall. */
 const LINE = 22;
+/** How many lines of text the input holds; a test that types more sets it. */
+let lines = 1;
+afterEach(() => {
+  lines = 1;
+});
 
 
 /** Copies the layout keys these tests use from a flattened style onto a Yoga node. Colours and fonts don't lay anything out. */
@@ -64,7 +69,7 @@ function build(json: ReactTestRendererJSON): Laid {
   const walk = (el: ReactTestRendererJSON): Laid => {
     const node = yoga.Node.create(config);
     applyStyle(node, (StyleSheet.flatten(el.props.style) ?? {}) as Record<string, any>);
-    if (el.type === 'TextInput') node.setMeasureFunc(() => ({ width: 120, height: LINE }));
+    if (el.type === 'TextInput') node.setMeasureFunc(() => ({ width: 120, height: lines * LINE }));
     const children = (el.children ?? []).filter((c): c is ReactTestRendererJSON => typeof c !== 'string').map(walk);
     children.forEach((child, i) => node.insertChild(child.node, i));
     return { type: el.type, testID: el.props.testID, node, children };
@@ -152,5 +157,20 @@ test('a composer is one control tall with one line of text', () => {
       </View>,
     );
     expect(sizes.box.height).toBe(40);
+  });
+});
+
+test('a composer grows with its text, one line at a time, and stops at 120', () => {
+  onBoth(() => {
+    const heights = [1, 3, 6].map((n) => {
+      lines = n;
+      return layout(
+        <View style={{ width: 320, flexDirection: 'row', alignItems: 'flex-end' }}>
+          <TextInput variant="composer" style={{ flex: 1 }} />
+        </View>,
+      ).box.height;
+    });
+    // 22 a line, 8 padding top and bottom, a 1px border: 40, 84, then capped at 120.
+    expect(heights).toEqual([40, 84, 120]);
   });
 });

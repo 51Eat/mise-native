@@ -121,7 +121,9 @@ export const TextInput = forwardRef<RNTextInput, MiseTextInputProps>(function Te
 ) {
   const [focused, setFocused] = useState(false);
   const Input: ComponentType<any> = inputComponent ?? RNTextInput;
-  const merged = { ...variantProps[variant], ...props };
+  // A prop passed as undefined (a wrapper forwarding an unset prop) keeps the variant's default.
+  const merged: TextInputProps = { ...variantProps[variant] };
+  for (const [key, value] of Object.entries(props)) if (value !== undefined) (merged as Record<string, unknown>)[key] = value;
   const multiline = !!merged.multiline;
   const disabled = merged.editable === false;
   const search = variant === 'search';

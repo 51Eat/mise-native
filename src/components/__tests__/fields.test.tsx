@@ -178,6 +178,8 @@ describe('TextInput variants', () => {
     expect(inputStyle(r).textAlign).toBe('right');
     expect(input(r).props).toMatchObject({ keyboardType: 'decimal-pad', selectTextOnFocus: true });
     expect(input(render(<TextInput variant="quantity" keyboardType="number-pad" />)).props.keyboardType).toBe('number-pad');
+    // A wrapper forwarding an unset prop keeps the variant's default.
+    expect(input(render(<TextInput variant="quantity" keyboardType={undefined} />)).props.keyboardType).toBe('decimal-pad');
   });
 
   test('composer: multiline from one line (40) up to 120 including the border, a trailing send button at the bottom', () => {

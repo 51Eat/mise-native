@@ -64,7 +64,11 @@ const clearHitSlop = (0, mobile_1.hitSlopTo44)({ height: 16, width: 16 });
 exports.TextInput = (0, react_1.forwardRef)(function TextInput({ variant = 'default', invalid = false, prefix, searching = false, onClear, trailing, inputComponent, style, onFocus, onBlur, ...props }, ref) {
     const [focused, setFocused] = (0, react_1.useState)(false);
     const Input = inputComponent ?? react_native_1.TextInput;
-    const merged = { ...variantProps[variant], ...props };
+    // A prop passed as undefined (a wrapper forwarding an unset prop) keeps the variant's default.
+    const merged = { ...variantProps[variant] };
+    for (const [key, value] of Object.entries(props))
+        if (value !== undefined)
+            merged[key] = value;
     const multiline = !!merged.multiline;
     const disabled = merged.editable === false;
     const search = variant === 'search';
