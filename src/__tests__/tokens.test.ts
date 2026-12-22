@@ -59,6 +59,7 @@ const EXPECTED: [string, string, string | number][] = [
   ['duration-dialog', 'duration.dialog', 280],
   ['font-display', 'webFontFamily.display', 'Gunterz'],
   ['font-body', 'webFontFamily.body', 'Crimson Pro'],
+  ['font-accent', 'webFontFamily.accent', 'Instrument Serif'],
 ];
 
 /** Shadows have several numbers each; spelled out as the css writes them. */

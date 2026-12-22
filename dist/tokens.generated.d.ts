@@ -2,8 +2,8 @@
 export declare const tokensSource: {
     readonly repository: "51Eat/web";
     readonly path: "resources/js/mise/tokens.css";
-    readonly commit: "833ec84f99e865c457ea14afa2ca97d8812d7d60";
-    readonly sha256: "4dd568302f5682086ec83599ebc8059dee11e396d2551f8e88f1abe6b3c0faf0";
+    readonly commit: "d07068a749cc87ba5ab21ba84db452d5997469ac";
+    readonly sha256: "dae2654a300fd9fbdb607f0607c668d5cf5689aa4bdb95efb7b420c72e5af3a2";
 };
 /** The seven palette colours. Each one has exactly one meaning (R1). */
 export declare const palette: {
@@ -95,4 +95,5 @@ export declare const duration: {
 export declare const webFontFamily: {
     readonly display: "Gunterz";
     readonly body: "Crimson Pro";
+    readonly accent: "Instrument Serif";
 };

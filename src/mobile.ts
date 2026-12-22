@@ -140,9 +140,11 @@ export const overlayShadow = shadowStyle(shadow.overlay, elevation.overlay);
 /**
  * The names the apps register with expo-font. React Native picks a custom font
  * by the registered name of one face, not by family plus weight, so each face
- * is its own entry. Both apps already register exactly these names; the fonts
- * themselves stay in the apps (Gunterz is licensed, Crimson Pro comes from
- * @expo-google-fonts/crimson-pro).
+ * is its own entry. Both apps already register the display and body names; the
+ * fonts themselves stay in the apps (Gunterz is licensed, Crimson Pro comes from
+ * @expo-google-fonts/crimson-pro). The accent face is Instrument Serif italic,
+ * from @expo-google-fonts/instrument-serif, for one or two accent words inside a
+ * Gunterz headline only (R2.1). Only the consumer app registers it so far.
  */
 export const fonts = {
   display: {
@@ -160,6 +162,9 @@ export const fonts = {
     regularItalic: 'CrimsonPro_400Regular_Italic',
     semiBold: 'CrimsonPro_600SemiBold',
     bold: 'CrimsonPro_700Bold',
+  },
+  accent: {
+    regularItalic: 'InstrumentSerif_400Regular_Italic',
   },
 } as const;
 

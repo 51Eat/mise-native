@@ -127,9 +127,11 @@ exports.overlayShadow = shadowStyle(tokens_generated_1.shadow.overlay, exports.e
 /**
  * The names the apps register with expo-font. React Native picks a custom font
  * by the registered name of one face, not by family plus weight, so each face
- * is its own entry. Both apps already register exactly these names; the fonts
- * themselves stay in the apps (Gunterz is licensed, Crimson Pro comes from
- * @expo-google-fonts/crimson-pro).
+ * is its own entry. Both apps already register the display and body names; the
+ * fonts themselves stay in the apps (Gunterz is licensed, Crimson Pro comes from
+ * @expo-google-fonts/crimson-pro). The accent face is Instrument Serif italic,
+ * from @expo-google-fonts/instrument-serif, for one or two accent words inside a
+ * Gunterz headline only (R2.1). Only the consumer app registers it so far.
  */
 exports.fonts = {
     display: {
@@ -147,6 +149,9 @@ exports.fonts = {
         regularItalic: 'CrimsonPro_400Regular_Italic',
         semiBold: 'CrimsonPro_600SemiBold',
         bold: 'CrimsonPro_700Bold',
+    },
+    accent: {
+        regularItalic: 'InstrumentSerif_400Regular_Italic',
     },
 };
 /** Whether a registered face belongs to the web family named in tokens.css. Used by the tests to catch the web renaming a family. */
