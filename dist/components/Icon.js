@@ -118,6 +118,7 @@ const MATERIAL = {
     trash: 'delete',
     "trash.fill": 'delete',
     "wallet.pass": 'wallet',
+    "wifi.slash": 'wifi_off',
     xmark: 'close',
     "xmark.circle": 'cancel',
     "xmark.circle.fill": 'cancel',

@@ -23,7 +23,7 @@ export function Offline({ message, onRetry, retrying, style }: OfflineProps) {
     <View accessibilityRole="summary" accessibilityLiveRegion="polite" style={[styles.box, style]}>
       {/* A view, not borderLeftWidth, for the reason in Notice. */}
       <View testID="offline-edge" style={styles.edge} />
-      <Icon name="wifi.slash" fallback="wifi_off" style={styles.icon} tintColor={ink.ink3} />
+      <Icon name="wifi.slash" style={styles.icon} tintColor={ink.ink3} />
       <Text style={styles.message}>{message}</Text>
       {onRetry ? (
         <Button label="Retry" workingLabel="Retrying" working={retrying} onPress={onRetry} variant="text" size="compact" style={styles.retry} />

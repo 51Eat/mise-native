@@ -1,6 +1,8 @@
 import { act, create } from 'react-test-renderer';
 import { Platform, StyleSheet } from 'react-native';
 import { SymbolView } from 'expo-symbols';
+import { withAlpha } from '../../mobile';
+import { ink, palette } from '../../tokens.generated';
 import { Offline, type OfflineProps } from '../Offline';
 
 const render = (props: Partial<OfflineProps> = {}) => {
@@ -20,9 +22,9 @@ describe('Offline (C12): the device has no connection', () => {
     const r = render();
     const box = host(r, (p) => p.accessibilityRole === 'summary')[0];
     expect(box.props.accessibilityLiveRegion).toBe('polite');
-    expect(StyleSheet.flatten(box.props.style).backgroundColor).toBe('rgba(73, 66, 61, 0.06)');
+    expect(StyleSheet.flatten(box.props.style).backgroundColor).toBe(withAlpha(palette.stone, 0.06));
     const edge = StyleSheet.flatten(host(r, (p) => p.testID === 'offline-edge')[0].props.style);
-    expect(edge).toMatchObject({ width: 3, backgroundColor: 'rgba(73, 66, 61, 0.48)' });
+    expect(edge).toMatchObject({ width: 3, backgroundColor: ink.ink3 });
   });
 
   test('offers RETRY only when it can retry', () => {
@@ -43,7 +45,7 @@ describe('Offline (C12): the device has no connection', () => {
     expect(onRetry).not.toHaveBeenCalled();
   });
 
-  test('draws an icon on Android, where its SF Symbol has no entry in Icon', () => {
+  test('draws its icon on Android too', () => {
     const spy = jest.replaceProperty(Platform, 'OS', 'android');
     try {
       expect(render().root.findByType(SymbolView).props.name.android).toBe('wifi_off');

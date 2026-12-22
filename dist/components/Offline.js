@@ -12,7 +12,7 @@ const Button_1 = require("./Button");
 const Icon_1 = require("./Icon");
 const Notice_1 = require("./Notice");
 function Offline({ message, onRetry, retrying, style }) {
-    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessibilityRole: "summary", accessibilityLiveRegion: "polite", style: [styles.box, style], children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { testID: "offline-edge", style: styles.edge }), (0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: "wifi.slash", fallback: "wifi_off", style: styles.icon, tintColor: tokens_generated_1.ink.ink3 }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.message, children: message }), onRetry ? ((0, jsx_runtime_1.jsx)(Button_1.Button, { label: "Retry", workingLabel: "Retrying", working: retrying, onPress: onRetry, variant: "text", size: "compact", style: styles.retry })) : null] }));
+    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { accessibilityRole: "summary", accessibilityLiveRegion: "polite", style: [styles.box, style], children: [(0, jsx_runtime_1.jsx)(react_native_1.View, { testID: "offline-edge", style: styles.edge }), (0, jsx_runtime_1.jsx)(Icon_1.Icon, { name: "wifi.slash", style: styles.icon, tintColor: tokens_generated_1.ink.ink3 }), (0, jsx_runtime_1.jsx)(react_native_1.Text, { style: styles.message, children: message }), onRetry ? ((0, jsx_runtime_1.jsx)(Button_1.Button, { label: "Retry", workingLabel: "Retrying", working: retrying, onPress: onRetry, variant: "text", size: "compact", style: styles.retry })) : null] }));
 }
 const styles = react_native_1.StyleSheet.create({
     box: {

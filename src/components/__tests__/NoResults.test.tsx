@@ -1,5 +1,6 @@
 import { act, create } from 'react-test-renderer';
 import { StyleSheet, Text } from 'react-native';
+import { palette, surfaces } from '../../tokens.generated';
 import { NoResults, type NoResultsProps } from '../NoResults';
 
 const render = (props: Partial<NoResultsProps> = {}) => {
@@ -10,7 +11,7 @@ const render = (props: Partial<NoResultsProps> = {}) => {
   return r;
 };
 const buttons = (r: ReturnType<typeof create>) => r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'button');
-const fill = (r: ReturnType<typeof create>, i: number) => StyleSheet.flatten(buttons(r)[i].props.style).backgroundColor;
+const drawn = (r: ReturnType<typeof create>, i: number) => StyleSheet.flatten(buttons(r)[i].props.style);
 const press = (r: ReturnType<typeof create>, i: number) => act(() => buttons(r)[i].props.onClick({ stopPropagation() {} }));
 const texts = (r: ReturnType<typeof create>) => r.root.findAllByType(Text).map((t) => t.props.children);
 
@@ -35,8 +36,10 @@ describe('NoResults (C12): a search or filter found nothing', () => {
   test('the action is primary unless the screen asks for outline; the second is always outline', () => {
     const second = { label: 'Show closed', onPress: () => {} };
     const r = render({ secondaryAction: second });
-    expect([fill(r, 0), fill(r, 1)]).toEqual(['#b84328', 'rgba(0, 0, 0, 0)']);
-    expect(fill(render({ action: { label: 'Widen', onPress: () => {}, variant: 'outline' } }), 0)).toBe('rgba(0, 0, 0, 0)');
+    expect(drawn(r, 0).backgroundColor).toBe(palette.tomato);
+    expect(drawn(r, 1)).toMatchObject({ borderWidth: 1, borderColor: surfaces.borderStrong });
+    const outlined = render({ action: { label: 'Widen', onPress: () => {}, variant: 'outline' } });
+    expect(drawn(outlined, 0)).toMatchObject({ borderWidth: 1, borderColor: surfaces.borderStrong });
   });
 
   test('a working action reads its working label and ignores presses', () => {
