@@ -28,8 +28,8 @@ describe('parseTokens', () => {
   });
 
   test('rgba spacing and a leading-dot alpha are normalised', () => {
-    const out = parseTokens(replace('rgba(73, 66, 61, 0.72)', 'rgba(73,66,61,.72)'));
-    expect(out.ink.ink2).toBe('rgba(73, 66, 61, 0.72)');
+    const out = parseTokens(replace('rgba(73, 66, 61, 0.76)', 'rgba(73,66,61,.76)'));
+    expect(out.ink.ink2).toBe('rgba(73, 66, 61, 0.76)');
   });
 
   test('a removed palette token stops the sync', () => {

@@ -49,8 +49,8 @@ const GROUPS = [
   {
     name: "surfaces",
     kind: "color",
-    names: ["shell", "page", "paper", "tint", "border", "border-strong"],
-    doc: "Backgrounds and hairlines.",
+    names: ["shell", "page", "paper", "tint", "border", "border-strong", "border-control"],
+    doc: "Backgrounds, hairlines and the form-control outline.",
   },
   {
     name: "ink",

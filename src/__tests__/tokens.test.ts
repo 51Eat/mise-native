@@ -31,8 +31,9 @@ const EXPECTED: [string, string, string | number][] = [
   ['tint', 'surfaces.tint', '#f3ede3'],
   ['border', 'surfaces.border', '#e7ded0'],
   ['border-strong', 'surfaces.borderStrong', '#d8cbb6'],
+  ['border-control', 'surfaces.borderControl', '#a18556'],
   ['ink-1', 'ink.ink1', '#49423d'], // var(--mise-stone)
-  ['ink-2', 'ink.ink2', 'rgba(73, 66, 61, 0.72)'],
+  ['ink-2', 'ink.ink2', 'rgba(73, 66, 61, 0.76)'],
   ['ink-3', 'ink.ink3', 'rgba(73, 66, 61, 0.48)'],
   ['ink-invert', 'ink.inkInvert', '#f9f6f1'], // var(--mise-milk)
   ['ring', 'focus.ring', 'rgba(74, 104, 67, 0.45)'],
@@ -131,7 +132,7 @@ describe('generated tokens', () => {
     const counts = (g: object) => Object.keys(g).length;
     expect(counts(mise.palette)).toBe(7);
     expect(counts(mise.derived)).toBe(3);
-    expect(counts(mise.surfaces)).toBe(6);
+    expect(counts(mise.surfaces)).toBe(7);
     expect(counts(mise.ink)).toBe(4);
     expect(counts(mise.radius)).toBe(5);
     expect(counts(mise.height)).toBe(5);

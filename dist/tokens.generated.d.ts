@@ -2,8 +2,8 @@
 export declare const tokensSource: {
     readonly repository: "51Eat/web";
     readonly path: "resources/js/mise/tokens.css";
-    readonly commit: "ac896a83114d124f06ba53fdb90d9ab49a2eac46";
-    readonly sha256: "9056e8183bde6911fb35cdc3815f5d9c16309db5488dcfee6f1c18816a6ac5c4";
+    readonly commit: "18c0c8b2af15606d8cb05a784b757a458adaf5df";
+    readonly sha256: "fb6d250543fb4389a98664c715ee0541ae2a93ae333e8d9bb3c9275fada963f1";
 };
 /** The seven palette colours. Each one has exactly one meaning (R1). */
 export declare const palette: {
@@ -21,7 +21,7 @@ export declare const derived: {
     readonly tomatoOnDark: "#e9a08c";
     readonly fleeceStrong: "#c3ae8d";
 };
-/** Backgrounds and hairlines. */
+/** Backgrounds, hairlines and the form-control outline. */
 export declare const surfaces: {
     readonly shell: "#ede7dd";
     readonly page: "#f9f6f1";
@@ -29,11 +29,12 @@ export declare const surfaces: {
     readonly tint: "#f3ede3";
     readonly border: "#e7ded0";
     readonly borderStrong: "#d8cbb6";
+    readonly borderControl: "#a18556";
 };
 /** Text ramp. ink3 is meta only, never body (R8.2). */
 export declare const ink: {
     readonly ink1: "#49423d";
-    readonly ink2: "rgba(73, 66, 61, 0.72)";
+    readonly ink2: "rgba(73, 66, 61, 0.76)";
     readonly ink3: "rgba(73, 66, 61, 0.48)";
     readonly inkInvert: "#f9f6f1";
 };
