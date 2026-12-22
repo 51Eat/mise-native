@@ -5,6 +5,10 @@
 //   scripts/sync-tokens --web ../web --ref origin/staging
 //   scripts/sync-tokens --web ../web --check            # exit 1 if the repo is out of date
 //
+// --check compares what tokens.css says, not which web commit it came from: it
+// renders with the commit the generated file already records, so only a change
+// to tokens.css (its bytes, so its sha256) or to the generator makes it stale.
+//
 // Reads with `git show <sha>:resources/js/mise/tokens.css`, so the web checkout's
 // working tree is never touched and never has to be on that commit. Fetch first
 // (`git -C ../web fetch origin staging`): the script does no network access.
@@ -40,9 +44,11 @@ try {
   process.exit(2);
 }
 
-const generated = generate(css, { repository: "51Eat/web", path: TOKENS_PATH, commit });
+const generatedFile = path.join(root, "src", "tokens.generated.ts");
+const recorded = check && fs.existsSync(generatedFile) ? /^  commit: '([0-9a-f]{40})',$/m.exec(fs.readFileSync(generatedFile, "utf8"))?.[1] : undefined;
+const generated = generate(css, { repository: "51Eat/web", path: TOKENS_PATH, commit: recorded ?? commit });
 const outputs = [
-  [path.join(root, "src", "tokens.generated.ts"), generated],
+  [generatedFile, generated],
   [path.join(root, "scripts", "tokens.source.css"), css],
 ];
 

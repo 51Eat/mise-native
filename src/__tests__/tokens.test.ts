@@ -6,6 +6,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as crypto from 'node:crypto';
+import * as os from 'node:os';
+import { execFileSync, spawnSync } from 'node:child_process';
 import * as mise from '../index';
 import { generate } from '../../scripts/lib/mise-tokens';
 
@@ -154,5 +156,47 @@ describe('generated tokens', () => {
 
   test('colours are light-only: no dark exports', () => {
     expect(Object.keys(mise).filter((k) => /dark/i.test(k))).toEqual([]);
+  });
+});
+
+describe('sync-tokens --check', () => {
+  let web: string;
+
+  const git = (...args: string[]) =>
+    execFileSync('git', ['-C', web, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args]);
+
+  /** Commits `tokens` as the web's tokens.css, along with a file that is not it, and checks that commit. */
+  function checkAfterWebCommit(tokens: string) {
+    fs.writeFileSync(path.join(web, 'resources/js/mise/tokens.css'), tokens);
+    fs.appendFileSync(path.join(web, 'unrelated.txt'), 'x');
+    git('add', '.');
+    git('commit', '-qm', 'web commit');
+    const script = path.join(__dirname, '../../scripts/sync-tokens');
+    return spawnSync('node', [script, '--web', web, '--ref', 'HEAD', '--check'], { encoding: 'utf8' });
+  }
+
+  beforeEach(() => {
+    web = fs.mkdtempSync(path.join(os.tmpdir(), 'mise-web-'));
+    fs.mkdirSync(path.join(web, 'resources/js/mise'), { recursive: true });
+    git('init', '-q');
+  });
+
+  afterEach(() => fs.rmSync(web, { recursive: true, force: true }));
+
+  test('passes on a web commit that leaves tokens.css alone', () => {
+    const result = checkAfterWebCommit(css);
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
+  });
+
+  test.each([
+    ['a token value', css.replace('#b84328', '#b84329')],
+    ['only a comment', `${css}/* note */\n`],
+  ])('fails when tokens.css changes %s', (_what, changed) => {
+    expect(changed).not.toBe(css);
+    const result = checkAfterWebCommit(changed);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('tokens.generated.ts');
+    expect(result.stderr).toContain('tokens.source.css');
   });
 });
