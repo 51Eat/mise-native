@@ -47,6 +47,7 @@ const EXPECTED: [string, string, string | number][] = [
   ['h-row-dense', 'height.rowDense', 36],
   ['h-bar', 'height.bar', 60],
   ['text-page-title', 'fontSize.pageTitle', 26],
+  ['text-feature-title', 'fontSize.featureTitle', 22],
   ['text-card-title', 'fontSize.cardTitle', 15],
   ['text-label', 'fontSize.label', 11],
   ['text-metric', 'fontSize.metric', 30],
@@ -135,7 +136,7 @@ describe('generated tokens', () => {
     expect(counts(mise.ink)).toBe(4);
     expect(counts(mise.radius)).toBe(5);
     expect(counts(mise.height)).toBe(5);
-    expect(counts(mise.fontSize)).toBe(6);
+    expect(counts(mise.fontSize)).toBe(7);
     expect(counts(mise.shadow)).toBe(2);
     expect(counts(mise.duration)).toBe(4);
   });

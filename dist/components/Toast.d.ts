@@ -1,6 +1,8 @@
 import { type RefObject } from 'react';
 import { View } from 'react-native';
 export interface ToastOptions {
+    /** Draws a check before the message, to say something worked. Default false. */
+    success?: boolean;
     /** One action, such as UNDO. Pressing it dismisses the toast. */
     action?: {
         label: string;

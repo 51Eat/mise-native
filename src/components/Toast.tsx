@@ -12,8 +12,11 @@ import { fonts, overlayShadow, tabBarHeight, toastAnchorGap, toastAnchorTimeout,
 import { duration, fontSize, ink, palette, radius } from '../tokens.generated';
 import { createStore } from '../lib/store';
 import { Button } from './Button';
+import { Icon } from './Icon';
 
 export interface ToastOptions {
+  /** Draws a check before the message, to say something worked. Default false. */
+  success?: boolean;
   /** One action, such as UNDO. Pressing it dismisses the toast. */
   action?: { label: string; onPress: () => void };
   /** Milliseconds on screen. Default: 8000 with an action, 2600 without. */
@@ -83,7 +86,7 @@ export function dismissToast() {
 }
 
 export function Toast() {
-  const { message, id, action, duration: ms, aboveTabBar = true, bottomOffset = 0, anchor } = toastStore.use();
+  const { message, id, success, action, duration: ms, aboveTabBar = true, bottomOffset = 0, anchor } = toastStore.use();
   const { bottom } = useSafeAreaInsets();
   const opacity = useRef(new Animated.Value(0)).current;
   const wrapRef = useRef<View>(null);
@@ -155,6 +158,7 @@ export function Toast() {
       style={[styles.wrap, { bottom: placed?.id === id ? placed.bottom : floor, opacity }]}
     >
       <View style={styles.toast}>
+        {success ? <Icon name="checkmark" style={styles.check} tintColor={palette.fleece} /> : null}
         <Text style={styles.text}>{message}</Text>
         {action ? (
           <Button
@@ -185,5 +189,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     ...overlayShadow,
   },
+  // 12px to the message: this margin and the surface's 8px gap.
+  check: { width: 17, height: 17, marginRight: 4 },
   text: { flexShrink: 1, fontFamily: fonts.body.semiBold, fontSize: fontSize.body, color: ink.inkInvert },
 });
