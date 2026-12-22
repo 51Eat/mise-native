@@ -8,6 +8,7 @@ export * from './components/Checkbox';
 export * from './components/Chip';
 export * from './components/EmptyState';
 export * from './components/Icon';
+export * from './components/MetricTile';
 export * from './components/Notice';
 export * from './components/SectionHeader';
 export * from './components/Segmented';

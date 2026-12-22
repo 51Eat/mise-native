@@ -1,0 +1,76 @@
+import { act, create } from 'react-test-renderer';
+import { StyleSheet, Text, View } from 'react-native';
+import { MetricTile, type MetricTileProps } from '../MetricTile';
+
+const render = (props: MetricTileProps) => {
+  let r!: ReturnType<typeof create>;
+  act(() => {
+    r = create(<MetricTile {...props} />);
+  });
+  return r;
+};
+type Rendered = ReturnType<typeof render>;
+
+/** Each line of text on the tile as it reads, top to bottom. */
+const lines = (r: Rendered) => {
+  const read = (node: unknown): string => (typeof node === 'string' ? node : ((node as { children: unknown[] }).children.map(read).join('')));
+  return r.root
+    .findAll((n) => (n.type as unknown) === 'Text' && (n.parent?.parent?.type as unknown) !== 'Text')
+    .map(read);
+};
+const styleOf = (r: Rendered, text: string) => {
+  const node = r.root.findAllByType(Text).find((t) => t.props.children === text)!;
+  return StyleSheet.flatten(node.props.style) || {};
+};
+const spoken = (r: Rendered) => r.root.findAllByType(View)[0].props.accessibilityLabel;
+
+describe('MetricTile', () => {
+  test.each([
+    [999, '999'],
+    [1000, '1,000'],
+    [1284, '1,284'],
+    [1234567, '1,234,567'],
+    ['$6.50', '$6.50'],
+    ['—', '—'],
+  ])('value %j reads %j', (value, expected) => {
+    expect(lines(render({ label: 'Orders', value }))).toEqual(['Orders', expected]);
+  });
+
+  test.each([
+    [18, '↑ 18%', 'up 18%', '#4a6843'],
+    [0, '→ 0%', 'no change, 0%', undefined],
+    [-3, '↓ 3%', 'down 3%', undefined],
+    [0.04, '→ 0%', 'no change, 0%', undefined],
+    [-0.04, '→ 0%', 'no change, 0%', undefined],
+    [-2.46, '↓ 2.5%', 'down 2.5%', undefined],
+    [1200, '↑ 1,200%', 'up 1,200%', '#4a6843'],
+  ])('delta %d reads %j with its period; only a rise is coloured', (delta, drawn, said, colour) => {
+    const r = render({ label: 'Saves', value: 96, delta, comparison: 'vs last week' });
+    expect(lines(r)).toEqual(['Saves', '96', `${drawn} vs last week`]);
+    expect(spoken(r)).toBe(`Saves, 96, ${said} vs last week`);
+    // A rise is pine. Flat and down take the line's grey, ink-3, and never a red.
+    expect(styleOf(r, drawn).color).toBe(colour);
+  });
+
+  test('numerals are tabular in the value and in the line under it', () => {
+    const r = render({ label: 'Saves', value: 96, delta: 8, comparison: 'vs last week' });
+    const numeric = r.root.findAllByType(Text).filter((t) => StyleSheet.flatten(t.props.style)?.fontVariant?.includes('tabular-nums'));
+    expect(numeric).toHaveLength(2);
+  });
+
+  test('without a delta the hint takes the line, and no period is left dangling', () => {
+    const r = render({ label: 'Orders', value: 4, delta: undefined, comparison: 'vs last week', hint: 'Last 24 hours' });
+    expect(lines(r)).toEqual(['Orders', '4', 'Last 24 hours']);
+    expect(spoken(r)).toBe('Orders, 4, Last 24 hours');
+    expect(lines(render({ label: 'Orders', value: 4, delta: undefined, comparison: 'vs last week' }))).toEqual(['Orders', '4']);
+  });
+
+  test('working keeps the label, hides the numbers and says it is loading', () => {
+    const r = render({ label: 'Orders', value: 1284, delta: 12, comparison: 'vs last week', working: true });
+    expect(lines(r)).toEqual(['Orders']);
+    expect(spoken(r)).toBe('Orders, loading');
+    expect(r.root.findAllByType(View)[0].props.accessibilityState).toEqual({ busy: true });
+    // The skeleton bars pulse until unmounted, which would keep Jest running.
+    act(() => r.unmount());
+  });
+});
