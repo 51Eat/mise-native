@@ -8,6 +8,7 @@ export * from './components/EmptyState';
 export * from './components/Icon';
 export * from './components/Notice';
 export * from './components/SectionHeader';
+export * from './components/Segmented';
 export * from './components/Sheet';
 export * from './components/SkeletonBox';
 export * from './components/StatusPill';

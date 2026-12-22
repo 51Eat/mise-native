@@ -25,6 +25,7 @@ __exportStar(require("./components/EmptyState"), exports);
 __exportStar(require("./components/Icon"), exports);
 __exportStar(require("./components/Notice"), exports);
 __exportStar(require("./components/SectionHeader"), exports);
+__exportStar(require("./components/Segmented"), exports);
 __exportStar(require("./components/Sheet"), exports);
 __exportStar(require("./components/SkeletonBox"), exports);
 __exportStar(require("./components/StatusPill"), exports);
