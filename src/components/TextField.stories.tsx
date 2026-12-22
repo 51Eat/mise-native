@@ -1,9 +1,9 @@
-// C6 Field covers both parts: TextInput, the bare input, and TextField, the
-// input with its caps label and a help or error line.
+// C6 Field covers both parts: TextInput, the input box every app input uses, and
+// TextField, the same box with its caps label and a help or error line.
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { Sheet, Specimen } from '../../workbench/kit';
-import { height, surfaces } from '../tokens.generated';
+import { Button } from './Button';
 import { TextField } from './TextField';
 import { TextInput } from './TextInput';
 
@@ -21,7 +21,10 @@ function Both({ editable = true, invalid = false }: { editable?: boolean; invali
   return (
     <Sheet>
       <Specimen label="Text input">
-        <TextInput placeholder="Search 51Eat" editable={editable} invalid={invalid} style={styles.box} />
+        <TextInput placeholder="Troy Farm Stand" editable={editable} invalid={invalid} />
+      </Specimen>
+      <Specimen label="Search">
+        <TextInput variant="search" value="tacos" onClear={() => {}} editable={editable} invalid={invalid} />
       </Specimen>
       <Specimen label="Text field">
         <TextField
@@ -46,15 +49,65 @@ function Both({ editable = true, invalid = false }: { editable?: boolean; invali
   );
 }
 
-// On main the bare input draws no box of its own: each app gives it one, as here.
-const styles = StyleSheet.create({
-  box: { minHeight: height.control, paddingHorizontal: 12, borderWidth: 1, borderColor: surfaces.borderStrong, backgroundColor: surfaces.paper },
-});
-
 // Variants.
 export const TextInputStory: Story = {
   name: 'Text input',
-  render: () => <TextInput placeholder="Search 51Eat" style={styles.box} />,
+  render: () => <TextInput placeholder="Troy Farm Stand" />,
+};
+/** A magnifier, a spinner while results load, and a clear button once there is text. */
+export const Search: Story = {
+  render: () => (
+    <Sheet>
+      <Specimen label="Empty">
+        <TextInput variant="search" placeholder="Search 51Eat" onClear={() => {}} />
+      </Specimen>
+      <Specimen label="Typed">
+        <TextInput variant="search" value="tacos" onClear={() => {}} />
+      </Specimen>
+      <Specimen label="Searching">
+        <TextInput variant="search" defaultValue="tacos" searching />
+      </Specimen>
+    </Sheet>
+  ),
+};
+/** Typed exactly: capitals, no autocorrect or autofill. */
+export const Code: Story = {
+  render: () => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <TextInput variant="code" placeholder="Enter a code" defaultValue="SPRING10" style={{ flex: 1 }} />
+      <Button label="Apply" size="compact" fullWidth={false} onPress={() => {}} />
+    </View>
+  ),
+};
+/** A narrow, right-aligned number box, so a column of rows lines up. */
+export const Quantity: Story = {
+  render: () => (
+    <Sheet>
+      <Specimen label="Quantity">
+        <TextInput variant="quantity" defaultValue="12" />
+      </Specimen>
+      <Specimen label="Quantity, decimal">
+        <TextInput variant="quantity" defaultValue="1.5" />
+      </Specimen>
+    </Sheet>
+  ),
+};
+/** Grows from one line to 120, with the send button inside the box. */
+export const Composer: Story = {
+  render: () => (
+    <Sheet>
+      <Specimen label="One line">
+        <TextInput variant="composer" placeholder="Add a comment…" trailing={<Button label="Send" size="compact" fullWidth={false} onPress={() => {}} />} />
+      </Specimen>
+      <Specimen label="Several lines">
+        <TextInput
+          variant="composer"
+          defaultValue={'Do you still have the sourdough?\nI can be there by four.\nThanks!'}
+          trailing={<Button label="Send" size="compact" fullWidth={false} onPress={() => {}} />}
+        />
+      </Specimen>
+    </Sheet>
+  ),
 };
 export const TextFieldStory: Story = { name: 'Text field' };
 export const Help: Story = { args: { help: 'As it appears on your sign.' } };
