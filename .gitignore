@@ -7,3 +7,6 @@ coverage
 workbench/.expo
 workbench/fonts/gunterz/*
 !workbench/fonts/gunterz/.gitkeep
+
+# Amp orb state.
+.amp/
