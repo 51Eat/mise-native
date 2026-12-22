@@ -3,7 +3,7 @@
 // their own content is the tabs' job, and narrowing a list is the filter chip's.
 //
 // It draws what the web's mise/ui/Segmented.vue draws: a tint track with a
-// hairline (radius 8), a paper segment for the choice (radius 6) and no shadow,
+// hairline (radius.surface), a paper segment for the choice (radius.control) and no shadow,
 // because Mise has no token for one at rest. Segments are 32px in a 40px track;
 // each Pressable is 44px tall, since hitSlop can't reach outside the track.
 //

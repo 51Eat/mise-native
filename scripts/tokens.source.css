@@ -38,10 +38,10 @@
     --mise-ring: rgba(74, 104, 67, 0.45);
 
     /* --- Radius (R3.2). Nothing outside this scale. --- */
-    --mise-radius-control: 6px;
-    --mise-radius-surface: 8px;
-    --mise-radius-card: 10px;
-    --mise-radius-dialog: 12px;
+    --mise-radius-control: 12px;
+    --mise-radius-surface: 10px;
+    --mise-radius-card: 14px;
+    --mise-radius-dialog: 20px;
     --mise-radius-pill: 999px;
 
     /* --- Heights and widths (R3.3, §4) --- */

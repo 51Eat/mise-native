@@ -15,7 +15,7 @@ export declare const inputStandard: {
     readonly paddingHorizontal: 12;
     readonly borderWidth: 1;
     /** R3.2: control radius. */
-    readonly borderRadius: 6;
+    readonly borderRadius: 12;
     readonly borderColor: "#d8cbb6";
     readonly backgroundColor: "#ffffff";
     readonly fontFamily: "CrimsonPro_400Regular";
@@ -72,7 +72,7 @@ export interface MiseTextInputProps extends Omit<TextInputProps, 'style' | 'plac
     style?: StyleProp<ViewStyle>;
 }
 /**
- * Mise's text input: a bordered box (paper, 1px border-strong, radius 6, at least 40 tall, 12px
+ * Mise's text input: a bordered box (paper, 1px border-strong, radius.control, at least 40 tall, 12px
  * sides) with React Native's TextInput inside it in the body face. Focus draws a pine border and the
  * 3px pine ring at 45%; an error draws a tomato border and, focused, a tomato ring; a field that
  * isn't `editable` is tinted. TextField adds a label and the help or error line.

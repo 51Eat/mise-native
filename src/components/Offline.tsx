@@ -1,5 +1,5 @@
 // Mise C12 "offline": the device has no connection. Notice's shape (3px edge,
-// tint, radius 0 8 8 0) in quiet ink instead of tomato, because nothing the
+// tint, radius 0 surface surface 0) in quiet ink instead of tomato, because nothing the
 // person did has failed.
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { fonts, withAlpha } from '../mobile';

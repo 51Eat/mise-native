@@ -37,7 +37,7 @@ describe('Notice', () => {
   ] as const)('%s has a solid 3px %s edge on an 8%% tint', (tone, edgeColor, tint) => {
     const r = render(<Notice tone={tone} message="m" />);
     const s = edge(r);
-    expect(s).toMatchObject({ backgroundColor: tint, borderTopRightRadius: 8, borderBottomRightRadius: 8 });
+    expect(s).toMatchObject({ backgroundColor: tint, borderTopRightRadius: 10, borderBottomRightRadius: 10 });
     expect(s.borderTopLeftRadius).toBeUndefined();
     // No border: iOS smears a left-only border on a view with rounded corners.
     expect(s.borderLeftWidth).toBeUndefined();
