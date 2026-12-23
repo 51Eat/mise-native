@@ -37,7 +37,7 @@
     /* --- Focus (R8.3). One ring, every component, no exceptions. --- */
     --mise-ring: rgba(74, 104, 67, 0.45);
 
-    /* --- Radius (R3.2). Nothing outside this scale. --- */
+    /* --- Radius (R3.2). Nothing outside this scale, except R3.6's fixed corners (mise/corners.ts). --- */
     --mise-radius-control: 12px;
     --mise-radius-surface: 10px;
     --mise-radius-card: 14px;
@@ -79,10 +79,11 @@
     /* --- Type families --- */
     --mise-font-display: 'Gunterz', ui-sans-serif, system-ui, sans-serif;
     --mise-font-body: 'Crimson Pro', ui-serif, Georgia, serif;
+    --mise-font-accent: 'Instrument Serif', ui-serif, Georgia, serif; /* accent words in a Gunterz headline only; write `font-accent italic` (R2.1) */
 
     /* --- Type scale (R2.2). These are hard caps. --- */
     --mise-text-page-title: 26px;
-    --mise-text-feature-title: 22px; /* a heading over a featured rail or carousel only, sparingly (R2.6) */
+    --mise-text-feature-title: 22px; /* sparingly, only for rail headings, business profile tab headlines and editorial display titles (R2.6) */
     --mise-text-card-title: 15px;
     --mise-text-label: 11px;
     --mise-text-metric: 30px;
@@ -155,6 +156,7 @@
 
     --font-display: var(--mise-font-display);
     --font-body: var(--mise-font-body);
+    --font-accent: var(--mise-font-accent);
 
     --text-page-title: var(--mise-text-page-title);
     --text-feature-title: var(--mise-text-feature-title);

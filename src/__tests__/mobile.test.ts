@@ -47,5 +47,7 @@ test('font names are the ones both apps register with expo-font', () => {
   expect(Object.values(fonts.body)).toContain('CrimsonPro_600SemiBold');
   for (const face of Object.values(fonts.display)) expect(isFaceOfWebFamily(face, 'display')).toBe(true);
   for (const face of Object.values(fonts.body)) expect(isFaceOfWebFamily(face, 'body')).toBe(true);
+  expect(fonts.accent.regularItalic).toBe('InstrumentSerif_400Regular_Italic');
+  expect(isFaceOfWebFamily(fonts.accent.regularItalic, 'accent')).toBe(true);
   expect(isFaceOfWebFamily('CrimsonPro_400Regular', 'display')).toBe(false);
 });
