@@ -83,11 +83,11 @@ export const control = {
    */
   focusRingErrorColor: withAlpha(palette.tomato, 0.45),
   /**
-   * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
-   * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1
+   * Android's off track for a Switch: ink-2 (76%) laid over paper as a solid. Fleece-strong
+   * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.6:1 against the thumb and 4.9:1
    * against a paper card, over the 3:1 non-text minimum. iOS keeps fleece-strong.
    */
-  switchOffTrackAndroid: blend(palette.stone, surfaces.paper, 0.72),
+  switchOffTrackAndroid: blend(palette.stone, surfaces.paper, 0.76),
   /**
    * A disabled primary button: tomato at 50% over milk, as a solid, with a milk
    * label. It keeps the action's colour and is plainly unavailable. Label contrast is

@@ -38,7 +38,7 @@ export declare const inputStandard: {
     readonly disabled: {
         readonly backgroundColor: "#f3ede3";
         readonly borderColor: "#e7ded0";
-        readonly color: "rgba(73, 66, 61, 0.72)";
+        readonly color: "rgba(73, 66, 61, 0.76)";
     };
 };
 /**

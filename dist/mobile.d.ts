@@ -74,8 +74,8 @@ export declare const control: {
      */
     readonly focusRingErrorColor: string;
     /**
-     * Android's off track for a Switch: ink-2 laid over paper as a solid. Fleece-strong
-     * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.1:1 against the thumb and 4.4:1
+     * Android's off track for a Switch: ink-2 (76%) laid over paper as a solid. Fleece-strong
+     * left a milk thumb at 2.0:1; ink-3 at 2.3:1. This is 4.6:1 against the thumb and 4.9:1
      * against a paper card, over the 3:1 non-text minimum. iOS keeps fleece-strong.
      */
     readonly switchOffTrackAndroid: string;

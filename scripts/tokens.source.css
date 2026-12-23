@@ -27,10 +27,11 @@
     --mise-tint: #f3ede3;
     --mise-border: #e7ded0;
     --mise-border-strong: #d8cbb6;
+    --mise-border-control: #a18556; /* form-control outlines only: 3:1 on paper, page and tint (WCAG 1.4.11) */
 
     /* --- Ink ramp. ink-3 is meta only, never body (R8.2). --- */
     --mise-ink-1: var(--mise-stone);
-    --mise-ink-2: rgba(73, 66, 61, 0.72);
+    --mise-ink-2: rgba(73, 66, 61, 0.76);
     --mise-ink-3: rgba(73, 66, 61, 0.48);
     --mise-ink-invert: var(--mise-milk);
 
@@ -120,6 +121,7 @@
     --color-tint: var(--mise-tint);
     --color-hairline: var(--mise-border);
     --color-hairline-strong: var(--mise-border-strong);
+    --color-hairline-control: var(--mise-border-control);
     --color-ink-1: var(--mise-ink-1);
     --color-ink-2: var(--mise-ink-2);
     --color-ink-3: var(--mise-ink-3);

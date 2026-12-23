@@ -89,7 +89,7 @@ describe('TextInput: the standard', () => {
   test('disabled (editable false): tint fill, the lighter border, ink-2 text', () => {
     const r = render(<TextInput editable={false} value="4.50" />);
     expect(boxStyle(r)).toMatchObject({ backgroundColor: '#f3ede3', borderColor: '#e7ded0' });
-    expect(inputStyle(r).color).toBe('rgba(73, 66, 61, 0.72)');
+    expect(inputStyle(r).color).toBe('rgba(73, 66, 61, 0.76)');
     expect(input(r).props.editable).toBe(false);
   });
 
@@ -248,11 +248,11 @@ describe('Switch', () => {
     expect(p.ios_backgroundColor).toBe('#c3ae8d');
   });
 
-  test('Android: the off track is a darker blend (#7c7773), 4.1:1 against the milk thumb; iOS keeps fleece-strong', () => {
+  test('Android: the off track is a darker blend (#756f6c), 4.6:1 against the milk thumb; iOS keeps fleece-strong', () => {
     const spy = jest.replaceProperty(Platform, 'OS', 'android');
     const r = render(<Switch value={false} onValueChange={() => {}} />);
     spy.restore();
-    expect(r.root.findByType(RNSwitch).props.trackColor).toEqual({ false: '#7c7773', true: '#4a6843' });
+    expect(r.root.findByType(RNSwitch).props.trackColor).toEqual({ false: '#756f6c', true: '#4a6843' });
     expect(r.root.findByType(RNSwitch).props.thumbColor).toBe('#f9f6f1');
   });
 
