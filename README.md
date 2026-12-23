@@ -43,7 +43,7 @@ Every text input in both apps is `TextInput`, or `TextField` (`TextInput` with a
 
 ## Install
 
-Pin a tag: `"@51eat/mise-native": "git+https://github.com/51Eat/mise-native.git#v0.4.0"`. Use `git+https`, not the `github:` shorthand: npm writes the shorthand's lockfile `resolved` as `git+ssh://`, and npm rewrites it that way on every `npm install`, so change it back with `sed -i 's|git+ssh://git@github.com/51Eat/mise-native.git|git+https://github.com/51Eat/mise-native.git|' package-lock.json`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
+Pin a tag: `"@51eat/mise-native": "git+https://github.com/51Eat/mise-native.git#v0.5.0"`. Use `git+https`, not the `github:` shorthand: npm writes the shorthand's lockfile `resolved` as `git+ssh://`, and npm rewrites it that way on every `npm install`, so change it back with `sed -i 's|git+ssh://git@github.com/51Eat/mise-native.git|git+https://github.com/51Eat/mise-native.git|' package-lock.json`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
 
 ## Change it
 
