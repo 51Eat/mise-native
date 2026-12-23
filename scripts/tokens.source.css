@@ -79,6 +79,7 @@
     /* --- Type families --- */
     --mise-font-display: 'Gunterz', ui-sans-serif, system-ui, sans-serif;
     --mise-font-body: 'Crimson Pro', ui-serif, Georgia, serif;
+    --mise-font-accent: 'Instrument Serif', ui-serif, Georgia, serif; /* italic accent words in a Gunterz headline only (R2.1) */
 
     /* --- Type scale (R2.2). These are hard caps. --- */
     --mise-text-page-title: 26px;
@@ -155,6 +156,7 @@
 
     --font-display: var(--mise-font-display);
     --font-body: var(--mise-font-body);
+    --font-accent: var(--mise-font-accent);
 
     --text-page-title: var(--mise-text-page-title);
     --text-feature-title: var(--mise-text-feature-title);
