@@ -2,7 +2,7 @@
 // text-danger; 40px tall, 32px compact; the label is a caps verb. Plus a
 // neutral `text` variant, because the apps' ghost button has no Mise name.
 //
-// Strict Mise geometry (decision 2 of 51EAT-430): radius 6, labels 11px caps at
+// Strict Mise geometry (decision 2 of 51EAT-430): radius.control, labels 11px caps at
 // .12em. The visual height stays 40 or 32; hitSlop grows the touch target to 44.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';

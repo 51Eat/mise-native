@@ -57,9 +57,9 @@ describe('Button variants (R5 Button)', () => {
 });
 
 describe('Button geometry (strict Mise)', () => {
-  test('default is 40px tall, radius 6, with hitSlop to 44', () => {
+  test('default is 40px tall, radius 12, with hitSlop to 44', () => {
     const r = render(<Button label="Save" onPress={() => {}} testID="b" />);
-    expect(style(r)).toMatchObject({ minHeight: 40, borderRadius: 6 });
+    expect(style(r)).toMatchObject({ minHeight: 40, borderRadius: 12 });
     expect(button(r).props.hitSlop).toEqual({ top: 2, bottom: 2, left: 0, right: 0 });
   });
 

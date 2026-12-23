@@ -2,8 +2,8 @@
 export declare const tokensSource: {
     readonly repository: "51Eat/web";
     readonly path: "resources/js/mise/tokens.css";
-    readonly commit: "d07068a749cc87ba5ab21ba84db452d5997469ac";
-    readonly sha256: "dae2654a300fd9fbdb607f0607c668d5cf5689aa4bdb95efb7b420c72e5af3a2";
+    readonly commit: "3233b29abf20fa59ca3bd123c8c8d3e02ca49059";
+    readonly sha256: "95891f6d57678cd333bf6771580aef8aee009309598e235c5b0000d64d5f13de";
 };
 /** The seven palette colours. Each one has exactly one meaning (R1). */
 export declare const palette: {
@@ -21,7 +21,7 @@ export declare const derived: {
     readonly tomatoOnDark: "#e9a08c";
     readonly fleeceStrong: "#c3ae8d";
 };
-/** Backgrounds and hairlines. */
+/** Backgrounds, hairlines and the form-control outline. */
 export declare const surfaces: {
     readonly shell: "#ede7dd";
     readonly page: "#f9f6f1";
@@ -29,11 +29,12 @@ export declare const surfaces: {
     readonly tint: "#f3ede3";
     readonly border: "#e7ded0";
     readonly borderStrong: "#d8cbb6";
+    readonly borderControl: "#a18556";
 };
 /** Text ramp. ink3 is meta only, never body (R8.2). */
 export declare const ink: {
     readonly ink1: "#49423d";
-    readonly ink2: "rgba(73, 66, 61, 0.72)";
+    readonly ink2: "rgba(73, 66, 61, 0.76)";
     readonly ink3: "rgba(73, 66, 61, 0.48)";
     readonly inkInvert: "#f9f6f1";
 };
@@ -43,10 +44,10 @@ export declare const focus: {
 };
 /** Corner radii (R3.2). Nothing outside this scale. */
 export declare const radius: {
-    readonly control: 6;
-    readonly surface: 8;
-    readonly card: 10;
-    readonly dialog: 12;
+    readonly control: 12;
+    readonly surface: 10;
+    readonly card: 14;
+    readonly dialog: 20;
     readonly pill: 999;
 };
 /** Control and row heights (R3.3). Visual heights, not touch targets. */

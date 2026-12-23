@@ -39,6 +39,10 @@ test('unchecked, checked, disabled and error each look different', () => {
   expect(box(render({ error: 'Tick the box.' }))).toMatchObject({ borderColor: '#b84328' });
 });
 
+test('the box is 20px with a fixed 4px corner (R3.6), square enough not to read as a radio', () => {
+  expect(box(render())).toMatchObject({ width: 20, height: 20, borderRadius: 4 });
+});
+
 test('disabled is announced and does not press', () => {
   const r = render({ disabled: true });
   expect(target(r).props.accessibilityState.disabled).toBe(true);

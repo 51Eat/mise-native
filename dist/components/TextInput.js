@@ -47,7 +47,7 @@ const variantProps = {
 };
 const clearHitSlop = (0, mobile_1.hitSlopTo44)({ height: 16, width: 16 });
 /**
- * Mise's text input: a bordered box (paper, 1px border-strong, radius 6, at least 40 tall, 12px
+ * Mise's text input: a bordered box (paper, 1px border-strong, radius.control, at least 40 tall, 12px
  * sides) with React Native's TextInput inside it in the body face. Focus draws a pine border and the
  * 3px pine ring at 45%; an error draws a tomato border and, focused, a tomato ring; a field that
  * isn't `editable` is tinted. TextField adds a label and the help or error line.

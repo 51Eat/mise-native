@@ -39,7 +39,7 @@ describe('Avatar', () => {
   test('a business logo is a square at the surface radius', () => {
     const r = render(<Avatar name="Troy Farm" shape="square" size={50} />);
     const box = r.root.findAll((n) => typeof n.type === 'string' && StyleSheet.flatten(n.props.style)?.width === 50)[0];
-    expect(StyleSheet.flatten(box.props.style).borderRadius).toBe(8);
+    expect(StyleSheet.flatten(box.props.style).borderRadius).toBe(10);
   });
 
   test('a picture wins over initials, and no name and no picture draws a symbol', () => {
@@ -96,7 +96,7 @@ describe('SkeletonBox', () => {
   test('draws a fleece bar of the given size at the surface radius, hidden from screen readers', () => {
     const r = render(<SkeletonBox width="60%" height={22} />);
     const bar = r.root.findAll((n) => typeof n.type === 'string' && StyleSheet.flatten(n.props.style)?.height === 22)[0];
-    expect(StyleSheet.flatten(bar.props.style)).toMatchObject({ width: '60%', backgroundColor: '#d2bfa2', borderRadius: 8 });
+    expect(StyleSheet.flatten(bar.props.style)).toMatchObject({ width: '60%', backgroundColor: '#d2bfa2', borderRadius: 10 });
     expect(bar.props.importantForAccessibility).toBe('no');
     act(() => r.unmount());
   });

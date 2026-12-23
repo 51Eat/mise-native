@@ -27,21 +27,22 @@
     --mise-tint: #f3ede3;
     --mise-border: #e7ded0;
     --mise-border-strong: #d8cbb6;
+    --mise-border-control: #a18556; /* form-control outlines only: 3:1 on paper, page and tint (WCAG 1.4.11) */
 
     /* --- Ink ramp. ink-3 is meta only, never body (R8.2). --- */
     --mise-ink-1: var(--mise-stone);
-    --mise-ink-2: rgba(73, 66, 61, 0.72);
+    --mise-ink-2: rgba(73, 66, 61, 0.76);
     --mise-ink-3: rgba(73, 66, 61, 0.48);
     --mise-ink-invert: var(--mise-milk);
 
     /* --- Focus (R8.3). One ring, every component, no exceptions. --- */
     --mise-ring: rgba(74, 104, 67, 0.45);
 
-    /* --- Radius (R3.2). Nothing outside this scale. --- */
-    --mise-radius-control: 6px;
-    --mise-radius-surface: 8px;
-    --mise-radius-card: 10px;
-    --mise-radius-dialog: 12px;
+    /* --- Radius (R3.2). Nothing outside this scale, except R3.6's fixed corners (mise/corners.ts). --- */
+    --mise-radius-control: 12px;
+    --mise-radius-surface: 10px;
+    --mise-radius-card: 14px;
+    --mise-radius-dialog: 20px;
     --mise-radius-pill: 999px;
 
     /* --- Heights and widths (R3.3, §4) --- */
@@ -79,11 +80,11 @@
     /* --- Type families --- */
     --mise-font-display: 'Gunterz', ui-sans-serif, system-ui, sans-serif;
     --mise-font-body: 'Crimson Pro', ui-serif, Georgia, serif;
-    --mise-font-accent: 'Instrument Serif', ui-serif, Georgia, serif; /* italic accent words in a Gunterz headline only (R2.1) */
+    --mise-font-accent: 'Instrument Serif', ui-serif, Georgia, serif; /* accent words in a Gunterz headline only; write `font-accent italic` (R2.1) */
 
     /* --- Type scale (R2.2). These are hard caps. --- */
     --mise-text-page-title: 26px;
-    --mise-text-feature-title: 22px; /* a heading over a featured rail or carousel only, sparingly (R2.6) */
+    --mise-text-feature-title: 22px; /* sparingly, only for rail headings, business profile tab headlines and editorial display titles (R2.6) */
     --mise-text-card-title: 15px;
     --mise-text-label: 11px;
     --mise-text-metric: 30px;
@@ -120,6 +121,7 @@
     --color-tint: var(--mise-tint);
     --color-hairline: var(--mise-border);
     --color-hairline-strong: var(--mise-border-strong);
+    --color-hairline-control: var(--mise-border-control);
     --color-ink-1: var(--mise-ink-1);
     --color-ink-2: var(--mise-ink-2);
     --color-ink-3: var(--mise-ink-3);

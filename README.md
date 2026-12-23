@@ -23,7 +23,7 @@ Fonts and Font Awesome Pro stay in the apps; they are licensed. The package impo
 
 Every text input in both apps is `TextInput`, or `TextField` (`TextInput` with a label and a help or error line). Import neither from `react-native`. The standard is `inputStandard` in `src/components/TextInput.tsx`:
 
-- **Box:** paper fill, 1px `surfaces.borderStrong` border, `radius.control` (6), at least `height.control` (40) tall, 12px sides. A multiline note is at least 96 tall.
+- **Box:** paper fill, 1px `surfaces.borderStrong` border (web's fields use `surfaces.borderControl`; the apps follow in a later release), `radius.control` (12), at least `height.control` (40) tall, 12px sides. A multiline note is at least 96 tall.
 - **Text:** Crimson Pro (`fonts.body.regular`), `fontSize.body` (16) in `ink.ink1`; placeholder `ink.ink3`; pine selection. Callers can't change these colours.
 - **Focus:** a `palette.pine` border and the 3px `focus.ring` (pine at 45%) outside the box, as an `outline` on the box view. That draws on both platforms; React Native 0.83 draws no `outline` on an Android EditText, so the EditText itself carries no border, radius or outline.
 - **Error** (`invalid`, or a `TextField` `error`): a `palette.tomato` border, and focused, a tomato ring at 45%.
@@ -43,7 +43,7 @@ Every text input in both apps is `TextInput`, or `TextField` (`TextInput` with a
 
 ## Install
 
-Pin a tag: `"@51eat/mise-native": "git+https://github.com/51Eat/mise-native.git#v0.4.0"`. Use `git+https`, not the `github:` shorthand: npm writes the shorthand's lockfile `resolved` as `git+ssh://`, and npm rewrites it that way on every `npm install`, so change it back with `sed -i 's|git+ssh://git@github.com/51Eat/mise-native.git|git+https://github.com/51Eat/mise-native.git|' package-lock.json`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
+Pin a tag: `"@51eat/mise-native": "git+https://github.com/51Eat/mise-native.git#v0.5.0"`. Use `git+https`, not the `github:` shorthand: npm writes the shorthand's lockfile `resolved` as `git+ssh://`, and npm rewrites it that way on every `npm install`, so change it back with `sed -i 's|git+ssh://git@github.com/51Eat/mise-native.git|git+https://github.com/51Eat/mise-native.git|' package-lock.json`. Nothing builds on install: `dist/` is committed and CI fails if it is stale.
 
 ## Change it
 

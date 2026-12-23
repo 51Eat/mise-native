@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Offline = Offline;
 const jsx_runtime_1 = require("react/jsx-runtime");
 // Mise C12 "offline": the device has no connection. Notice's shape (3px edge,
-// tint, radius 0 8 8 0) in quiet ink instead of tomato, because nothing the
+// tint, radius 0 surface surface 0) in quiet ink instead of tomato, because nothing the
 // person did has failed.
 const react_native_1 = require("react-native");
 const mobile_1 = require("../mobile");

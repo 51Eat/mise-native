@@ -12,8 +12,13 @@ const forcedState_1 = require("../lib/forcedState");
 const mobile_1 = require("../mobile");
 const tokens_generated_1 = require("../tokens.generated");
 const Icon_1 = require("./Icon");
-/** The drawn box. Web's is 16px in a table row; at 20 the 6px control radius still reads as square on a phone. */
+/** The drawn box. Web's is 16px in a table row; a phone draws it at 20. */
 const BOX = 20;
+/**
+ * R3.6: a checkbox takes a fixed 4px corner, not a scale step. At control (12)
+ * the box draws as a circle and reads as a radio. Web's Checkbox uses the same 4.
+ */
+const CHECKBOX_RADIUS = 4;
 function Checkbox({ label, checked, onChange, error, disabled = false, style, testID }) {
     const [focusedNow, setFocused] = (0, react_1.useState)(false);
     const forced = (0, forcedState_1.useForcedState)();
@@ -46,7 +51,7 @@ const styles = react_native_1.StyleSheet.create({
     box: {
         width: BOX,
         height: BOX,
-        borderRadius: tokens_generated_1.radius.control,
+        borderRadius: CHECKBOX_RADIUS,
         borderWidth: 1,
         borderColor: tokens_generated_1.surfaces.borderStrong,
         backgroundColor: tokens_generated_1.surfaces.paper,

@@ -35,13 +35,13 @@ const onAndroid = (run: () => void) => {
 };
 
 describe('TextInput: the standard', () => {
-  test('at rest: a 40px paper box, 1px border-strong, radius 6, 12px sides; Crimson Pro 16 in ink-1, ink-3 placeholder, pine selection', () => {
+  test('at rest: a 40px paper box, 1px border-strong, radius 12, 12px sides; Crimson Pro 16 in ink-1, ink-3 placeholder, pine selection', () => {
     const r = render(<TextInput />);
     expect(boxStyle(r)).toMatchObject({
       minHeight: 40,
       borderWidth: 1,
       borderColor: '#d8cbb6',
-      borderRadius: 6,
+      borderRadius: 12,
       backgroundColor: '#ffffff',
       paddingHorizontal: 12,
       outlineWidth: 0,
@@ -89,7 +89,7 @@ describe('TextInput: the standard', () => {
   test('disabled (editable false): tint fill, the lighter border, ink-2 text', () => {
     const r = render(<TextInput editable={false} value="4.50" />);
     expect(boxStyle(r)).toMatchObject({ backgroundColor: '#f3ede3', borderColor: '#e7ded0' });
-    expect(inputStyle(r).color).toBe('rgba(73, 66, 61, 0.72)');
+    expect(inputStyle(r).color).toBe('rgba(73, 66, 61, 0.76)');
     expect(input(r).props.editable).toBe(false);
   });
 
@@ -120,7 +120,7 @@ describe('TextInput: the standard', () => {
     const r = render(<TextInput ref={ref} testID="name" placeholder="Name" maxLength={20} style={{ flex: 1, marginTop: 8, width: 200 }} />);
     const root = r.toJSON() as ReactTestRendererJSON;
     expect(root.type).toBe('View');
-    expect(StyleSheet.flatten(root.props.style as never)).toMatchObject({ flex: 1, marginTop: 8, width: 200, borderRadius: 6 });
+    expect(StyleSheet.flatten(root.props.style as never)).toMatchObject({ flex: 1, marginTop: 8, width: 200, borderRadius: 12 });
     expect(inputStyle(r).marginTop).toBeUndefined();
     expect(inputStyle(r).width).toBeUndefined();
     expect(ref.current).not.toBeNull();
@@ -153,7 +153,7 @@ describe('TextInput variants', () => {
 
   test('search: the standard box with a magnifier, a search key and no autocorrect; the caller can still change the key', () => {
     const r = render(<TextInput variant="search" value="" />);
-    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 6, borderWidth: 1 });
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 12, borderWidth: 1 });
     expect(icons(r)).toEqual(['magnifyingglass']);
     expect(input(r).props).toMatchObject({ returnKeyType: 'search', autoCorrect: false, accessibilityRole: 'search' });
     expect(input(render(<TextInput variant="search" returnKeyType="go" />)).props.returnKeyType).toBe('go');
@@ -179,12 +179,12 @@ describe('TextInput variants', () => {
   test('code: capitals, no autocorrect, spellcheck or autofill, in the standard box', () => {
     const r = render(<TextInput variant="code" />);
     expect(input(r).props).toMatchObject({ autoCapitalize: 'characters', autoCorrect: false, spellCheck: false, autoComplete: 'off' });
-    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 6 });
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 12 });
   });
 
   test('quantity: an 84px box, right-aligned digits, a decimal pad unless the caller asks for another', () => {
     const r = render(<TextInput variant="quantity" />);
-    expect(boxStyle(r)).toMatchObject({ width: 84, minHeight: 40, borderRadius: 6 });
+    expect(boxStyle(r)).toMatchObject({ width: 84, minHeight: 40, borderRadius: 12 });
     expect(inputStyle(r).textAlign).toBe('right');
     expect(input(r).props).toMatchObject({ keyboardType: 'decimal-pad', selectTextOnFocus: true });
     expect(input(render(<TextInput variant="quantity" keyboardType="number-pad" />)).props.keyboardType).toBe('number-pad');
@@ -195,7 +195,7 @@ describe('TextInput variants', () => {
   test('composer: multiline from one line (40) up to 120 including the border, a trailing send button at the bottom', () => {
     const r = render(<TextInput variant="composer" trailing={<View testID="send" />} />);
     expect(input(r).props.multiline).toBe(true);
-    expect(boxStyle(r)).toMatchObject({ minHeight: 40, alignItems: 'flex-end', borderRadius: 6 });
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, alignItems: 'flex-end', borderRadius: 12 });
     expect(inputStyle(r)).toMatchObject({ maxHeight: 118, paddingVertical: 8 });
     expect(r.root.findAll((n) => n.props.testID === 'send').length).toBeGreaterThan(0);
   });
@@ -221,7 +221,7 @@ describe('TextField', () => {
 
   test('the box is TextInput\'s: the same standard, the same focus, one ring', () => {
     const r = render(<TextField label="Price" value="" onChangeText={() => {}} />);
-    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 6, borderWidth: 1, borderColor: '#d8cbb6', backgroundColor: '#ffffff' });
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 12, borderWidth: 1, borderColor: '#d8cbb6', backgroundColor: '#ffffff' });
     focus(r);
     expect(boxStyle(r)).toMatchObject({ borderColor: '#4a6843', outlineWidth: 3 });
   });
@@ -248,11 +248,11 @@ describe('Switch', () => {
     expect(p.ios_backgroundColor).toBe('#c3ae8d');
   });
 
-  test('Android: the off track is a darker blend (#7c7773), 4.1:1 against the milk thumb; iOS keeps fleece-strong', () => {
+  test('Android: the off track is a darker blend (#756f6c), 4.6:1 against the milk thumb; iOS keeps fleece-strong', () => {
     const spy = jest.replaceProperty(Platform, 'OS', 'android');
     const r = render(<Switch value={false} onValueChange={() => {}} />);
     spy.restore();
-    expect(r.root.findByType(RNSwitch).props.trackColor).toEqual({ false: '#7c7773', true: '#4a6843' });
+    expect(r.root.findByType(RNSwitch).props.trackColor).toEqual({ false: '#756f6c', true: '#4a6843' });
     expect(r.root.findByType(RNSwitch).props.thumbColor).toBe('#f9f6f1');
   });
 
