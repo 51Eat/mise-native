@@ -92,7 +92,9 @@ const styles = react_native_1.StyleSheet.create({
         paddingHorizontal: 6,
         paddingVertical: 4,
         marginHorizontal: -6,
-        borderRadius: tokens_generated_1.radius.control,
+        // iOS rounds an outline at this plus its width, so the ring's outer edge is
+        // surface (10). At control (12) the 24px box drew as a capsule.
+        borderRadius: tokens_generated_1.radius.surface - mobile_1.control.focusRingWidth,
     },
     ring: {
         outlineWidth: mobile_1.control.focusRingWidth,

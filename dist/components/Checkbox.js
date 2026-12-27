@@ -4,7 +4,7 @@ exports.Checkbox = Checkbox;
 const jsx_runtime_1 = require("react/jsx-runtime");
 // Mise Checkbox, for choices and consent (an on/off setting is a Switch).
 // Anatomy from web's mise/ui/Checkbox.vue and C13: pine with a milk check when
-// ticked, a hairline-strong box when not. Focus, error and disabled follow the
+// ticked, a control-outline (3:1) box when not. Focus, error and disabled follow the
 // C6 field and toggle. The label and error are part of the press target.
 const react_1 = require("react");
 const react_native_1 = require("react-native");
@@ -53,12 +53,13 @@ const styles = react_native_1.StyleSheet.create({
         height: BOX,
         borderRadius: CHECKBOX_RADIUS,
         borderWidth: 1,
-        borderColor: tokens_generated_1.surfaces.borderStrong,
+        borderColor: tokens_generated_1.surfaces.borderControl,
         backgroundColor: tokens_generated_1.surfaces.paper,
         alignItems: 'center',
         justifyContent: 'center',
     },
-    boxPressed: { borderColor: tokens_generated_1.derived.fleeceStrong, backgroundColor: tokens_generated_1.surfaces.tint },
+    // Darker than rest, as web moves its hover borders to ink-2.
+    boxPressed: { borderColor: tokens_generated_1.ink.ink2, backgroundColor: tokens_generated_1.surfaces.tint },
     boxChecked: { borderColor: mobile_1.control.accent, backgroundColor: mobile_1.control.accent },
     boxCheckedPressed: { opacity: 0.85 },
     boxDisabled: { borderColor: tokens_generated_1.surfaces.border, backgroundColor: tokens_generated_1.surfaces.tint },

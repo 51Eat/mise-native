@@ -33,7 +33,7 @@ test('the label is inside a target at least 44 tall', () => {
 });
 
 test('unchecked, checked, disabled and error each look different', () => {
-  expect(box(render())).toMatchObject({ backgroundColor: '#ffffff', borderColor: '#d8cbb6' });
+  expect(box(render())).toMatchObject({ backgroundColor: '#ffffff', borderColor: '#a18556' });
   expect(box(render({ checked: true }))).toMatchObject({ backgroundColor: '#4a6843', borderColor: '#4a6843' });
   expect(box(render({ checked: true, disabled: true }))).toMatchObject({ backgroundColor: '#f3ede3', borderColor: '#e7ded0' });
   expect(box(render({ error: 'Tick the box.' }))).toMatchObject({ borderColor: '#b84328' });

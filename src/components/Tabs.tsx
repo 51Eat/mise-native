@@ -175,7 +175,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 4,
     marginHorizontal: -6,
-    borderRadius: radius.control,
+    // iOS rounds an outline at this plus its width, so the ring's outer edge is
+    // surface (10). At control (12) the 24px box drew as a capsule.
+    borderRadius: radius.surface - control.focusRingWidth,
   },
   ring: {
     outlineWidth: control.focusRingWidth,
