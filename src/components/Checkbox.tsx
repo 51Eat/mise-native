@@ -1,12 +1,12 @@
 // Mise Checkbox, for choices and consent (an on/off setting is a Switch).
 // Anatomy from web's mise/ui/Checkbox.vue and C13: pine with a milk check when
-// ticked, a hairline-strong box when not. Focus, error and disabled follow the
+// ticked, a control-outline (3:1) box when not. Focus, error and disabled follow the
 // C6 field and toggle. The label and error are part of the press target.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useForcedState } from '../lib/forcedState';
 import { control, fonts, touchTarget } from '../mobile';
-import { derived, fontSize, ink, palette, surfaces } from '../tokens.generated';
+import { fontSize, ink, palette, surfaces } from '../tokens.generated';
 import { Icon } from './Icon';
 
 export interface CheckboxProps {
@@ -97,12 +97,13 @@ const styles = StyleSheet.create({
     height: BOX,
     borderRadius: CHECKBOX_RADIUS,
     borderWidth: 1,
-    borderColor: surfaces.borderStrong,
+    borderColor: surfaces.borderControl,
     backgroundColor: surfaces.paper,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxPressed: { borderColor: derived.fleeceStrong, backgroundColor: surfaces.tint },
+  // Darker than rest, as web moves its hover borders to ink-2.
+  boxPressed: { borderColor: ink.ink2, backgroundColor: surfaces.tint },
   boxChecked: { borderColor: control.accent, backgroundColor: control.accent },
   boxCheckedPressed: { opacity: 0.85 },
   boxDisabled: { borderColor: surfaces.border, backgroundColor: surfaces.tint },

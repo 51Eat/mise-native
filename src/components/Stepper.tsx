@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     height: height.control,
     borderRadius: radius.control,
     borderWidth: 1,
-    // TODO: surfaces.borderControl once mise-native #12 lands.
+    // The outline button's border, not borderControl: web's steppers are outline buttons.
     borderColor: surfaces.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',

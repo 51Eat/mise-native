@@ -35,12 +35,12 @@ const onAndroid = (run: () => void) => {
 };
 
 describe('TextInput: the standard', () => {
-  test('at rest: a 40px paper box, 1px border-strong, radius 12, 12px sides; Crimson Pro 16 in ink-1, ink-3 placeholder, pine selection', () => {
+  test('at rest: a 40px paper box, 1px border-control, radius 12, 12px sides; Crimson Pro 16 in ink-1, ink-3 placeholder, pine selection', () => {
     const r = render(<TextInput />);
     expect(boxStyle(r)).toMatchObject({
       minHeight: 40,
       borderWidth: 1,
-      borderColor: '#d8cbb6',
+      borderColor: '#a18556',
       borderRadius: 12,
       backgroundColor: '#ffffff',
       paddingHorizontal: 12,
@@ -65,7 +65,7 @@ describe('TextInput: the standard', () => {
     expect(boxStyle(r)).toMatchObject({ borderColor: '#4a6843', outlineWidth: 3, outlineColor: 'rgba(74, 104, 67, 0.45)', outlineOffset: 0 });
     expect(onFocus).toHaveBeenCalledTimes(1);
     blur(r);
-    expect(boxStyle(r)).toMatchObject({ borderColor: '#d8cbb6', outlineWidth: 0 });
+    expect(boxStyle(r)).toMatchObject({ borderColor: '#a18556', outlineWidth: 0 });
     expect(onBlur).toHaveBeenCalledTimes(1);
   });
 
@@ -221,7 +221,7 @@ describe('TextField', () => {
 
   test('the box is TextInput\'s: the same standard, the same focus, one ring', () => {
     const r = render(<TextField label="Price" value="" onChangeText={() => {}} />);
-    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 12, borderWidth: 1, borderColor: '#d8cbb6', backgroundColor: '#ffffff' });
+    expect(boxStyle(r)).toMatchObject({ minHeight: 40, borderRadius: 12, borderWidth: 1, borderColor: '#a18556', backgroundColor: '#ffffff' });
     focus(r);
     expect(boxStyle(r)).toMatchObject({ borderColor: '#4a6843', outlineWidth: 3 });
   });

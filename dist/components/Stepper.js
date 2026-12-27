@@ -57,7 +57,7 @@ const styles = react_native_1.StyleSheet.create({
         height: tokens_generated_1.height.control,
         borderRadius: tokens_generated_1.radius.control,
         borderWidth: 1,
-        // TODO: surfaces.borderControl once mise-native #12 lands.
+        // The outline button's border, not borderControl: web's steppers are outline buttons.
         borderColor: tokens_generated_1.surfaces.borderStrong,
         alignItems: 'center',
         justifyContent: 'center',
